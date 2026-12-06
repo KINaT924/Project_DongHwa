@@ -106,6 +106,125 @@ namespace DongHwa.EditorTools
                 e => { Set(e, "range", 1.8f); Set(e, "windup", 0.8f); }));
 
             if (!Get(hud, "prevButton")) CreateStageControls(game, hud);
+
+            // 변신 캐릭터·스킬 데이터 (이미 있으면 그대로 사용)
+            var hero = Character("Hero", c => { c.displayName = "Hero"; c.color = new Color(0.3f, 0.55f, 1f); });
+            var redHood = Character("RedHood", c =>
+            {
+                c.displayName = "Red Hood"; c.color = new Color(1f, 0.45f, 0.6f); c.bodySize = new Vector2(0.9f, 1.4f);
+                c.moveSpeed = 4.5f; c.attackMultiplier = 0.8f; c.attackRange = 1.3f; c.attackArc = 100f; c.attackCooldown = 0.18f; // 근접 연타
+                c.skill1 = Skill("RedHood_Basket", circle, s =>
+                {
+                    s.displayName = "Basket Throw"; s.shape = SkillData.Shape.Projectile; s.cooldown = 3f; s.damageMultiplier = 2.5f;
+                    s.range = 7f; s.radius = 0.35f; s.projectileSpeed = 12f; s.effectColor = new Color(0.8f, 0.6f, 0.3f, 0.9f);
+                });
+                c.skill2 = Skill("RedHood_HuntersAxe", square, s =>
+                {
+                    s.displayName = "Hunter's Axe"; s.shape = SkillData.Shape.Cone; s.cooldown = 8f; s.damageMultiplier = 5f;
+                    s.range = 2.5f; s.arc = 180f; s.effectColor = new Color(1f, 1f, 1f, 0.6f);
+                });
+            });
+            var jack = Character("Jack", c =>
+            {
+                c.displayName = "Jack"; c.color = new Color(0.2f, 0.85f, 0.8f);
+                c.moveSpeed = 5.5f; c.attackRange = 1.6f; // 기동형
+                c.skill1 = Skill("Jack_Beanstalk", circle, s =>
+                {
+                    s.displayName = "Beanstalk"; s.shape = SkillData.Shape.Circle; s.cooldown = 6f; s.damageMultiplier = 1f;
+                    s.range = 0f; s.radius = 2.5f; s.stun = 1.5f; s.effectColor = new Color(0.3f, 0.9f, 0.3f, 0.5f);
+                });
+                c.skill2 = Skill("Jack_GiantsGold", circle, s =>
+                {
+                    s.displayName = "Giant's Gold"; s.shape = SkillData.Shape.Circle; s.cooldown = 9f; s.damageMultiplier = 3.5f;
+                    s.range = 3.5f; s.radius = 2f; s.effectColor = new Color(1f, 0.85f, 0.2f, 0.5f);
+                });
+            });
+
+            var player = (Player)Get(game, "player");
+            SetIfEmpty(player, "baseCharacter", hero);
+            var so = new SerializedObject(game);
+            var slots = so.FindProperty("slots");
+            bool anySlot = false;
+            for (int i = 0; i < slots.arraySize; i++)
+                if (slots.GetArrayElementAtIndex(i).objectReferenceValue) anySlot = true;
+            if (!anySlot) SetArray(game, "slots", new Object[] { hero, redHood, jack, null, null, null });
+
+            if (!Get(hud, "transformCooldown")) CreateSkillControls(game, hud, circle);
+        }
+
+        // 오른쪽 아래: 스킬 1·2(공격 버튼 위), 변신 버튼(회피 왼쪽), 변신 버튼 위 슬롯 6칸
+        static void CreateSkillControls(MainFieldGame game, FieldHud hud, Sprite circle)
+        {
+            var root = (RectTransform)hud.transform;
+            var br = new Vector2(1, 0);
+
+            var s1 = AddButton(root, "Skill1Button", circle, new Vector2(-300, 250), 100, "S1", FieldHud.Skill1Path);
+            var s2 = AddButton(root, "Skill2Button", circle, new Vector2(-160, 330), 100, "S2", FieldHud.Skill2Path);
+
+            var trans = UiButton(root, "TransformButton", br, new Vector2(-470, 90), new Vector2(110, 110), "CHG", out _);
+            var transImage = trans.GetComponent<Image>();
+            transImage.sprite = circle;
+            transImage.color = new Color(1f, 0.8f, 0.3f, 0.5f);
+            UnityEventTools.AddVoidPersistentListener(trans.onClick, hud.ToggleSlots);
+
+            var panel = Box(root, "SlotPanel", null, br, new Vector2(-640, 200), 0, new Color(0, 0, 0, 0.4f));
+            panel.sizeDelta = new Vector2(560, 110);
+            var slotButtons = new Object[FieldHud.SlotCount];
+            var slotLabels = new Object[FieldHud.SlotCount];
+            for (int i = 0; i < FieldHud.SlotCount; i++)
+            {
+                var slot = UiButton(panel, $"Slot{i + 1}", new Vector2(0.5f, 0.5f), new Vector2((i - 2.5f) * 90, 0), new Vector2(80, 80), "", out var label);
+                label.fontSize = 16;
+                UnityEventTools.AddIntPersistentListener(slot.onClick, game.TransformToSlot, i);
+                slotButtons[i] = slot;
+                slotLabels[i] = label;
+            }
+            panel.gameObject.SetActive(false);
+
+            SetArray(hud, "skillButtons", new Object[] { s1.gameObject, s2.gameObject });
+            SetArray(hud, "skillCooldowns", new Object[] { CooldownOverlay(s1, circle), CooldownOverlay(s2, circle) });
+            Set(hud, "transformCooldown", CooldownOverlay((RectTransform)trans.transform, circle));
+            Set(hud, "slotPanel", panel.gameObject);
+            SetArray(hud, "slotButtons", slotButtons);
+            SetArray(hud, "slotLabels", slotLabels);
+        }
+
+        // 버튼 위를 시계 방향으로 덮는 어두운 원 (fillAmount 1 = 쿨타임 시작, 0 = 사용 가능)
+        static Image CooldownOverlay(RectTransform button, Sprite circle)
+        {
+            var rt = Box(button, "Cooldown", circle, new Vector2(0.5f, 0.5f), Vector2.zero, 0, new Color(0, 0, 0, 0.6f));
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = Vector2.one;
+            rt.sizeDelta = Vector2.zero;
+            var img = rt.GetComponent<Image>();
+            img.type = Image.Type.Filled;
+            img.fillMethod = Image.FillMethod.Radial360;
+            img.fillOrigin = (int)Image.Origin360.Top;
+            img.fillAmount = 0;
+            img.raycastTarget = false;
+            return img;
+        }
+
+        const string DataDir = "Assets/_Project/Data";
+
+        static CharacterData Character(string name, System.Action<CharacterData> init) =>
+            LoadOrCreateAsset($"{DataDir}/Characters", name, init);
+
+        static SkillData Skill(string name, Sprite effect, System.Action<SkillData> init) =>
+            LoadOrCreateAsset<SkillData>($"{DataDir}/Skills", name, s => { s.effectSprite = effect; init(s); });
+
+        // 이미 있으면 그대로 쓴다(인스펙터에서 조정한 값 유지).
+        static T LoadOrCreateAsset<T>(string folder, string name, System.Action<T> init) where T : ScriptableObject
+        {
+            var path = $"{folder}/{name}.asset";
+            var asset = AssetDatabase.LoadAssetAtPath<T>(path);
+            if (asset) return asset;
+            if (!AssetDatabase.IsValidFolder(folder))
+                AssetDatabase.CreateFolder(Path.GetDirectoryName(folder).Replace('\\', '/'), Path.GetFileName(folder));
+            asset = ScriptableObject.CreateInstance<T>();
+            init(asset);
+            AssetDatabase.CreateAsset(asset, path);
+            return asset;
         }
 
         // 이미 있으면 그대로 쓴다(프리팹에서 조정한 값 유지).
@@ -197,13 +316,14 @@ namespace DongHwa.EditorTools
             return hud;
         }
 
-        static void AddButton(RectTransform parent, string name, Sprite circle, Vector2 pos, float size, string text, string path)
+        static RectTransform AddButton(RectTransform parent, string name, Sprite circle, Vector2 pos, float size, string text, string path)
         {
             var rt = Box(parent, name, circle, new Vector2(1, 0), pos, size, new Color(1, 1, 1, 0.3f));
             Set(rt.gameObject.AddComponent<OnScreenButton>(), "m_ControlPath", path);
             var label = Label(rt, "Label", new Vector2(0.5f, 0.5f), Vector2.zero, 28);
             label.text = text;
             label.raycastTarget = false; // 터치는 버튼 이미지가 받는다
+            return rt;
         }
 
         static RectTransform Box(RectTransform parent, string name, Sprite sprite, Vector2 anchor, Vector2 pos, float size, Color color)
@@ -278,6 +398,15 @@ namespace DongHwa.EditorTools
 
         static Object Get(Object target, string field) =>
             new SerializedObject(target).FindProperty(field).objectReferenceValue;
+
+        static void SetArray(Object target, string field, Object[] values)
+        {
+            var so = new SerializedObject(target);
+            var p = so.FindProperty(field);
+            p.arraySize = values.Length;
+            for (int i = 0; i < values.Length; i++) p.GetArrayElementAtIndex(i).objectReferenceValue = values[i];
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
 
         static void SetIfEmpty(Object target, string field, Object value)
         {

@@ -19,7 +19,16 @@ namespace DongHwa.MainField
         public event Action<Enemy> Killed;
 
         Player target;
-        float damage, nextAttack, hitAt = -1;
+        float damage, nextAttack, hitAt = -1, stunUntil;
+
+        bool Stunned => Time.time < stunUntil;
+
+        // 기절: 이동·공격을 멈추고 진행 중인 공격 예고도 취소한다.
+        public void Stun(float seconds)
+        {
+            stunUntil = Mathf.Max(stunUntil, Time.time + seconds);
+            hitAt = -1;
+        }
 
         public void Init(Player target, float hp, float damage)
         {
@@ -32,6 +41,7 @@ namespace DongHwa.MainField
         void Update()
         {
             if (!target || target.Dead) { hitAt = -1; return; }
+            if (Stunned) return;
             var d = (Vector2)(target.transform.position - transform.position);
             float dist = d.magnitude;
 
@@ -58,7 +68,8 @@ namespace DongHwa.MainField
             Move(Vector2.ClampMagnitude(d.normalized * (dist - range * 0.8f), speed * Time.deltaTime));
         }
 
-        protected override Color CurrentColor => hitAt >= 0 ? windupColor : baseColor;
+        protected override Color CurrentColor =>
+            Stunned ? Color.Lerp(baseColor, Color.gray, 0.6f) : hitAt >= 0 ? windupColor : baseColor;
 
         protected override void OnDeath()
         {

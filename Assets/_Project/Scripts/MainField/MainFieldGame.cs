@@ -20,6 +20,8 @@ namespace DongHwa.MainField
         [SerializeField] Enemy enemyPrefab;
         [SerializeField] Enemy bossPrefab;
         [SerializeField] float spawnInterval = 0.8f;
+        [Tooltip("변신 슬롯 6칸에 들어갈 보유 캐릭터. 빈 칸은 비활성으로 표시된다.")]
+        [SerializeField] CharacterData[] slots = new CharacterData[FieldHud.SlotCount];
 
         public int StageIndex { get; private set; }
         // 도전할 수 있는 가장 높은 스테이지(최전선). 그 아래는 모두 클리어한 스테이지.
@@ -28,7 +30,7 @@ namespace DongHwa.MainField
         public bool Farming { get; private set; }
 
         Camera cam;
-        InputAction move, attack, dodge;
+        InputAction move, attack, dodge, skill1, skill2;
         int spawned, killed;
         float nextSpawn;
         bool transitioning;
@@ -38,7 +40,7 @@ namespace DongHwa.MainField
 
         void Awake()
         {
-            if (!player || !hud || !enemyPrefab || !bossPrefab)
+            if (!player || !hud || !enemyPrefab || !bossPrefab || !hud.IsComplete)
             {
                 Debug.LogError("[DongHwa] MainFieldGame 참조가 비어 있습니다. 메뉴 DongHwa > Update Main Field Scene 으로 채우거나 인스펙터에서 연결하세요.", this);
                 enabled = false;
@@ -51,23 +53,35 @@ namespace DongHwa.MainField
             move.AddCompositeBinding("2DVector")
                 .With("Up", "<Keyboard>/w").With("Down", "<Keyboard>/s")
                 .With("Left", "<Keyboard>/a").With("Right", "<Keyboard>/d");
-            attack = new InputAction("Attack", InputActionType.Button);
-            attack.AddBinding(FieldHud.AttackPath);
-            attack.AddBinding("<Keyboard>/j");
-            dodge = new InputAction("Dodge", InputActionType.Button);
-            dodge.AddBinding(FieldHud.DodgePath);
-            dodge.AddBinding("<Keyboard>/k");
-            move.Enable(); attack.Enable(); dodge.Enable();
+            move.Enable();
+            attack = ButtonAction("Attack", FieldHud.AttackPath, "j");
+            dodge = ButtonAction("Dodge", FieldHud.DodgePath, "k");
+            skill1 = ButtonAction("Skill1", FieldHud.Skill1Path, "u");
+            skill2 = ButtonAction("Skill2", FieldHud.Skill2Path, "i");
 
-            player.BindInput(move, attack, dodge);
+            player.BindInput(move, attack, dodge, skill1, skill2);
             player.Died += OnPlayerDied;
         }
 
-        void Start() => StartStage(0, false);
+        // 온스크린 버튼(가상 게임패드)과 에디터 테스트용 키보드 키를 함께 받는다.
+        static InputAction ButtonAction(string name, string gamepadPath, string key)
+        {
+            var a = new InputAction(name, InputActionType.Button);
+            a.AddBinding(gamepadPath);
+            a.AddBinding("<Keyboard>/" + key);
+            a.Enable();
+            return a;
+        }
+
+        void Start()
+        {
+            hud.SetSlots(slots, player.Character);
+            StartStage(0, false);
+        }
 
         void OnDestroy()
         {
-            move?.Dispose(); attack?.Dispose(); dodge?.Dispose();
+            move?.Dispose(); attack?.Dispose(); dodge?.Dispose(); skill1?.Dispose(); skill2?.Dispose();
         }
 
         // ---- HUD 버튼 (씬의 Button.onClick에 연결됨) ----
@@ -86,6 +100,13 @@ namespace DongHwa.MainField
         public void ChallengeFrontier() => StartStage(Frontier, false);
 
         public void ToggleAuto() => player.Auto = !player.Auto;
+
+        public void TransformToSlot(int index)
+        {
+            if (index < 0 || index >= slots.Length || !player.TransformTo(slots[index])) return;
+            hud.SetSlots(slots, player.Character);
+            hud.ShowSlots(false);
+        }
 
         // ---- 진행 ----
 
@@ -144,6 +165,9 @@ namespace DongHwa.MainField
             hud.SetNavigation(StageIndex > 0, StageIndex < Frontier);
             hud.SetChallenge(Farming || StageIndex < Frontier, StageRules.IsBoss(Frontier));
             hud.SetAuto(player.Auto);
+            hud.SetSkill(0, player.Skill(0), player.SkillCooldown01(0));
+            hud.SetSkill(1, player.Skill(1), player.SkillCooldown01(1));
+            hud.SetTransform(player.TransformCooldown01);
         }
 
         void LateUpdate()

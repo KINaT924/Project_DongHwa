@@ -27,6 +27,7 @@ namespace DongHwa.MainField
         [SerializeField] float dodgeCooldown = 0.6f;
 
         public event Action Died;
+        public bool Auto { get; set; }
 
         InputAction move, attack, dodge;
         float facing = 1, nextAttack, nextDodge, dodgeUntil, slashUntil;
@@ -57,11 +58,14 @@ namespace DongHwa.MainField
             }
 
             var input = move.ReadValue<Vector2>();
+            bool wantAttack = attack.IsPressed(); // 누르고 있으면 계속 공격
+            // 오토 중에도 조이스틱을 움직이면 그 순간은 직접 조작이 우선한다.
+            if (Auto && input.sqrMagnitude < 0.01f) AutoInput(ref input, ref wantAttack);
+
             if (Mathf.Abs(input.x) > 0.1f) facing = Mathf.Sign(input.x);
             Move(new Vector2(input.x * speed, input.y * depthSpeed) * Time.deltaTime);
 
-            // 공격 버튼을 누르고 있으면 계속 공격한다.
-            if (attack.IsPressed() && Time.time >= nextAttack) DoAttack();
+            if (wantAttack && Time.time >= nextAttack) DoAttack();
 
             if (dodge.WasPressedThisFrame() && Time.time >= nextDodge)
             {
@@ -69,6 +73,29 @@ namespace DongHwa.MainField
                 dodgeUntil = Time.time + dodgeTime;
                 nextDodge = dodgeUntil + dodgeCooldown;
             }
+        }
+
+        // 오토: 가장 가까운 적의 옆으로 가서 사거리 안이면 공격한다. 회피는 쓰지 않는다.
+        void AutoInput(ref Vector2 input, ref bool wantAttack)
+        {
+            Enemy nearest = null;
+            float best = float.MaxValue;
+            foreach (var e in Enemy.Alive)
+            {
+                float dist = ((Vector2)(e.transform.position - transform.position)).sqrMagnitude;
+                if (dist < best) { best = dist; nearest = e; }
+            }
+            if (!nearest) return;
+
+            var d = (Vector2)(nearest.transform.position - transform.position);
+            if (Mathf.Abs(d.x) <= attackRange && Mathf.Abs(d.y) <= attackDepth)
+            {
+                if (d.x != 0) facing = Mathf.Sign(d.x);
+                wantAttack = true;
+                return;
+            }
+            var goal = new Vector2(d.x - Mathf.Sign(d.x) * attackRange * 0.6f, d.y);
+            input = Vector2.ClampMagnitude(goal * 2f, 1f);
         }
 
         void DoAttack()

@@ -2,6 +2,7 @@ using System.IO;
 using System.Linq;
 using DongHwa.MainField;
 using UnityEditor;
+using UnityEditor.Events;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -19,6 +20,7 @@ namespace DongHwa.EditorTools
     {
         const string ScenePath = "Assets/_Project/Scenes/MainField.unity";
         const string EnemyPrefabPath = "Assets/_Project/Prefabs/Enemy.prefab";
+        const string BossPrefabPath = "Assets/_Project/Prefabs/Boss.prefab";
         const string ArtDir = "Assets/_Project/Art/Placeholder";
 
         [MenuItem("DongHwa/Create Main Field Scene")]
@@ -31,11 +33,8 @@ namespace DongHwa.EditorTools
 
             var square = PlaceholderSprite("Square", 32, false);
             var circle = PlaceholderSprite("Circle", 128, true);
-            LoadOrCreateEnemyPrefab(square);
 
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            // NewScene이 방금 만든 프리팹을 메모리에서 내릴 수 있어 씬을 연 뒤 다시 불러온다.
-            var enemyPrefab = AssetDatabase.LoadAssetAtPath<Enemy>(EnemyPrefabPath);
 
             var cam = new GameObject("Main Camera", typeof(Camera)).GetComponent<Camera>();
             cam.tag = "MainCamera";
@@ -72,7 +71,7 @@ namespace DongHwa.EditorTools
             var game = new GameObject("MainField").AddComponent<MainFieldGame>();
             Set(game, "player", player);
             Set(game, "hud", hud);
-            Set(game, "enemyPrefab", enemyPrefab);
+            FillMissing(game, hud, square, circle);
 
             EditorSceneManager.SaveScene(scene, ScenePath);
 
@@ -82,18 +81,83 @@ namespace DongHwa.EditorTools
             Debug.Log($"[DongHwa] {ScenePath} created. Press Play.");
         }
 
-        static Enemy LoadOrCreateEnemyPrefab(Sprite square)
+        // 메뉴 DongHwa > Update Main Field Scene
+        // 열려 있는 메인 필드 씬에서 비어 있는 것만 채운다(프리팹 참조, 새로 생긴 HUD 버튼). 씬에서 수정한 내용은 유지된다.
+        [MenuItem("DongHwa/Update Main Field Scene")]
+        static void UpdateScene()
         {
-            var existing = AssetDatabase.LoadAssetAtPath<Enemy>(EnemyPrefabPath);
-            if (existing) return existing; // 프리팹에서 조정한 값은 유지
+            var game = Object.FindAnyObjectByType<MainFieldGame>();
+            var hud = Object.FindAnyObjectByType<FieldHud>();
+            if (!game || !hud)
+            {
+                Debug.LogError("[DongHwa] 열린 씬에 MainFieldGame 또는 FieldHud가 없습니다. MainField 씬을 열고 다시 실행하세요.");
+                return;
+            }
+            FillMissing(game, hud, PlaceholderSprite("Square", 32, false), PlaceholderSprite("Circle", 128, true));
+            EditorSceneManager.MarkSceneDirty(game.gameObject.scene);
+            EditorSceneManager.SaveScene(game.gameObject.scene);
+            Debug.Log("[DongHwa] Main field scene updated.");
+        }
 
-            var enemy = new GameObject("Enemy").AddComponent<Enemy>();
-            var body = MakeSprite("Body", enemy.transform, square, new Color(0.9f, 0.3f, 0.3f));
-            body.transform.localScale = new Vector3(1f, 1.2f, 1);
-            Set(enemy, "body", body);
-            var prefab = PrefabUtility.SaveAsPrefabAsset(enemy.gameObject, EnemyPrefabPath).GetComponent<Enemy>();
-            Object.DestroyImmediate(enemy.gameObject);
-            return prefab;
+        static void FillMissing(MainFieldGame game, FieldHud hud, Sprite square, Sprite circle)
+        {
+            SetIfEmpty(game, "enemyPrefab", LoadOrCreateEnemyPrefab(EnemyPrefabPath, square, new Color(0.9f, 0.3f, 0.3f), new Vector2(1f, 1.2f), null));
+            SetIfEmpty(game, "bossPrefab", LoadOrCreateEnemyPrefab(BossPrefabPath, square, new Color(0.6f, 0.25f, 0.8f), new Vector2(1.8f, 2.4f),
+                e => { Set(e, "range", 1.8f); Set(e, "depth", 0.6f); Set(e, "windup", 0.8f); }));
+
+            if (!Get(hud, "prevButton")) CreateStageControls(game, hud);
+        }
+
+        // 이미 있으면 그대로 쓴다(프리팹에서 조정한 값 유지).
+        static Enemy LoadOrCreateEnemyPrefab(string path, Sprite square, Color color, Vector2 size, System.Action<Enemy> tweak)
+        {
+            if (!AssetDatabase.LoadAssetAtPath<Enemy>(path))
+            {
+                var enemy = new GameObject(Path.GetFileNameWithoutExtension(path)).AddComponent<Enemy>();
+                var body = MakeSprite("Body", enemy.transform, square, color);
+                body.transform.localScale = new Vector3(size.x, size.y, 1);
+                Set(enemy, "body", body);
+                tweak?.Invoke(enemy);
+                PrefabUtility.SaveAsPrefabAsset(enemy.gameObject, path);
+                Object.DestroyImmediate(enemy.gameObject);
+            }
+            // 저장 직후 반환값 대신 다시 불러온다: 씬 전환 등으로 메모리에서 내려가면 참조가 비어 저장된다.
+            return AssetDatabase.LoadAssetAtPath<Enemy>(path);
+        }
+
+        // 위쪽 가운데: < 스테이지 > 와 그 아래 BOSS/GO 버튼, 오른쪽 위: AUTO 버튼
+        static void CreateStageControls(MainFieldGame game, FieldHud hud)
+        {
+            var root = (RectTransform)hud.transform;
+            var top = new Vector2(0.5f, 1);
+
+            var prev = UiButton(root, "PrevStageButton", top, new Vector2(-250, -40), new Vector2(70, 60), "<", out _);
+            UnityEventTools.AddVoidPersistentListener(prev.onClick, game.PrevStage);
+            var next = UiButton(root, "NextStageButton", top, new Vector2(250, -40), new Vector2(70, 60), ">", out _);
+            UnityEventTools.AddVoidPersistentListener(next.onClick, game.NextStage);
+            var challenge = UiButton(root, "ChallengeButton", top, new Vector2(0, -110), new Vector2(160, 60), "BOSS", out var challengeLabel);
+            challenge.GetComponent<Image>().color = new Color(0.8f, 0.2f, 0.3f, 0.8f);
+            UnityEventTools.AddVoidPersistentListener(challenge.onClick, game.ChallengeFrontier);
+            var auto = UiButton(root, "AutoButton", new Vector2(1, 1), new Vector2(-120, -40), new Vector2(200, 60), "AUTO OFF", out var autoLabel);
+            UnityEventTools.AddVoidPersistentListener(auto.onClick, game.ToggleAuto);
+
+            Set(hud, "prevButton", prev);
+            Set(hud, "nextButton", next);
+            Set(hud, "challengeButton", challenge);
+            Set(hud, "challengeLabel", challengeLabel);
+            Set(hud, "autoLabel", autoLabel);
+        }
+
+        static Button UiButton(RectTransform parent, string name, Vector2 anchor, Vector2 pos, Vector2 size, string text, out Text label)
+        {
+            var rt = Box(parent, name, null, anchor, pos, 0, new Color(0, 0, 0, 0.5f));
+            rt.sizeDelta = size;
+            var button = rt.gameObject.AddComponent<Button>();
+            button.targetGraphic = rt.GetComponent<Image>(); // 비활성(interactable=false) 시 흐려지도록
+            label = Label(rt, "Label", new Vector2(0.5f, 0.5f), Vector2.zero, 28);
+            label.text = text;
+            label.raycastTarget = false;
+            return button;
         }
 
         static FieldHud CreateHud(Sprite circle)
@@ -210,6 +274,14 @@ namespace DongHwa.EditorTools
                 }
             }
             return AssetDatabase.LoadAssetAtPath<Sprite>(path);
+        }
+
+        static Object Get(Object target, string field) =>
+            new SerializedObject(target).FindProperty(field).objectReferenceValue;
+
+        static void SetIfEmpty(Object target, string field, Object value)
+        {
+            if (!Get(target, field)) Set(target, field, value);
         }
 
         // 비공개 [SerializeField] 필드를 에디터에서 채운다.

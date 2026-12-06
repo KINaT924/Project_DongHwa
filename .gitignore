@@ -1,4 +1,4 @@
-# Unity generated
+# Unity가 자동으로 만드는 폴더 (다른 PC에서 프로젝트를 열면 다시 생성됨)
 /[Ll]ibrary/
 /[Tt]emp/
 /[Oo]bj/
@@ -8,10 +8,12 @@
 /[Uu]ser[Ss]ettings/
 /[Mm]emoryCaptures/
 /[Rr]ecordings/
+/[Aa]ssets/[Ss]treamingAssets/aa/
 
-# IDE
+# IDE (Visual Studio, Rider, VS Code)
 .vs/
 .idea/
+.vscode/
 *.csproj
 *.sln
 *.suo
@@ -24,14 +26,25 @@
 *.mdb
 *.opendb
 *.VC.db
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
 
-# Builds
+# 빌드 결과물
 *.apk
 *.aab
 *.unitypackage
 *.app
 crashlytics-build.properties
+sysinfo.txt
+
+# 임시·백업 파일
+*.tmp
+*.bak
+*.orig
+*~
 
 # OS
 .DS_Store
 Thumbs.db
+desktop.ini

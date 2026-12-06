@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97de2572aa483774199bb7460c9dd708, type: 3}
+  m_Name: Jack_GiantsGold
+  m_EditorClassIdentifier: DongHwa::DongHwa.MainField.SkillData
+  displayName: Giant's Gold
+  shape: 1
+  cooldown: 9
+  damageMultiplier: 3.5
+  range: 3.5
+  radius: 2
+  arc: 120
+  stun: 0
+  projectileSpeed: 12
+  effectSprite: {fileID: -2413806693520163455, guid: 69aea440279a740449c6e95556c62095, type: 3}
+  effectColor: {r: 1, g: 0.85, b: 0.2, a: 0.5}

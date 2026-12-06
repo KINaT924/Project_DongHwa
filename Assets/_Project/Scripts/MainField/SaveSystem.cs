@@ -13,6 +13,17 @@ namespace DongHwa.MainField
         public int hpLevel;
         public string character;   // CharacterData 에셋 이름
         public long savedAtUtcTicks;
+
+        [Header("Gacha tickets")]
+        public int characterTickets;
+        public int relicTickets;
+        public int cardTickets;
+
+        [Header("Chess board (매일 초기화)")]
+        public string chessDay;     // yyyyMMdd, 오늘과 다르면 초기화
+        public int chessMovesUsed;
+        public int chessCol = 3, chessRow = 3;
+        public int chessPiece = -1; // 뽑았지만 아직 이동하지 않은 기물, -1 = 없음 (앱을 껐다 켜도 다시 뽑지 못하게 저장)
     }
 
     // persistentDataPath/save.json 에 저장한다.

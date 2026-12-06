@@ -120,6 +120,11 @@ namespace DongHwa.MainField
 
         void OnApplicationQuit() => Save();
 
+        // 체스판 등 다른 화면이 같은 저장 데이터를 읽고 고친 뒤 저장할 때 쓴다.
+        public SaveData Data => save;
+        public void Persist() => Save();
+        public int BestClearedStage => Frontier - 1;
+
         void ApplyGrowth() => player.SetStats(GrowthRules.Attack(save.attackLevel), GrowthRules.MaxHp(save.hpLevel));
 
         // ---- 강화 (HUD 버튼) ----

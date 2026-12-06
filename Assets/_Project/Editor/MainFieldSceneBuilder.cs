@@ -1,5 +1,6 @@
 using System.IO;
 using System.Linq;
+using DongHwa.ChessBoard;
 using DongHwa.MainField;
 using UnityEditor;
 using UnityEditor.Events;
@@ -151,6 +152,73 @@ namespace DongHwa.EditorTools
 
             if (!Get(hud, "transformCooldown")) CreateSkillControls(game, hud, circle);
             if (!Get(hud, "goldText")) CreateGrowthControls(game, hud);
+            if (!Object.FindAnyObjectByType<ChessBoardPanel>(FindObjectsInactive.Include)) CreateChessBoard(game, hud);
+        }
+
+        // 오른쪽 위 BOARD 버튼 + 전체 화면 체스판(처음엔 숨김). 왼쪽에 8×8 칸, 오른쪽에 정보·뽑기·닫기.
+        static void CreateChessBoard(MainFieldGame game, FieldHud hud)
+        {
+            var root = (RectTransform)hud.transform;
+            const int n = ChessRules.Size;
+
+            var holder = new GameObject("ChessBoard", typeof(RectTransform)).GetComponent<RectTransform>();
+            holder.SetParent(root, false);
+            Stretch(holder);
+            var board = holder.gameObject.AddComponent<ChessBoardPanel>();
+
+            var open = UiButton(root, "BoardButton", new Vector2(1, 1), new Vector2(-120, -110), new Vector2(200, 60), "BOARD", out var openLabel);
+            open.GetComponent<Image>().color = new Color(0.2f, 0.3f, 0.6f, 0.8f);
+            UnityEventTools.AddVoidPersistentListener(open.onClick, board.Open);
+
+            var panel = Box(holder, "Panel", null, Vector2.zero, Vector2.zero, 0, new Color(0.05f, 0.05f, 0.1f, 0.95f));
+            Stretch(panel);
+
+            var center = new Vector2(0.5f, 0.5f);
+            var cells = new Object[n * n];
+            var labels = new Object[n * n];
+            for (int row = 0; row < n; row++)
+            for (int col = 0; col < n; col++)
+            {
+                int i = row * n + col;
+                var pos = new Vector2(-220 + (col - 3.5f) * 72, (row - 3.5f) * 72);
+                var cell = UiButton(panel, $"Cell_{(char)('a' + col)}{row + 1}", center, pos, new Vector2(66, 66), "", out var label);
+                cell.transition = Selectable.Transition.None; // 색은 ChessBoardPanel이 직접 칠한다
+                label.fontSize = 13;
+                UnityEventTools.AddIntPersistentListener(cell.onClick, board.SelectCell, i);
+                cells[i] = cell;
+                labels[i] = label;
+            }
+
+            var info = Label(panel, "InfoText", center, new Vector2(370, 60), 26);
+            info.rectTransform.sizeDelta = new Vector2(380, 380);
+            info.alignment = TextAnchor.UpperLeft;
+
+            var draw = UiButton(panel, "DrawButton", center, new Vector2(370, -220), new Vector2(320, 80), "DRAW PIECE", out var drawLabel);
+            draw.GetComponent<Image>().color = new Color(0.3f, 0.6f, 0.3f, 1f);
+            UnityEventTools.AddVoidPersistentListener(draw.onClick, board.DrawPiece);
+
+            var close = UiButton(panel, "CloseButton", new Vector2(1, 1), new Vector2(-60, -50), new Vector2(90, 70), "X", out _);
+            UnityEventTools.AddVoidPersistentListener(close.onClick, board.Close);
+
+            panel.gameObject.SetActive(false);
+            holder.SetAsLastSibling(); // 다른 HUD 위에 그려지도록
+
+            Set(board, "game", game);
+            Set(board, "panel", panel.gameObject);
+            Set(board, "openButtonLabel", openLabel);
+            SetArray(board, "cells", cells);
+            SetArray(board, "cellLabels", labels);
+            Set(board, "infoText", info);
+            Set(board, "drawButton", draw);
+            Set(board, "drawLabel", drawLabel);
+        }
+
+        static void Stretch(RectTransform rt)
+        {
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = Vector2.one;
+            rt.sizeDelta = Vector2.zero;
+            rt.anchoredPosition = Vector2.zero;
         }
 
         // 왼쪽 위 체력바 아래: 골드, 공격력·체력 강화 버튼. 가운데: 오프라인 보상 창(처음엔 숨김).

@@ -8,10 +8,6 @@ namespace DongHwa.MainField
     // 동화 캐릭터로 변신하면 외형·기본 공격 스타일·스킬 1·2가 그 캐릭터 것으로 바뀐다.
     public class Player : Unit
     {
-        [Header("Growth Stats")]
-        [SerializeField] float maxHp = 100f;
-        [SerializeField] float attackPower = 10f;
-
         [Header("Character")]
         [Tooltip("변신 전 주인공")]
         [SerializeField] CharacterData baseCharacter;
@@ -37,6 +33,9 @@ namespace DongHwa.MainField
 
         const float CenterHeight = 0.6f; // 발밑에서 몸 중심까지
 
+        // 성장 수치는 MainFieldGame이 강화 레벨로 정한다(SetStats).
+        float attackPower = GrowthRules.Attack(0);
+
         InputAction move, attack, dodge, skill1, skill2;
         Vector2 facing = Vector2.right, dodgeDir;
         float nextAttack, nextDodge, dodgeUntil, slashUntil, transformingUntil, transformReadyAt;
@@ -49,7 +48,7 @@ namespace DongHwa.MainField
         protected override void Awake()
         {
             base.Awake();
-            MaxHp = Hp = maxHp;
+            MaxHp = Hp = GrowthRules.MaxHp(0);
             if (!baseCharacter)
             {
                 Debug.LogWarning("[DongHwa] Player의 Base Character가 비어 있어 기본값을 씁니다. DongHwa > Update Main Field Scene 으로 채우세요.", this);
@@ -65,6 +64,20 @@ namespace DongHwa.MainField
         }
 
         public void Revive() => Hp = MaxHp;
+
+        // 최대 체력이 오르면 오른 만큼 현재 체력도 채운다.
+        public void SetStats(float attack, float maxHp)
+        {
+            attackPower = attack;
+            if (!Dead) Hp += maxHp - MaxHp;
+            MaxHp = maxHp;
+        }
+
+        // 저장된 캐릭터로 바로 바꾼다(연출·쿨타임 없음).
+        public void SetCharacter(CharacterData c)
+        {
+            if (c) Apply(c);
+        }
 
         // ---- 변신 ----
 

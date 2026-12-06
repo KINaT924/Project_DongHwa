@@ -35,6 +35,12 @@ namespace DongHwa.MainField
         float nextSpawn;
         bool transitioning;
 
+        // 골드·강화 레벨·진행도. 10초마다, 강화·변신 시, 앱이 백그라운드로 갈 때 저장한다.
+        SaveData save = new();
+        bool loaded; // 불러오기 전(참조 누락으로 꺼진 경우 포함)에는 저장하지 않는다
+        float nextAutoSave;
+        const float AutoSaveInterval = 10f;
+
         public static Vector2 ClampToField(Vector2 p) =>
             new(Mathf.Clamp(p.x, Field.xMin, Field.xMax), Mathf.Clamp(p.y, Field.yMin, Field.yMax));
 
@@ -75,8 +81,60 @@ namespace DongHwa.MainField
 
         void Start()
         {
+            var data = SaveSystem.Load();
+            if (data != null)
+            {
+                save = data;
+                Frontier = save.frontier;
+                player.SetCharacter(System.Array.Find(slots, c => c && c.name == save.character));
+
+                double away = SaveSystem.SecondsSince(save);
+                double reward = GrowthRules.OfflineGold(Frontier - 1, away);
+                if (reward > 0)
+                {
+                    save.gold += reward;
+                    var t = System.TimeSpan.FromSeconds(System.Math.Min(away, GrowthRules.OfflineMaxSeconds));
+                    hud.ShowOffline($"AWAY {(int)t.TotalHours}h {t.Minutes}m\n+{GrowthRules.Format(reward)} GOLD");
+                }
+            }
+            loaded = true;
+            ApplyGrowth();
             hud.SetSlots(slots, player.Character);
-            StartStage(0, false);
+            StartStage(Frontier, false);
+            Save();
+        }
+
+        void Save()
+        {
+            if (!loaded) return;
+            save.frontier = Frontier;
+            save.character = player.Character ? player.Character.name : null;
+            SaveSystem.Save(save);
+            nextAutoSave = Time.time + AutoSaveInterval;
+        }
+
+        void OnApplicationPause(bool paused)
+        {
+            if (paused) Save();
+        }
+
+        void OnApplicationQuit() => Save();
+
+        void ApplyGrowth() => player.SetStats(GrowthRules.Attack(save.attackLevel), GrowthRules.MaxHp(save.hpLevel));
+
+        // ---- 강화 (HUD 버튼) ----
+
+        public void UpgradeAttack() => TryUpgrade(ref save.attackLevel);
+        public void UpgradeHp() => TryUpgrade(ref save.hpLevel);
+
+        void TryUpgrade(ref int level)
+        {
+            double cost = GrowthRules.UpgradeCost(level);
+            if (save.gold < cost) return;
+            save.gold -= cost;
+            level++;
+            ApplyGrowth();
+            Save();
         }
 
         void OnDestroy()
@@ -106,6 +164,7 @@ namespace DongHwa.MainField
             if (index < 0 || index >= slots.Length || !player.TransformTo(slots[index])) return;
             hud.SetSlots(slots, player.Character);
             hud.ShowSlots(false);
+            Save();
         }
 
         // ---- 진행 ----
@@ -127,6 +186,7 @@ namespace DongHwa.MainField
         void OnKilled(Enemy _)
         {
             killed++;
+            save.gold += GrowthRules.GoldPerKill(StageIndex);
             if (killed < StageRules.MonsterCount(StageIndex)) return;
 
             Frontier = Mathf.Max(Frontier, StageIndex + 1);
@@ -168,6 +228,13 @@ namespace DongHwa.MainField
             hud.SetSkill(0, player.Skill(0), player.SkillCooldown01(0));
             hud.SetSkill(1, player.Skill(1), player.SkillCooldown01(1));
             hud.SetTransform(player.TransformCooldown01);
+
+            hud.SetGold(GrowthRules.Format(save.gold));
+            double atkCost = GrowthRules.UpgradeCost(save.attackLevel), hpCost = GrowthRules.UpgradeCost(save.hpLevel);
+            hud.SetUpgrade(0, $"ATK {GrowthRules.Attack(save.attackLevel):0}  {GrowthRules.Format(atkCost)}G", save.gold >= atkCost);
+            hud.SetUpgrade(1, $"HP {GrowthRules.MaxHp(save.hpLevel):0}  {GrowthRules.Format(hpCost)}G", save.gold >= hpCost);
+
+            if (Time.time >= nextAutoSave) Save();
         }
 
         void LateUpdate()

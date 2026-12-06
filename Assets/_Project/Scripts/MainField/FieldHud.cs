@@ -33,9 +33,17 @@ namespace DongHwa.MainField
         [SerializeField] Button[] slotButtons = new Button[SlotCount];
         [SerializeField] Text[] slotLabels = new Text[SlotCount];
 
+        [Header("Growth")]
+        [SerializeField] Text goldText;
+        [SerializeField] Button[] upgradeButtons = new Button[2]; // 0 = 공격력, 1 = 체력
+        [SerializeField] Text[] upgradeLabels = new Text[2];
+        [SerializeField] GameObject offlinePanel;
+        [SerializeField] Text offlineText;
+
         // 예전 씬에 새 UI가 아직 없으면 false (Update Main Field Scene으로 채운다).
         public bool IsComplete =>
-            prevButton && transformCooldown && slotPanel &&
+            prevButton && transformCooldown && slotPanel && goldText && offlinePanel && offlineText &&
+            upgradeButtons.Length == 2 && upgradeButtons.All(b => b) && upgradeLabels.All(l => l) &&
             skillButtons.Length == 2 && skillButtons.All(b => b) && skillCooldowns.All(c => c) &&
             slotButtons.Length == SlotCount && slotButtons.All(b => b) && slotLabels.All(l => l);
 
@@ -70,6 +78,23 @@ namespace DongHwa.MainField
         // 변신 버튼 onClick에 연결
         public void ToggleSlots() => ShowSlots(!slotPanel.activeSelf);
         public void ShowSlots(bool show) => slotPanel.SetActive(show);
+
+        public void SetGold(string text) => goldText.text = text + " G";
+
+        public void SetUpgrade(int index, string text, bool affordable)
+        {
+            upgradeLabels[index].text = text;
+            upgradeButtons[index].interactable = affordable;
+        }
+
+        public void ShowOffline(string text)
+        {
+            offlineText.text = text;
+            offlinePanel.SetActive(true);
+        }
+
+        // 오프라인 보상 창 OK 버튼 onClick에 연결
+        public void HideOffline() => offlinePanel.SetActive(false);
 
         public void SetSlots(CharacterData[] characters, CharacterData current)
         {

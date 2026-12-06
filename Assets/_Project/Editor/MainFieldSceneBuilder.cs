@@ -150,6 +150,51 @@ namespace DongHwa.EditorTools
             if (!anySlot) SetArray(game, "slots", new Object[] { hero, redHood, jack, null, null, null });
 
             if (!Get(hud, "transformCooldown")) CreateSkillControls(game, hud, circle);
+            if (!Get(hud, "goldText")) CreateGrowthControls(game, hud);
+        }
+
+        // 왼쪽 위 체력바 아래: 골드, 공격력·체력 강화 버튼. 가운데: 오프라인 보상 창(처음엔 숨김).
+        static void CreateGrowthControls(MainFieldGame game, FieldHud hud)
+        {
+            var root = (RectTransform)hud.transform;
+            var tl = new Vector2(0, 1);
+
+            var gold = Label(root, "GoldText", tl, new Vector2(200, -80), 28);
+            gold.alignment = TextAnchor.MiddleLeft;
+            gold.rectTransform.sizeDelta = new Vector2(320, 40);
+            gold.color = new Color(1f, 0.85f, 0.3f);
+            gold.text = "0 G";
+
+            var atk = UiButton(root, "UpgradeAttackButton", tl, new Vector2(170, -135), new Vector2(260, 50), "ATK", out var atkLabel);
+            UnityEventTools.AddVoidPersistentListener(atk.onClick, game.UpgradeAttack);
+            var hp = UiButton(root, "UpgradeHpButton", tl, new Vector2(170, -195), new Vector2(260, 50), "HP", out var hpLabel);
+            UnityEventTools.AddVoidPersistentListener(hp.onClick, game.UpgradeHp);
+            atkLabel.fontSize = hpLabel.fontSize = 22;
+
+            var panel = Box(root, "OfflinePanel", null, new Vector2(0.5f, 0.5f), Vector2.zero, 0, new Color(0, 0, 0, 0.85f));
+            panel.sizeDelta = new Vector2(520, 260);
+            var text = Label(panel, "Text", new Vector2(0.5f, 0.5f), new Vector2(0, 40), 32);
+            text.rectTransform.sizeDelta = new Vector2(480, 120);
+            var ok = UiButton(panel, "OkButton", new Vector2(0.5f, 0.5f), new Vector2(0, -75), new Vector2(160, 60), "OK", out _);
+            ok.GetComponent<Image>().color = new Color(0.3f, 0.6f, 0.3f, 1f);
+            UnityEventTools.AddVoidPersistentListener(ok.onClick, hud.HideOffline);
+            panel.gameObject.SetActive(false);
+
+            Set(hud, "goldText", gold);
+            SetArray(hud, "upgradeButtons", new Object[] { atk, hp });
+            SetArray(hud, "upgradeLabels", new Object[] { atkLabel, hpLabel });
+            Set(hud, "offlinePanel", panel.gameObject);
+            Set(hud, "offlineText", text);
+        }
+
+        [MenuItem("DongHwa/Delete Save")]
+        static void DeleteSave()
+        {
+            if (EditorUtility.DisplayDialog("Delete Save", "저장 파일(골드, 강화, 진행도)을 삭제할까요? 되돌릴 수 없습니다.", "삭제", "취소"))
+            {
+                SaveSystem.Delete();
+                Debug.Log("[DongHwa] Save deleted.");
+            }
         }
 
         // 오른쪽 아래: 스킬 1·2(공격 버튼 위), 변신 버튼(회피 왼쪽), 변신 버튼 위 슬롯 6칸

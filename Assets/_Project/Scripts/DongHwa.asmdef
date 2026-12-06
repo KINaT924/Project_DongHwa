@@ -1,0 +1,9 @@
+{
+    "name": "DongHwa",
+    "rootNamespace": "DongHwa",
+    "references": [
+        "Unity.InputSystem",
+        "UnityEngine.UI"
+    ],
+    "autoReferenced": true
+}

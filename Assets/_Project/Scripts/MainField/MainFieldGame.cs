@@ -10,14 +10,15 @@ namespace DongHwa.MainField
     {
         // 벨트스크롤 이동 영역: x는 좌우, y는 깊이(위로 갈수록 화면 안쪽).
         public static readonly Rect Field = new(-15f, -4.5f, 30f, 3f);
-        public static Sprite Square { get; private set; }
-
         const float CameraHalfWidth = 10f; // 640px / 32PPU / 2
+
+        [SerializeField] Player player;
+        [SerializeField] FieldHud hud;
+        [SerializeField] Enemy enemyPrefab;
+        [SerializeField] float spawnInterval = 0.8f;
 
         public int StageIndex { get; private set; }
 
-        Player player;
-        FieldHud hud;
         Camera cam;
         InputAction move, attack, dodge;
         int spawned, killed;
@@ -29,7 +30,12 @@ namespace DongHwa.MainField
 
         void Awake()
         {
-            Square = MakeSprite(32, false);
+            if (!player || !hud || !enemyPrefab)
+            {
+                Debug.LogError("[DongHwa] MainFieldGame 참조가 비어 있습니다. 메뉴 DongHwa > Create Main Field Scene 으로 씬을 다시 만들거나 인스펙터에서 연결하세요.", this);
+                enabled = false;
+                return;
+            }
             cam = Camera.main;
 
             move = new InputAction("Move", InputActionType.Value);
@@ -45,18 +51,15 @@ namespace DongHwa.MainField
             dodge.AddBinding("<Keyboard>/k");
             move.Enable(); attack.Enable(); dodge.Enable();
 
-            BuildBackdrop();
-            player = new GameObject("Player").AddComponent<Player>();
-            player.Init(move, attack, dodge);
+            player.BindInput(move, attack, dodge);
             player.Died += () => StartCoroutine(Transition(StageIndex, 1.5f));
-            hud = FieldHud.Create(MakeSprite(128, true));
-
-            StartStage(0);
         }
+
+        void Start() => StartStage(0);
 
         void OnDestroy()
         {
-            move.Dispose(); attack.Dispose(); dodge.Dispose();
+            move?.Dispose(); attack?.Dispose(); dodge?.Dispose();
         }
 
         void StartStage(int index)
@@ -78,7 +81,7 @@ namespace DongHwa.MainField
                 && Enemy.Alive.Count < StageRules.MaxAlive && Time.time >= nextSpawn)
             {
                 Spawn();
-                nextSpawn = Time.time + 0.8f;
+                nextSpawn = Time.time + spawnInterval;
             }
 
             hud.SetHp(player.Hp / player.MaxHp);
@@ -98,8 +101,7 @@ namespace DongHwa.MainField
             float side = Random.value < 0.5f ? -1 : 1;
             var pos = ClampToField(new Vector2(cam.transform.position.x + side * (CameraHalfWidth + 1),
                                                Random.Range(Field.yMin, Field.yMax)));
-            var enemy = new GameObject("Enemy").AddComponent<Enemy>();
-            enemy.transform.position = pos;
+            var enemy = Instantiate(enemyPrefab, pos, Quaternion.identity);
             enemy.Init(player, StageRules.MonsterHp(StageIndex), StageRules.MonsterDamage(StageIndex));
             enemy.Killed += OnKilled;
             spawned++;
@@ -119,32 +121,11 @@ namespace DongHwa.MainField
             StartStage(nextIndex);
         }
 
-        void BuildBackdrop()
+        // 씬 뷰에서 이동 영역을 보여준다.
+        void OnDrawGizmos()
         {
-            // shortcut: 단색 바닥, 동화별 배경 아트가 나오면 교체.
-            var ground = new GameObject("Ground").AddComponent<SpriteRenderer>();
-            ground.sprite = Square;
-            ground.color = new Color(0.35f, 0.5f, 0.3f);
-            ground.transform.position = new Vector2(Field.center.x, Field.yMin - 1f);
-            ground.transform.localScale = new Vector3(Field.width + 2 * CameraHalfWidth, Field.height + 2.5f, 1);
-            ground.sortingOrder = -10000;
-        }
-
-        // pivot을 발밑(아래 가운데)에 둔 단색 사각형 또는 원 스프라이트.
-        static Sprite MakeSprite(int size, bool circle)
-        {
-            var tex = new Texture2D(size, size) { filterMode = FilterMode.Point };
-            var pixels = new Color32[size * size];
-            float r = size / 2f;
-            for (int y = 0; y < size; y++)
-            for (int x = 0; x < size; x++)
-            {
-                bool inside = !circle || new Vector2(x + 0.5f - r, y + 0.5f - r).sqrMagnitude <= r * r;
-                pixels[y * size + x] = inside ? new Color32(255, 255, 255, 255) : new Color32(0, 0, 0, 0);
-            }
-            tex.SetPixels32(pixels);
-            tex.Apply();
-            return Sprite.Create(tex, new Rect(0, 0, size, size), circle ? new Vector2(0.5f, 0.5f) : new Vector2(0.5f, 0f), size);
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawWireCube(Field.center, Field.size);
         }
     }
 }

@@ -3,24 +3,20 @@ using UnityEngine;
 namespace DongHwa.MainField
 {
     // 플레이어와 몬스터 공통: 체력, 피격 깜빡임, 넉백, 벨트스크롤 깊이 정렬.
+    // 루트는 발밑 위치, 자식 Body가 외형(스프라이트, 크기, 색)을 맡는다.
     public abstract class Unit : MonoBehaviour
     {
+        [SerializeField] protected SpriteRenderer body;
+
         public float MaxHp { get; protected set; }
         public float Hp { get; protected set; }
         public bool Dead => Hp <= 0;
 
-        protected SpriteRenderer body;
         protected Color baseColor;
         float flashUntil;
         float knockback;
 
-        protected void InitBody(Color color, Vector2 size)
-        {
-            body = gameObject.AddComponent<SpriteRenderer>();
-            body.sprite = MainFieldGame.Square;
-            body.color = baseColor = color;
-            transform.localScale = size;
-        }
+        protected virtual void Awake() => baseColor = body.color;
 
         public virtual void TakeHit(float damage, float dirX)
         {

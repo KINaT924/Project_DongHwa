@@ -10,9 +10,10 @@ namespace DongHwa.MainField
     // - 반복 중에는 BOSS/GO 버튼으로 최전선 스테이지에 다시 도전하고, < > 로 열린 스테이지를 골라 파밍한다.
     public class MainFieldGame : MonoBehaviour
     {
-        // 벨트스크롤 이동 영역: x는 좌우, y는 깊이(위로 갈수록 화면 안쪽).
-        public static readonly Rect Field = new(-15f, -4.5f, 30f, 3f);
-        const float CameraHalfWidth = 10f; // 640px / 32PPU / 2
+        // 3/4 탑다운 맵 영역. 카메라 한 화면(20×11.25)보다 넓어 카메라가 따라다닌다.
+        public static readonly Rect Field = new(-15f, -10f, 30f, 20f);
+        const float CameraHalfWidth = 10f;     // 640px / 32PPU / 2
+        const float CameraHalfHeight = 5.625f; // 360px / 32PPU / 2
 
         [SerializeField] Player player;
         [SerializeField] FieldHud hud;
@@ -97,7 +98,7 @@ namespace DongHwa.MainField
             nextSpawn = Time.time + 0.5f;
             foreach (var e in Enemy.Alive.ToArray()) Destroy(e.gameObject);
             Enemy.Alive.Clear();
-            player.transform.position = new Vector2(Field.xMin + 3, Field.center.y);
+            player.transform.position = Field.center;
             player.Revive();
             transitioning = false;
         }
@@ -147,18 +148,25 @@ namespace DongHwa.MainField
 
         void LateUpdate()
         {
-            var p = cam.transform.position;
-            float x = Mathf.Clamp(player.transform.position.x, Field.xMin + CameraHalfWidth, Field.xMax - CameraHalfWidth);
-            cam.transform.position = new Vector3(Mathf.Lerp(p.x, x, 8f * Time.deltaTime), p.y, p.z);
+            var p = player.transform.position;
+            var goal = new Vector3(
+                Mathf.Clamp(p.x, Field.xMin + CameraHalfWidth, Field.xMax - CameraHalfWidth),
+                Mathf.Clamp(p.y, Field.yMin + CameraHalfHeight, Field.yMax - CameraHalfHeight),
+                cam.transform.position.z);
+            cam.transform.position = Vector3.Lerp(cam.transform.position, goal, 8f * Time.deltaTime);
         }
 
         void Spawn()
         {
             bool boss = StageRules.IsBoss(StageIndex);
-            // 화면 바로 바깥 좌우 중 한쪽에서 등장, 보스는 오른쪽에서
-            float side = boss || Random.value < 0.5f ? 1 : -1;
-            var pos = ClampToField(new Vector2(cam.transform.position.x + side * (CameraHalfWidth + 1),
-                                               boss ? Field.center.y : Random.Range(Field.yMin, Field.yMax)));
+            // 화면 바로 바깥 테두리의 임의 지점에서 등장, 보스는 화면 위쪽에서
+            var c = (Vector2)cam.transform.position;
+            var half = new Vector2(CameraHalfWidth + 1, CameraHalfHeight + 1);
+            Vector2 offset;
+            if (boss) offset = new Vector2(0, half.y);
+            else if (Random.value < 0.5f) offset = new Vector2(Random.value < 0.5f ? -half.x : half.x, Random.Range(-half.y, half.y));
+            else offset = new Vector2(Random.Range(-half.x, half.x), Random.value < 0.5f ? -half.y : half.y);
+            var pos = ClampToField(c + offset);
             var enemy = Instantiate(boss ? bossPrefab : enemyPrefab, pos, Quaternion.identity);
             if (boss) enemy.Init(player, StageRules.BossHp(StageIndex), StageRules.BossDamage(StageIndex));
             else enemy.Init(player, StageRules.MonsterHp(StageIndex), StageRules.MonsterDamage(StageIndex));

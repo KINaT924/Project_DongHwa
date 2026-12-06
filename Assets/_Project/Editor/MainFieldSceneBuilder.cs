@@ -53,12 +53,12 @@ namespace DongHwa.EditorTools
             // shortcut: 단색 바닥, 동화별 배경 아트가 나오면 교체.
             var field = MainFieldGame.Field;
             var ground = MakeSprite("Ground", null, square, new Color(0.35f, 0.5f, 0.3f));
-            ground.transform.position = new Vector2(field.center.x, field.yMin - 1f);
-            ground.transform.localScale = new Vector3(field.width + 20f, field.height + 2.5f, 1);
+            ground.transform.position = new Vector2(field.center.x, field.yMin - 2f); // 피벗이 아래라 맵 아래 여백부터 덮는다
+            ground.transform.localScale = new Vector3(field.width + 4f, field.height + 4f, 1);
             ground.sortingOrder = -10000;
 
             var player = new GameObject("Player").AddComponent<Player>();
-            player.transform.position = new Vector2(field.xMin + 3, field.center.y);
+            player.transform.position = field.center;
             var body = MakeSprite("Body", player.transform, square, new Color(0.3f, 0.55f, 1f));
             body.transform.localScale = new Vector3(1f, 1.5f, 1);
             var slash = MakeSprite("Slash", player.transform, square, new Color(1, 1, 1, 0.5f));
@@ -103,7 +103,7 @@ namespace DongHwa.EditorTools
         {
             SetIfEmpty(game, "enemyPrefab", LoadOrCreateEnemyPrefab(EnemyPrefabPath, square, new Color(0.9f, 0.3f, 0.3f), new Vector2(1f, 1.2f), null));
             SetIfEmpty(game, "bossPrefab", LoadOrCreateEnemyPrefab(BossPrefabPath, square, new Color(0.6f, 0.25f, 0.8f), new Vector2(1.8f, 2.4f),
-                e => { Set(e, "range", 1.8f); Set(e, "depth", 0.6f); Set(e, "windup", 0.8f); }));
+                e => { Set(e, "range", 1.8f); Set(e, "windup", 0.8f); }));
 
             if (!Get(hud, "prevButton")) CreateStageControls(game, hud);
         }

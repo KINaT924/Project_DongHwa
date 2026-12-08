@@ -109,10 +109,25 @@ namespace DongHwa.EditorTools
             if (!Get(hud, "prevButton")) CreateStageControls(game, hud);
 
             // 변신 캐릭터·스킬 데이터 (이미 있으면 그대로 사용)
-            var hero = Character("Hero", c => { c.displayName = "Hero"; c.color = new Color(0.3f, 0.55f, 1f); });
+            // shortcut: 주인공 스킬 2개는 임시(기획 미정), 내용이 정해지면 교체.
+            var hero = Character("Hero", c =>
+            {
+                c.displayName = "Hero"; c.color = new Color(0.3f, 0.55f, 1f);
+                c.skill1 = Skill("Hero_Slash", square, s =>
+                {
+                    s.displayName = "Hero Slash"; s.shape = SkillData.Shape.Cone; s.cooldown = 4f; s.damageMultiplier = 2f;
+                    s.range = 2.2f; s.arc = 140f; s.effectColor = new Color(1f, 1f, 1f, 0.6f);
+                });
+                c.skill2 = Skill("Hero_Shockwave", circle, s =>
+                {
+                    s.displayName = "Shockwave"; s.shape = SkillData.Shape.Circle; s.cooldown = 7f; s.damageMultiplier = 3f;
+                    s.range = 0f; s.radius = 2f; s.stun = 0.5f; s.effectColor = new Color(0.4f, 0.6f, 1f, 0.5f);
+                });
+            });
+            // 합류 스테이지: 2챕터(빨간 망토)·3챕터(잭) 중간. shortcut: 챕터별 동화 배정은 임시.
             var redHood = Character("RedHood", c =>
             {
-                c.displayName = "Red Hood"; c.color = new Color(1f, 0.45f, 0.6f); c.bodySize = new Vector2(0.9f, 1.4f);
+                c.displayName = "Red Hood"; c.unlockStage = 14; c.color = new Color(1f, 0.45f, 0.6f); c.bodySize = new Vector2(0.9f, 1.4f);
                 c.moveSpeed = 4.5f; c.attackMultiplier = 0.8f; c.attackRange = 1.3f; c.attackArc = 100f; c.attackCooldown = 0.18f; // 근접 연타
                 c.skill1 = Skill("RedHood_Basket", circle, s =>
                 {
@@ -127,7 +142,7 @@ namespace DongHwa.EditorTools
             });
             var jack = Character("Jack", c =>
             {
-                c.displayName = "Jack"; c.color = new Color(0.2f, 0.85f, 0.8f);
+                c.displayName = "Jack"; c.unlockStage = 24; c.color = new Color(0.2f, 0.85f, 0.8f);
                 c.moveSpeed = 5.5f; c.attackRange = 1.6f; // 기동형
                 c.skill1 = Skill("Jack_Beanstalk", circle, s =>
                 {

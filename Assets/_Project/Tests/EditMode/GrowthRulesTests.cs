@@ -30,6 +30,32 @@ public class GrowthRulesTests
     public void OfflineGold_IsZeroWhenNotEarned(int stage, double seconds) =>
         Assert.AreEqual(0, GrowthRules.OfflineGold(stage, seconds));
 
+    [TestCase(0, 0)]
+    [TestCase(4, 0)]
+    [TestCase(5, 1)]
+    [TestCase(12, 2)]
+    [TestCase(-3, 0)]
+    public void FairyLevel_RisesEveryFiveFragments(int fragments, int level) =>
+        Assert.AreEqual(level, GrowthRules.FairyLevel(fragments));
+
+    [Test]
+    public void TransformDuration_StartsAtFifteenAndGrowsWithFairyLevel()
+    {
+        Assert.AreEqual(15f, GrowthRules.TransformDuration(0));
+        Assert.AreEqual(GrowthRules.TransformDuration(0), GrowthRules.TransformDuration(4));
+        Assert.Greater(GrowthRules.TransformDuration(5), GrowthRules.TransformDuration(4));
+    }
+
+    [Test]
+    public void Character_UnlocksWhenFrontierReachesItsStage()
+    {
+        var c = UnityEngine.ScriptableObject.CreateInstance<CharacterData>();
+        c.unlockStage = 14;
+        Assert.IsFalse(c.IsUnlocked(13));
+        Assert.IsTrue(c.IsUnlocked(14));
+        UnityEngine.Object.DestroyImmediate(c);
+    }
+
     [TestCase(999, "999")]
     [TestCase(1500, "1.5K")]
     [TestCase(1000000, "1M")]

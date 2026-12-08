@@ -12,6 +12,11 @@ namespace DongHwa.MainField
         public Color color = Color.white;
         public Vector2 bodySize = new(1f, 1.5f);
 
+        [Tooltip("이 스테이지 인덱스(0부터)에 도달하면 스토리로 합류해 변신할 수 있다. 0 = 처음부터")]
+        public int unlockStage;
+
+        public bool IsUnlocked(int frontier) => frontier >= unlockStage;
+
         [Header("Move / Attack")]
         public float moveSpeed = 4f;
         public float attackMultiplier = 1f;

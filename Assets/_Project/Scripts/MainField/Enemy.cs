@@ -22,6 +22,7 @@ namespace DongHwa.MainField
         float damage, nextAttack, hitAt = -1, stunUntil;
 
         bool Stunned => Time.time < stunUntil;
+        public bool WindingUp => hitAt >= 0; // 공격 예고 중 (오토 회피가 본다)
 
         // 기절: 이동·공격을 멈추고 진행 중인 공격 예고도 취소한다.
         public void Stun(float seconds)

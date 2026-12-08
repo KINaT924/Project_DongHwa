@@ -14,6 +14,15 @@ namespace DongHwa.MainField
         public static float MaxHp(int level) => 100f + 20f * level;
         public static double UpgradeCost(int level) => System.Math.Floor(20 * System.Math.Pow(1.15, level));
 
+        // 동화율: 캐릭터 조각 5개마다 1단계, 단계마다 변신 유지 시간이 늘어난다.
+        // shortcut: 단계당 +3초는 임시값(기획 미정), 수치표가 나오면 교체.
+        public const int FragmentsPerFairyLevel = 5;
+        public const float BaseTransformSeconds = 15f;
+        const float TransformSecondsPerLevel = 3f;
+
+        public static int FairyLevel(int fragments) => Mathf.Max(0, fragments) / FragmentsPerFairyLevel;
+        public static float TransformDuration(int fragments) => BaseTransformSeconds + TransformSecondsPerLevel * FairyLevel(fragments);
+
         public static double GoldPerKill(int stageIndex) =>
             System.Math.Round(5 * System.Math.Pow(1.1, stageIndex)) * (StageRules.IsBoss(stageIndex) ? 10 : 1);
 

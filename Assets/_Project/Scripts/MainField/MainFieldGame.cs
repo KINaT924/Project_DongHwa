@@ -86,7 +86,6 @@ namespace DongHwa.MainField
             {
                 save = data;
                 Frontier = save.frontier;
-                player.SetCharacter(System.Array.Find(slots, c => c && c.name == save.character));
 
                 double away = SaveSystem.SecondsSince(save);
                 double reward = GrowthRules.OfflineGold(Frontier - 1, away);
@@ -94,12 +93,11 @@ namespace DongHwa.MainField
                 {
                     save.gold += reward;
                     var t = System.TimeSpan.FromSeconds(System.Math.Min(away, GrowthRules.OfflineMaxSeconds));
-                    hud.ShowOffline($"AWAY {(int)t.TotalHours}h {t.Minutes}m\n+{GrowthRules.Format(reward)} GOLD");
+                    hud.ShowPopup($"AWAY {(int)t.TotalHours}h {t.Minutes}m\n+{GrowthRules.Format(reward)} GOLD");
                 }
             }
             loaded = true;
             ApplyGrowth();
-            hud.SetSlots(slots, player.Character);
             StartStage(Frontier, false);
             Save();
         }
@@ -108,7 +106,6 @@ namespace DongHwa.MainField
         {
             if (!loaded) return;
             save.frontier = Frontier;
-            save.character = player.Character ? player.Character.name : null;
             SaveSystem.Save(save);
             nextAutoSave = Time.time + AutoSaveInterval;
         }
@@ -166,10 +163,36 @@ namespace DongHwa.MainField
 
         public void TransformToSlot(int index)
         {
-            if (index < 0 || index >= slots.Length || !player.TransformTo(slots[index])) return;
-            hud.SetSlots(slots, player.Character);
+            if (index < 0 || index >= slots.Length || !CanPick(slots[index])) return;
+            var c = slots[index];
+            if (!player.TransformTo(c, GrowthRules.TransformDuration(save.FragmentsOf(c.name)))) return;
             hud.ShowSlots(false);
-            Save();
+        }
+
+        bool CanPick(CharacterData c) => c && c.IsUnlocked(Frontier) && c != player.Character && c != player.BaseCharacter;
+
+        // 오토 변신: 슬롯 순서대로 돌아가며 고른다.
+        // shortcut: 순서 규칙은 기획 미정, 정해지면 교체.
+        int autoSlot = -1;
+
+        void AutoTransform()
+        {
+            for (int n = 1; n <= slots.Length; n++)
+            {
+                int i = (autoSlot + n) % slots.Length;
+                if (!CanPick(slots[i])) continue;
+                autoSlot = i;
+                TransformToSlot(i);
+                return;
+            }
+        }
+
+        // 최전선이 넘어가며 합류한 캐릭터를 알린다(스토리 합류 연출 자리).
+        void AnnounceJoins(int oldFrontier)
+        {
+            foreach (var c in slots)
+                if (c && c != player.BaseCharacter && !c.IsUnlocked(oldFrontier) && c.IsUnlocked(Frontier))
+                    hud.ShowPopup($"{c.displayName} JOINED!\nTransform unlocked");
         }
 
         // ---- 진행 ----
@@ -194,7 +217,9 @@ namespace DongHwa.MainField
             save.gold += GrowthRules.GoldPerKill(StageIndex);
             if (killed < StageRules.MonsterCount(StageIndex)) return;
 
+            int oldFrontier = Frontier;
             Frontier = Mathf.Max(Frontier, StageIndex + 1);
+            if (Frontier != oldFrontier) AnnounceJoins(oldFrontier);
             if (Farming) StartCoroutine(Transition(StageIndex, true, 0.5f));
             else StartCoroutine(Transition(StageIndex + 1, false, 1f));
         }
@@ -233,6 +258,8 @@ namespace DongHwa.MainField
             hud.SetSkill(0, player.Skill(0), player.SkillCooldown01(0));
             hud.SetSkill(1, player.Skill(1), player.SkillCooldown01(1));
             hud.SetTransform(player.TransformCooldown01);
+            hud.SetSlots(slots, CanPick, Frontier);
+            if (player.Auto && !player.Transformed && player.CanTransform && Enemy.Alive.Count > 0) AutoTransform();
 
             hud.SetGold(GrowthRules.Format(save.gold));
             double atkCost = GrowthRules.UpgradeCost(save.attackLevel), hpCost = GrowthRules.UpgradeCost(save.hpLevel);

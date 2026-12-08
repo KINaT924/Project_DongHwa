@@ -20,5 +20,5 @@ MonoBehaviour:
   attackRange: 1.5
   attackArc: 120
   attackCooldown: 0.3
-  skill1: {fileID: 0}
-  skill2: {fileID: 0}
+  skill1: {fileID: 11400000, guid: c5e1e0b7ecf847859b828ef7e88068fe, type: 2}
+  skill2: {fileID: 11400000, guid: b3aaef60c35c48f58b23005620a4fb12, type: 2}

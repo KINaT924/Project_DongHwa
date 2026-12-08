@@ -87,23 +87,26 @@ namespace DongHwa.MainField
             upgradeButtons[index].interactable = affordable;
         }
 
-        public void ShowOffline(string text)
+        // 오프라인 보상, 캐릭터 합류 알림 등 가운데 팝업
+        public void ShowPopup(string text)
         {
             offlineText.text = text;
             offlinePanel.SetActive(true);
         }
 
-        // 오프라인 보상 창 OK 버튼 onClick에 연결
+        // 팝업 OK 버튼 onClick에 연결 (씬에 연결된 이름이라 바꾸지 않는다)
         public void HideOffline() => offlinePanel.SetActive(false);
 
-        public void SetSlots(CharacterData[] characters, CharacterData current)
+        // canPick: 지금 고를 수 있는 캐릭터인지 (합류 전·현재 모습·주인공은 false)
+        public void SetSlots(CharacterData[] characters, System.Func<CharacterData, bool> canPick, int frontier)
         {
             for (int i = 0; i < SlotCount; i++)
             {
                 var c = i < characters.Length ? characters[i] : null;
-                slotButtons[i].interactable = c && c != current;
-                slotButtons[i].targetGraphic.color = c ? c.color : new Color(1, 1, 1, 0.15f);
-                slotLabels[i].text = c ? c.displayName : "";
+                bool unlocked = c && c.IsUnlocked(frontier);
+                slotButtons[i].interactable = c && canPick(c);
+                slotButtons[i].targetGraphic.color = unlocked ? c.color : new Color(1, 1, 1, 0.15f);
+                slotLabels[i].text = !c ? "" : unlocked ? c.displayName : "LOCK";
             }
         }
     }

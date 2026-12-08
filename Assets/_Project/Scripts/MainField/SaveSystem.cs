@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
@@ -11,8 +12,12 @@ namespace DongHwa.MainField
         public double gold;
         public int attackLevel;
         public int hpLevel;
-        public string character;   // CharacterData 에셋 이름
         public long savedAtUtcTicks;
+
+        [Header("Character fragments (동화율)")]
+        public List<CharacterFragments> fragments = new();
+
+        public int FragmentsOf(string character) => fragments.Find(f => f.character == character)?.count ?? 0;
 
         [Header("Gacha tickets")]
         public int characterTickets;
@@ -24,6 +29,13 @@ namespace DongHwa.MainField
         public int chessMovesUsed;
         public int chessCol = 3, chessRow = 3;
         public int chessPiece = -1; // 뽑았지만 아직 이동하지 않은 기물, -1 = 없음 (앱을 껐다 켜도 다시 뽑지 못하게 저장)
+    }
+
+    [Serializable]
+    public class CharacterFragments
+    {
+        public string character;   // CharacterData 에셋 이름
+        public int count;
     }
 
     // persistentDataPath/save.json 에 저장한다.

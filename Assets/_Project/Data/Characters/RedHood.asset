@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: DongHwa::DongHwa.MainField.CharacterData
   displayName: Red Hood
   color: {r: 1, g: 0.45, b: 0.6, a: 1}
+  unlockStage: 14
   bodySize: {x: 0.9, y: 1.4}
   moveSpeed: 4.5
   attackMultiplier: 0.8

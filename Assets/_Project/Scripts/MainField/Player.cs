@@ -1,11 +1,13 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace DongHwa.MainField
 {
     // 3/4 탑다운 주인공. 8방향 이동, 바라보는 방향의 부채꼴 기본 공격, 회피.
-    // 동화 캐릭터로 변신하면 외형·기본 공격 스타일·스킬 1·2가 그 캐릭터 것으로 바뀐다.
+    // 동화 캐릭터로 변신하면 외형·기본 공격 스타일·스킬 1·2가 그 캐릭터 것으로 바뀌고, 유지 시간이 끝나면 주인공으로 돌아온다.
+    // 스킬 쿨타임은 캐릭터마다 따로 돈다(변신해도 초기화되지 않는다).
     public class Player : Unit
     {
         [Header("Character")]
@@ -26,10 +28,14 @@ namespace DongHwa.MainField
         [Header("Auto")]
         [Tooltip("오토일 때 이 거리 안에 적이 있으면 준비된 스킬을 쓴다")]
         [SerializeField] float autoSkillRange = 3f;
+        [Tooltip("오토일 때 이 거리 안의 적이 공격 예고 중이면 회피한다")]
+        [SerializeField] float autoDodgeRange = 2f;
 
         public event Action Died;
         public bool Auto { get; set; }
         public CharacterData Character { get; private set; }
+        public CharacterData BaseCharacter => baseCharacter;
+        public bool Transformed => Character != baseCharacter;
 
         const float CenterHeight = 0.6f; // 발밑에서 몸 중심까지
 
@@ -38,8 +44,8 @@ namespace DongHwa.MainField
 
         InputAction move, attack, dodge, skill1, skill2;
         Vector2 facing = Vector2.right, dodgeDir;
-        float nextAttack, nextDodge, dodgeUntil, slashUntil, transformingUntil, transformReadyAt;
-        readonly float[] skillReadyAt = new float[2];
+        float nextAttack, nextDodge, dodgeUntil, slashUntil, transformingUntil, transformReadyAt, transformEndsAt;
+        readonly Dictionary<CharacterData, float[]> skillReadyAt = new();
 
         bool Dodging => Time.time < dodgeUntil;
         bool Transforming => Time.time < transformingUntil;
@@ -73,32 +79,36 @@ namespace DongHwa.MainField
             MaxHp = maxHp;
         }
 
-        // 저장된 캐릭터로 바로 바꾼다(연출·쿨타임 없음).
-        public void SetCharacter(CharacterData c)
-        {
-            if (c) Apply(c);
-        }
-
         // ---- 변신 ----
 
         public bool CanTransform => !Dead && !Transforming && Time.time >= transformReadyAt;
         public float TransformCooldown01 => Mathf.Clamp01((transformReadyAt - Time.time) / (transformTime + transformCooldown));
 
-        public bool TransformTo(CharacterData c)
+        // duration: 연출이 끝난 뒤 변신이 유지되는 시간(동화율로 늘어난다)
+        public bool TransformTo(CharacterData c, float duration)
         {
-            if (!c || c == Character || !CanTransform) return false;
+            if (!c || c == Character || c == baseCharacter || !CanTransform) return false;
             Apply(c);
             transformingUntil = Time.time + transformTime; // 연출 중에는 무적, 행동 불가
             transformReadyAt = transformingUntil + transformCooldown;
+            transformEndsAt = transformingUntil + duration;
             return true;
         }
+
+        // 남은 변신 유지 시간(초), 변신 중이 아니면 0
+        public float TransformRemaining => Transformed ? Mathf.Max(0, transformEndsAt - Time.time) : 0;
 
         void Apply(CharacterData c)
         {
             Character = c;
             baseColor = c.color;
             body.transform.localScale = new Vector3(c.bodySize.x, c.bodySize.y, 1);
-            skillReadyAt[0] = skillReadyAt[1] = 0;
+        }
+
+        float[] ReadyAt(CharacterData c)
+        {
+            if (!skillReadyAt.TryGetValue(c, out var t)) skillReadyAt[c] = t = new float[2];
+            return t;
         }
 
         // ---- 스킬 ----
@@ -108,14 +118,15 @@ namespace DongHwa.MainField
         public float SkillCooldown01(int i)
         {
             var s = Skill(i);
-            return s ? Mathf.Clamp01((skillReadyAt[i] - Time.time) / s.cooldown) : 0;
+            return s ? Mathf.Clamp01((ReadyAt(Character)[i] - Time.time) / s.cooldown) : 0;
         }
 
         void TryCast(int i)
         {
             var s = Skill(i);
-            if (!s || Time.time < skillReadyAt[i]) return;
-            skillReadyAt[i] = Time.time + s.cooldown;
+            var readyAt = ReadyAt(Character);
+            if (!s || Time.time < readyAt[i]) return;
+            readyAt[i] = Time.time + s.cooldown;
             SkillCaster.Cast(s, transform.position, facing, Power);
         }
 
@@ -124,6 +135,7 @@ namespace DongHwa.MainField
         void Update()
         {
             if (Dead || move == null || Transforming) return;
+            if (Transformed && Time.time >= transformEndsAt) Apply(baseCharacter); // 유지 시간이 끝나면 주인공으로
             if (Dodging)
             {
                 Move(dodgeDir * (dodgeDistance / dodgeTime) * Time.deltaTime);
@@ -132,9 +144,10 @@ namespace DongHwa.MainField
 
             var input = Vector2.ClampMagnitude(move.ReadValue<Vector2>(), 1f);
             bool wantAttack = attack.IsPressed(); // 누르고 있으면 계속 공격
-            bool enemyNear = false;
+            bool enemyNear = false, autoDodge = false;
+            Vector2 autoDodgeDir = default;
             // 오토 중에도 조이스틱을 움직이면 그 순간은 직접 조작이 우선한다.
-            if (Auto && input.sqrMagnitude < 0.01f) AutoInput(ref input, ref wantAttack, out enemyNear);
+            if (Auto && input.sqrMagnitude < 0.01f) AutoInput(ref input, ref wantAttack, out enemyNear, out autoDodge, out autoDodgeDir);
 
             if (input.sqrMagnitude > 0.01f) facing = input.normalized;
             Move(input * Character.moveSpeed * Time.deltaTime);
@@ -143,23 +156,37 @@ namespace DongHwa.MainField
             if (skill1.WasPressedThisFrame() || enemyNear) TryCast(0);
             if (skill2.WasPressedThisFrame() || enemyNear) TryCast(1);
 
-            if (dodge.WasPressedThisFrame() && Time.time >= nextDodge)
+            if (Time.time >= nextDodge)
             {
-                dodgeDir = input.sqrMagnitude > 0.01f ? input.normalized : facing;
-                dodgeUntil = Time.time + dodgeTime;
-                nextDodge = dodgeUntil + dodgeCooldown;
+                if (dodge.WasPressedThisFrame()) StartDodge(input.sqrMagnitude > 0.01f ? input.normalized : facing);
+                else if (autoDodge) StartDodge(autoDodgeDir);
             }
         }
 
-        // 오토: 가장 가까운 적에게 다가가 사거리 안이면 그쪽을 보고 공격한다. 회피는 쓰지 않는다.
-        void AutoInput(ref Vector2 input, ref bool wantAttack, out bool enemyNear)
+        void StartDodge(Vector2 dir)
         {
-            enemyNear = false;
+            dodgeDir = dir;
+            dodgeUntil = Time.time + dodgeTime;
+            nextDodge = dodgeUntil + dodgeCooldown;
+        }
+
+        // 오토: 가장 가까운 적에게 다가가 사거리 안이면 그쪽을 보고 공격한다.
+        // 가까운 적이 공격 예고 중이면 그 적 반대쪽으로 회피한다.
+        void AutoInput(ref Vector2 input, ref bool wantAttack, out bool enemyNear, out bool dodgeNow, out Vector2 dodgeAway)
+        {
+            enemyNear = dodgeNow = false;
+            dodgeAway = default;
             Enemy nearest = null;
             float best = float.MaxValue;
             foreach (var e in Enemy.Alive)
             {
-                float dist = ((Vector2)(e.transform.position - transform.position)).sqrMagnitude;
+                var toMe = (Vector2)(transform.position - e.transform.position);
+                if (!dodgeNow && e.WindingUp && toMe.magnitude <= autoDodgeRange)
+                {
+                    dodgeNow = true;
+                    dodgeAway = toMe == Vector2.zero ? -facing : toMe.normalized;
+                }
+                float dist = toMe.sqrMagnitude;
                 if (dist < best) { best = dist; nearest = e; }
             }
             if (!nearest) return;

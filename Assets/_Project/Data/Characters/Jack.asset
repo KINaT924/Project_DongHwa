@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: DongHwa::DongHwa.MainField.CharacterData
   displayName: Jack
   color: {r: 0.2, g: 0.85, b: 0.8, a: 1}
-  unlockStage: 24
   bodySize: {x: 1, y: 1.5}
+  unlockStage: 24
   moveSpeed: 5.5
   attackMultiplier: 1
   attackRange: 1.6

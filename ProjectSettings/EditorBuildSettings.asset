@@ -6,8 +6,17 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/_Project/Scenes/MainField.unity
-    guid: 112a1faeb9fb9f54f84b89d840950c9b
+    path: Assets/_Project/Scenes/Tutorial.unity
+    guid: 0c63bd3c4751aa042bc7714a8e8fd899
+  - enabled: 1
+    path: Assets/_Project/Scenes/TrialHall.unity
+    guid: e24d8fbb3f825f1428fcafd0e400b5c7
+  - enabled: 1
+    path: Assets/_Project/Scenes/ChessBoard.unity
+    guid: ecc6b000e69f89b48b6c999ad843f912
+  - enabled: 1
+    path: Assets/_Project/Scenes/Run.unity
+    guid: dafb33b73b4c40449992b7858f1ce50d
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

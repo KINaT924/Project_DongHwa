@@ -1,0 +1,975 @@
+fileFormatVersion: 2
+guid: 9fc8a9b5b9b839048873c9d1b526da15
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6300487355759073710
+    second: Mist_0
+  - first:
+      213: -1517661170839436684
+    second: Mist_1
+  - first:
+      213: -5904447508935501849
+    second: Mist_2
+  - first:
+      213: -3687255509878343586
+    second: Mist_3
+  - first:
+      213: -8669791400299733024
+    second: Mist_4
+  - first:
+      213: 1427895769544009454
+    second: Mist_5
+  - first:
+      213: -5604330010604837662
+    second: Mist_6
+  - first:
+      213: -9153628186196006219
+    second: Mist_7
+  - first:
+      213: 7366513966555656628
+    second: Mist_8
+  - first:
+      213: 7680284607571099294
+    second: Mist_9
+  - first:
+      213: 1713351530150649285
+    second: Mist_10
+  - first:
+      213: -8654192426630051273
+    second: Mist_11
+  - first:
+      213: 8987369701430573702
+    second: Mist_12
+  - first:
+      213: 107599966656348562
+    second: Mist_13
+  - first:
+      213: 4814658098116870935
+    second: Mist_14
+  - first:
+      213: -5427428200351507458
+    second: Mist_15
+  - first:
+      213: 3884476090908812417
+    second: Mist_16
+  - first:
+      213: 992359776971312605
+    second: Mist_17
+  - first:
+      213: 2223346177866270808
+    second: Mist_18
+  - first:
+      213: 878930027681271141
+    second: Mist_19
+  - first:
+      213: 2112503278976381610
+    second: Mist_20
+  - first:
+      213: 5765859217395254915
+    second: Mist_21
+  - first:
+      213: 5889180806485570503
+    second: Mist_22
+  - first:
+      213: -7590469249591033938
+    second: Mist_23
+  - first:
+      213: 7811360944064600236
+    second: Mist_24
+  - first:
+      213: 3655405564099389241
+    second: Mist_25
+  - first:
+      213: 3839862992822682167
+    second: Mist_26
+  - first:
+      213: 4428240537105365302
+    second: Mist_27
+  - first:
+      213: -8321491629387821970
+    second: Mist_28
+  - first:
+      213: -3303681776463253530
+    second: Mist_29
+  - first:
+      213: 4672569098500118333
+    second: Mist_30
+  - first:
+      213: -1256337491708813272
+    second: Mist_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Mist_0
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 5
+        width: 630
+        height: 338
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 256e320a12c2098a0800000000000000
+      internalID: -6300487355759073710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mist_1
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 283
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47246beb43f20fae0800000000000000
+      internalID: -1517661170839436684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mist_2
+      rect:
+        serializedVersion: 2
+        x: 559
+        y: 281
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e795f216403f0ea0800000000000000
+      internalID: -5904447508935501849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mist_3
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 268
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e58799156ac34dcc0800000000000000
+      internalID: -3687255509878343586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mist_4
+      rect:
+        serializedVersion: 2
+        x: 605
+        y: 268
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0efd56ce7a6bea780800000000000000
+      internalID: -8669791400299733024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mist_5
+      rect:
+        serializedVersion: 2
+        x: 614
+        y: 258
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee624f713a7e0d310800000000000000
+      internalID: 1427895769544009454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mist_6
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 193
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e466d16c8b6932b0800000000000000
+      internalID: -5604330010604837662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mist_7
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 185
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5baa8c3a9a7c7f080800000000000000
+      internalID: -9153628186196006219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mist_8
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 172
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b1f0815c6d1b3660800000000000000
+      internalID: 7366513966555656628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mist_9
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 166
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9efc20a82ad59a60800000000000000
+      internalID: 7680284607571099294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mist_10
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 149
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cd5002932c07c710800000000000000
+      internalID: 1713351530150649285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mist_11
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 146
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73a07d007d126e780800000000000000
+      internalID: -8654192426630051273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mist_12
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 152
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68ab0e6502d89bc70800000000000000
+      internalID: 8987369701430573702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mist_13
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 147
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 291456e79954e7100800000000000000
+      internalID: 107599966656348562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mist_14
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 125
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 713c635f70a11d240800000000000000
+      internalID: 4814658098116870935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mist_15
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 135
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efb5c1abec6eda4b0800000000000000
+      internalID: -5427428200351507458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mist_16
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 118
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1842e118c6e68e530800000000000000
+      internalID: 3884476090908812417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mist_17
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 79
+        width: 399
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dddc2cb95f195cd00800000000000000
+      internalID: 992359776971312605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mist_18
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 136
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8580178a199eade10800000000000000
+      internalID: 2223346177866270808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mist_19
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 76
+        width: 191
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56dcd521436923c00800000000000000
+      internalID: 878930027681271141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mist_20
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 126
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa23c3a2a8e115d10800000000000000
+      internalID: 2112503278976381610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mist_21
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 84
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38681cdc862740050800000000000000
+      internalID: 5765859217395254915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mist_22
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 82
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c3fe94cdb29ab150800000000000000
+      internalID: 5889180806485570503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mist_23
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 81
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eafb99bfe6c39a690800000000000000
+      internalID: -7590469249591033938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mist_24
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 77
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca8945b6467876c60800000000000000
+      internalID: 7811360944064600236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mist_25
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 49
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 937612e4efb9ab230800000000000000
+      internalID: 3655405564099389241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mist_26
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 27
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7324d592c0fe94530800000000000000
+      internalID: 3839862992822682167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mist_27
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 37
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63976228e45447d30800000000000000
+      internalID: 4428240537105365302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mist_28
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 22
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6cc3f4c37f148c80800000000000000
+      internalID: -8321491629387821970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mist_29
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 18
+        width: 18
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6efe9fe8de6f622d0800000000000000
+      internalID: -3303681776463253530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mist_30
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 25
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d371198b6dc48d040800000000000000
+      internalID: 4672569098500118333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mist_31
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 19
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 820e0b825b7909ee0800000000000000
+      internalID: -1256337491708813272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Mist_0: -6300487355759073710
+      Mist_1: -1517661170839436684
+      Mist_10: 1713351530150649285
+      Mist_11: -8654192426630051273
+      Mist_12: 8987369701430573702
+      Mist_13: 107599966656348562
+      Mist_14: 4814658098116870935
+      Mist_15: -5427428200351507458
+      Mist_16: 3884476090908812417
+      Mist_17: 992359776971312605
+      Mist_18: 2223346177866270808
+      Mist_19: 878930027681271141
+      Mist_2: -5904447508935501849
+      Mist_20: 2112503278976381610
+      Mist_21: 5765859217395254915
+      Mist_22: 5889180806485570503
+      Mist_23: -7590469249591033938
+      Mist_24: 7811360944064600236
+      Mist_25: 3655405564099389241
+      Mist_26: 3839862992822682167
+      Mist_27: 4428240537105365302
+      Mist_28: -8321491629387821970
+      Mist_29: -3303681776463253530
+      Mist_3: -3687255509878343586
+      Mist_30: 4672569098500118333
+      Mist_31: -1256337491708813272
+      Mist_4: -8669791400299733024
+      Mist_5: 1427895769544009454
+      Mist_6: -5604330010604837662
+      Mist_7: -9153628186196006219
+      Mist_8: 7366513966555656628
+      Mist_9: 7680284607571099294
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

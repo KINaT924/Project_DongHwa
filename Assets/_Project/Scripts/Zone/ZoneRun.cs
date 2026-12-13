@@ -54,7 +54,9 @@ namespace DongHwa.Zone
             new(Mathf.Clamp(p.x, Room.xMin, Room.xMax), Mathf.Clamp(p.y, Room.yMin, Room.yMax));
 
         // 시작 준비: 인스펙터 연결을 확인하고(빠졌으면 오류 후 꺼짐), 입력을 만들어 Player에 넘기고, 사망 처리를 연결한다.
-        // 입력: 이동 WASD/왼쪽 스틱, 공격 마우스 왼쪽/패드 X, 회피 Space/패드 B, 스킬 Q·E/패드 Y·RB, 변신 1·2·3/LB+방향키.
+        // 입력(키보드 / 게임패드):
+        //   이동 = 방향키 / 왼쪽 스틱, 기본 공격 = A / X, 회피 = S / B, 스킬 1 = Q / Y, 스킬 2 = W / RB,
+        //   변신 = 1·2·3 / LB를 누른 채 방향키 왼쪽·위·오른쪽. 변신한 번호를 다시 누르면 기본 캐릭터로 돌아온다(HeroSlots).
         void Awake()
         {
             if (!player || !hud || !hud.IsComplete || !enemyPrefab || !bossPrefab || !exit || !zoneHero)
@@ -67,13 +69,13 @@ namespace DongHwa.Zone
             move = new InputAction("Move", InputActionType.Value);
             move.AddBinding("<Gamepad>/leftStick");
             move.AddCompositeBinding("2DVector")
-                .With("Up", "<Keyboard>/w").With("Down", "<Keyboard>/s")
-                .With("Left", "<Keyboard>/a").With("Right", "<Keyboard>/d");
+                .With("Up", "<Keyboard>/upArrow").With("Down", "<Keyboard>/downArrow")
+                .With("Left", "<Keyboard>/leftArrow").With("Right", "<Keyboard>/rightArrow");
             move.Enable();
-            attack = Button("Attack", "<Mouse>/leftButton", "<Gamepad>/buttonWest");
-            dodge = Button("Dodge", "<Keyboard>/space", "<Gamepad>/buttonEast");
+            attack = Button("Attack", "<Keyboard>/a", "<Gamepad>/buttonWest");
+            dodge = Button("Dodge", "<Keyboard>/s", "<Gamepad>/buttonEast");
             skill1 = Button("Skill1", "<Keyboard>/q", "<Gamepad>/buttonNorth");
-            skill2 = Button("Skill2", "<Keyboard>/e", "<Gamepad>/rightShoulder");
+            skill2 = Button("Skill2", "<Keyboard>/w", "<Gamepad>/rightShoulder");
             // 게임패드 변신: LB를 누른 채 방향키 왼쪽·위·오른쪽 = 슬롯 1·2·3
             string[] pad = { "dpad/left", "dpad/up", "dpad/right" };
             for (int i = 0; i < slotKeys.Length; i++)
@@ -150,6 +152,7 @@ namespace DongHwa.Zone
             ending = false;
             foreach (var e in Enemy.Alive.ToArray()) Destroy(e.gameObject);
             Enemy.Alive.Clear();
+            player.CancelActions();
             player.transform.position = PlayerStart;
             SetExit(false);
 
@@ -237,7 +240,7 @@ namespace DongHwa.Zone
         }
 
         // HUD 아래 줄 문구를 만든다: 변신 슬롯(지금 변신한 주인공은 *, 쿨타임 중이면 남은 초)과 스킬 상태.
-        // 예: "[1] Red Hood (12s)   Q Basket Throw 2.1s   E Hunter's Axe ready"
+        // 예: "[1] Red Hood (12s)   Q Basket Throw 2.1s   W Hunter's Axe ready"
         string Status()
         {
             var sb = new StringBuilder();
@@ -256,7 +259,7 @@ namespace DongHwa.Zone
                 var s = player.Skill(i);
                 if (!s) continue;
                 float cd = player.SkillCooldown01(i) * s.cooldown;
-                sb.Append($"{(i == 0 ? "Q" : "E")} {s.displayName} {(cd > 0 ? $"{cd:0.0}s" : "ready")}   ");
+                sb.Append($"{(i == 0 ? "Q" : "W")} {s.displayName} {(cd > 0 ? $"{cd:0.0}s" : "ready")}   ");
             }
             return sb.ToString();
         }

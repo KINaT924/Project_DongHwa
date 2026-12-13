@@ -205,8 +205,7 @@ MonoBehaviour:
   talkY: 7.6
   enterY: 11.2
   line1: "\uB4DC\uB514\uC5B4 \uCC3E\uC558\uC5B4..."
-  line2: "\uC5EC\uAE30\uAC00... \uC7AC\uB2A5\uC744 \uD55C\uACC4\uAE4C\uC9C0\n\uB04C\uC5B4\uC62C\uB824\uC900\uB2E4\uB294
-    \uB358\uC804.."
+  line2: "\uB0B4 \uC7AC\uB2A5\uC744 \uCC3E\uC744 \uC218 \uC788\uB294 \uB358\uC804.."
   nextScene: TrialHall
 --- !u!4 &94833874
 Transform:
@@ -977,8 +976,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 1.1

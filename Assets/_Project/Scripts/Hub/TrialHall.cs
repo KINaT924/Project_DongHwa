@@ -59,15 +59,15 @@ namespace DongHwa.Hub
         float HalfTabletWidth => tablet.sprite.bounds.extents.x * tablet.transform.localScale.x;
         bool NearTablet => Vector2.Distance(Feet, TabletBase) < ReadDistance;
 
-        // 입력을 만들고(이동 WASD/왼쪽 스틱, 읽기 F·Enter/패드 A, 닫기 Esc/패드 B),
+        // 입력을 만들고(이동 방향키/왼쪽 스틱, 읽기 F·Enter/패드 A, 닫기 Esc/패드 B),
         // 모든 Text에 한글 글꼴을 넣고, 석판 문구를 채우고, 패널을 닫아 둔 채 시작한다.
         void Awake()
         {
             move = new InputAction("Move", InputActionType.Value);
             move.AddBinding("<Gamepad>/leftStick");
             move.AddCompositeBinding("2DVector")
-                .With("Up", "<Keyboard>/w").With("Down", "<Keyboard>/s")
-                .With("Left", "<Keyboard>/a").With("Right", "<Keyboard>/d");
+                .With("Up", "<Keyboard>/upArrow").With("Down", "<Keyboard>/downArrow")
+                .With("Left", "<Keyboard>/leftArrow").With("Right", "<Keyboard>/rightArrow");
             interact = new InputAction("Interact", InputActionType.Button);
             interact.AddBinding("<Keyboard>/f");
             interact.AddBinding("<Keyboard>/enter");

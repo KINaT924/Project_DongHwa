@@ -238,13 +238,13 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a6e809758ea22f24fb9593b33df8554f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DongHwa::DongHwa.MainField.ZoneRun
+  m_EditorClassIdentifier: DongHwa::DongHwa.Zone.ZoneRun
   player: {fileID: 2119659552}
   hud: {fileID: 1821385783}
-  enemyPrefab: {fileID: 0}
-  bossPrefab: {fileID: 0}
+  enemyPrefab: {fileID: 5482343561230147577, guid: 1d241bb411d55bc44abf8ea06e20eb39, type: 3}
+  bossPrefab: {fileID: 4761462119288943470, guid: 211d7f76df0c9774f8b74b9b1ad83582, type: 3}
   exit: {fileID: 1929979944}
-  zoneHero: {fileID: 0}
+  zoneHero: {fileID: 11400000, guid: 0581fab60de104143b232571f96c96c6, type: 2}
   zoneName: Red Riding Hood
   taleHeroes:
   - {fileID: 11400000, guid: ac17f3212ab9cb344b28d3f9bea6a948, type: 2}
@@ -865,7 +865,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3c3c6fd03516e1141aa00cb1dfb4682d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DongHwa::DongHwa.MainField.RunHud
+  m_EditorClassIdentifier: DongHwa::DongHwa.Zone.RunHud
   hpFill: {fileID: 391047650}
   roomText: {fileID: 1184239317}
   statusText: {fileID: 1958353687}
@@ -1245,13 +1245,34 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4a3ae6638235a4049944d88a71aa6fa5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DongHwa::DongHwa.MainField.Player
+  m_EditorClassIdentifier: DongHwa::DongHwa.Zone.Player
   body: {fileID: 208680056}
-  baseCharacter: {fileID: 0}
+  baseCharacter: {fileID: 11400000, guid: 039ba0c1ad897dd418ce9dffc10548bb, type: 2}
   transformTime: 1
   attackPower: 10
   maxHp: 100
   slash: {fileID: 2053526903}
+  combatSheets:
+  - {fileID: 2800000, guid: 6facd7b123f64dbebcd78ea1d2cb9f68, type: 3}
+  - {fileID: 2800000, guid: 4110f4a1fd6d45cbb92207b12e3484a5, type: 3}
+  - {fileID: 2800000, guid: 645304bdfbb14eb0818d2ca6abf4dddb, type: 3}
+  - {fileID: 2800000, guid: f8a3c593425c4976b478db122db1a12d, type: 3}
+  - {fileID: 2800000, guid: 027931a9d23a45128b5ef45e23867b3e, type: 3}
+  - {fileID: 2800000, guid: a0ee6a043c9d4801a9e5eb4bba3cc923, type: 3}
+  - {fileID: 2800000, guid: b57dae5d478c48ac8a41b2de3e1d3b13, type: 3}
+  - {fileID: 2800000, guid: d2532db10a214c01b36ebf7acd64ff0e, type: 3}
+  swingSounds:
+  - {fileID: 8300000, guid: c3ba6cbbd7e54fd59687b7316c89e869, type: 3}
+  - {fileID: 8300000, guid: 0232b84dad744b3ea3d05fe2d95f66d0, type: 3}
+  - {fileID: 8300000, guid: d165720f75c342c58afe42bcdc2212e2, type: 3}
+  - {fileID: 8300000, guid: 8b2c7aa4db714d468c16ea736a60374c, type: 3}
+  - {fileID: 8300000, guid: 756ef8fb850743b5a54e01fccb0ea0b8, type: 3}
+  hitSounds:
+  - {fileID: 8300000, guid: 76176b7ea401479db8ec7f7ed2fd3ea0, type: 3}
+  - {fileID: 8300000, guid: 641e716c193445c59134a9db12a752e9, type: 3}
+  - {fileID: 8300000, guid: 4936f4182ffa48b4a29f1aaff66ea8de, type: 3}
+  - {fileID: 8300000, guid: 624d6f7a79314973813c623a6d02cb90, type: 3}
+  - {fileID: 8300000, guid: ea01743a04454e35a3a0e5b9e513af9c, type: 3}
   heroFrames:
   - {fileID: 21300000, guid: f201fb7348052574dbbeaf6a510efb36, type: 3}
   - {fileID: 21300000, guid: 0e436f6c859524d4db404e533051dbc3, type: 3}
@@ -1388,6 +1409,7 @@ GameObject:
   - component: {fileID: 2143491790}
   - component: {fileID: 2143491789}
   - component: {fileID: 2143491788}
+  - component: {fileID: 2143491791}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -1395,6 +1417,14 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!81 &2143491791
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2143491787}
+  m_Enabled: 1
 --- !u!114 &2143491788
 MonoBehaviour:
   m_ObjectHideFlags: 0

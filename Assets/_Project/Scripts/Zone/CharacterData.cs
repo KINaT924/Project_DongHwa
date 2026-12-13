@@ -28,7 +28,7 @@ namespace DongHwa.Zone
         public float attackCooldown = 0.3f;
 
         [Header("Skills (비우면 버튼이 숨겨진다)")]
-        // 스킬 1(Q / 패드 Y), 스킬 2(E / 패드 RB).
+        // 스킬 1(Q / 패드 Y), 스킬 2(W / 패드 RB).
         public SkillData skill1;
         public SkillData skill2;
     }

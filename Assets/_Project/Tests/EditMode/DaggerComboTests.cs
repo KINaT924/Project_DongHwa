@@ -19,7 +19,7 @@ public class DaggerComboTests
             if (combo.Tick(now))
             {
                 Assert.That(combo.Step, Is.EqualTo(hits % 5 + 1));
-                if (combo.Step == 5) Assert.That(combo.Advance, Is.EqualTo(44f / 32f).Within(0.0001f));
+                Assert.That(combo.Advance, Is.EqualTo(DaggerCombo.Distance(combo.Step)).Within(0.0001f));
                 hits++;
             }
             combo.TryStart(now, false, true, 0.3f);
@@ -51,17 +51,29 @@ public class DaggerComboTests
     }
 
     [Test]
-    public void SpinHitsBehindAndFinisherCoversThePath()
+    public void OnlyOpeningCutTravelsAndFollowupsUseMeleeRange()
     {
-        bool Hit(int step, Vector2 target) => DaggerCombo.InReach(step, Vector2.zero,
-            step == 5 ? Vector2.right * 1.375f : Vector2.zero, Vector2.right, target, 1.5f, 120);
-        Assert.IsFalse(Hit(2, Vector2.left));
-        Assert.IsTrue(Hit(4, Vector2.left));
-        Assert.IsFalse(Hit(4, Vector2.up * 2));
-        Assert.IsTrue(Hit(5, Vector2.right * 0.5f));
-        Assert.IsTrue(Hit(5, Vector2.right * 2.7f));
-        Assert.IsFalse(Hit(5, Vector2.right * 3));
-        Assert.IsFalse(Hit(5, Vector2.up));
+        for(int step=1;step<=5;step++)
+        {
+            var end=Vector2.right*DaggerCombo.Distance(step);
+            bool Hit(Vector2 point) => DaggerCombo.InReach(step,Vector2.zero,end,Vector2.right,point,1.5f,120);
+            if(step>1)
+            {
+                Assert.AreEqual(Vector2.zero,end);
+                Assert.IsTrue(Hit(Vector2.right*1.35f));
+                Assert.IsFalse(Hit(Vector2.right*1.6f));
+                Assert.IsFalse(Hit(Vector2.left));
+                continue;
+            }
+            Assert.IsTrue(Hit(end*.5f+Vector2.up*.55f));
+            Assert.IsTrue(Hit(end+Vector2.right*.9f));
+            Assert.IsFalse(Hit(end+Vector2.right*1.2f));
+            Assert.IsFalse(Hit(end*.5f+Vector2.up*1.2f));
+            Assert.IsFalse(Hit(Vector2.left));
+        }
+        Assert.AreEqual(0,DaggerCombo.Drive(Vector2.left,Vector2.right));
+        Assert.AreEqual(.5f,DaggerCombo.Drive(Vector2.up,Vector2.right));
+        Assert.AreEqual(1,DaggerCombo.Drive(Vector2.zero,Vector2.right));
     }
 
     [Test]
@@ -80,16 +92,39 @@ public class DaggerComboTests
                 return null;
             }
             var zone = new SerializedObject(Find<ZoneRun>());
-            foreach (string key in new[] { "player", "hud", "enemyPrefab", "bossPrefab", "zoneHero", "exit" })
+            foreach (string key in new[] { "player", "hud", "enemyPrefab", "bossPrefab", "zoneHero", "exit", "ground", "woods", "cottage", "sword", "gate", "hood", "wolf", "clearing", "discovery", "wolfAtlas", "footShadow" })
                 Assert.IsNotNull(zone.FindProperty(key).objectReferenceValue, key);
+            var terrain = (Sprite)zone.FindProperty("woods").objectReferenceValue;
+            var ground = (SpriteRenderer)zone.FindProperty("ground").objectReferenceValue;
+            Assert.AreEqual(terrain, ground.sprite);
+            Assert.AreEqual("DongHwa/Living Woods", ground.sharedMaterial.shader.name);
+            Assert.IsNotNull(ground.GetComponent<ForestSurface>());
+            Assert.IsFalse(((SpriteRenderer)zone.FindProperty("exit").objectReferenceValue).enabled);
+            var hero = Find<Player>();
+            Assert.IsTrue(ForestMap.CanStand(hero.transform.position));
+            Assert.AreEqual(Color.white, hero.transform.Find("Body").GetComponent<SpriteRenderer>().color);
+            var camera = Find<Camera>();
+            Assert.AreEqual(ZoneRun.CameraPosition(hero.transform.position, terrain.pixelsPerUnit,
+                camera.orthographicSize), camera.transform.position);
+            Assert.AreEqual(new Vector2(80,45),(Vector2)terrain.bounds.size);
+            Assert.AreEqual(2960,terrain.texture.width);
+            Assert.AreEqual(FilterMode.Point,terrain.texture.filterMode);
+            var atlas = (Texture2D)zone.FindProperty("wolfAtlas").objectReferenceValue;
+            Assert.AreEqual(320,atlas.width);
+            Assert.AreEqual(256,atlas.height);
             Assert.IsTrue(Find<RunHud>().IsComplete);
-            Assert.IsNotNull(Find<AudioListener>());
+            var slash = AssetDatabase.LoadAssetAtPath<SkillData>("Assets/_Project/Data/Skills/Hero_Slash.asset");
+            Assert.IsNotNull(slash.hudIcon);
+            var hud = new SerializedObject(Find<RunHud>());
+            var icon = new SerializedObject(hud.FindProperty("skillIcon").objectReferenceValue);
+            Assert.AreEqual(slash.hudIcon, icon.FindProperty("m_Sprite").objectReferenceValue);
+            Assert.IsNull(Find<AudioSource>());
             var player = new SerializedObject(Find<Player>());
             Assert.IsNotNull(player.FindProperty("baseCharacter").objectReferenceValue);
-            foreach (string key in new[] { "combatSheets", "heroFrames", "swingSounds", "hitSounds" })
+            foreach (string key in new[] { "combatSheets", "heroFrames" })
             {
                 var list = player.FindProperty(key);
-                Assert.AreEqual(key == "combatSheets" ? 8 : key == "heroFrames" ? 104 : 5, list.arraySize);
+                Assert.AreEqual(key == "combatSheets" ? 8 : 104, list.arraySize);
                 for (int i = 0; i < list.arraySize; i++)
                 {
                     var asset = list.GetArrayElementAtIndex(i).objectReferenceValue;
@@ -97,9 +132,26 @@ public class DaggerComboTests
                     if (asset is Texture2D tex)
                     {
                         Assert.AreEqual(1600, tex.width);
-                        Assert.AreEqual(1760, tex.height);
                         Assert.AreEqual(FilterMode.Point, tex.filterMode);
                     }
+                }
+            }
+            var layout=((TextAsset)player.FindProperty("combatLayout").objectReferenceValue).bytes;
+            const int pageSize=4*(96+12+3)+6;
+            Assert.AreEqual((8*pageSize+32*24)*8,layout.Length);
+            int offset=0;
+            for(int page=0;page<=8;page++)
+            {
+                var texture=(Texture2D)(page==8 ? player.FindProperty("crimsonSheet") :
+                    player.FindProperty("combatSheets").GetArrayElementAtIndex(page)).objectReferenceValue;
+                Assert.AreEqual(FilterMode.Point,texture.filterMode);
+                int count=page==8 ? 32*24 : pageSize;
+                for(int frame=0;frame<count;frame++,offset+=8)
+                {
+                    int x=layout[offset]+256*layout[offset+1], y=layout[offset+2]+256*layout[offset+3];
+                    int w=layout[offset+4], h=layout[offset+5];
+                    Assert.IsTrue(w>0 && h>0 && x+w<=texture.width && y+h<=texture.height
+                        && layout[offset+6]<=w && layout[offset+7]<=h, $"page {page} frame {frame}");
                 }
             }
         }

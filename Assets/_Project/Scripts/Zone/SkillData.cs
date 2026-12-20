@@ -17,6 +17,7 @@ namespace DongHwa.Zone
 
         // HUD에 보이는 스킬 이름.
         public string displayName = "Skill";
+        public Sprite hudIcon;
         public Shape shape;
         // 다시 쓸 수 있기까지 걸리는 시간(초).
         public float cooldown = 5f;

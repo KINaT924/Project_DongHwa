@@ -4,8 +4,8 @@ using UnityEngine;
 
 namespace DongHwa.Common
 {
-    // 영구 저장 데이터. 로그라이트라 판(런) 안의 상태(체스판, 체력, 합류한 주인공)는 저장하지 않고
-    // 판이 끝나도 남아야 하는 스토리 진행만 담는다. 판 안의 상태는 ChessBoard/RunState가 메모리에만 들고 있다.
+    // 영구 저장 데이터. 로그라이트라 판(런) 안의 상태(체력, 합류한 주인공)는 저장하지 않고
+    // 판이 끝나도 남아야 하는 스토리 진행만 담는다.
     [Serializable]
     public class SaveData
     {

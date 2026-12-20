@@ -1,0 +1,33 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>빨간 망토 · 오두막으로 가는 길</title>
+<style>body{background:#191419;color:#f3e1cd;margin:4vh auto;width:min(95vw,1280px);font:16px system-ui}canvas{width:100%;image-rendering:pixelated;display:block;background:#241e21}header,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:16px 0}strong{font-size:20px;margin-right:auto}button{background:#412929;color:inherit;padding:9px 15px;border:1px solid #855748;border-radius:6px;cursor:pointer}button:hover{background:#793b31}small{color:#d5b89f}</style>
+<header><strong>빨간 망토　·　노을 숲</strong><button id="start">숲 입구</button><button id="tree">붉은 천</button><button id="end">오두막</button><button id="overview">전체 지도</button></header>
+<canvas id="view" width="640" height="360"></canvas><footer><button id="play">흙길 따라 걷기</button><small>방향키로 자유 이동　·　스페이스로 일시 정지 / 재개　·　배경 확인용으로 충돌 판정은 없습니다.</small></footer>
+<script>
+const $=id=>document.getElementById(id),ctx=$('view').getContext('2d'),art='../../Assets/_Project/Art/',dirs=['E','SE','S','SW','W','NW','N','NE'];
+ctx.imageSmoothingEnabled=false;
+function img(url){let i=new Image;i.src=art+url;return i}
+const bg=img('RedHood/Phase1Woods.png'),shadow=img('Common/Shadow_Small.png'),walk=dirs.map(d=>Array.from({length:9},(_,n)=>img('Tutorial/Gameplay/Hero/Walk/Walk_'+d+'_0'+n+'.png')));
+const path=[[306,919],[312,893],[332,864],[381,832],[391,813],[383,796],[346,762],[345,743],[357,720],[392,701],[437,690],[509,680],[567,665],[593,647],[588,624],[548,585],[548,564],[561,546],[590,526],[648,506],[720,485],[820,473],[859,465],[881,451],[879,438],[858,413],[865,402],[895,387],[959,372],[1023,368],[1119,373],[1162,367],[1194,353],[1193,341],[1184,320],[1198,305],[1233,294],[1325,288],[1350,279],[1367,256]].map(([x,y])=>[x*2560/1672,y*1440/941]);
+let x,y,k,face=6,auto=false,full=false,dist=0,prev=0;const keys=new Set,clamp=(a,l,h)=>Math.max(l,Math.min(h,a));
+function jump(i){[x,y]=path[i];k=i+1;auto=false;full=false;face=6}
+jump(0);
+$('start').onclick=()=>jump(0);$('tree').onclick=()=>jump(23);$('end').onclick=()=>jump(path.length-1);
+$('overview').onclick=()=>{full=!full;auto=false};
+$('play').onclick=()=>{if(k>=path.length)jump(0);full=false;auto=!auto};
+onkeydown=e=>{if(e.code==='Space'||e.key.startsWith('Arrow'))e.preventDefault();if(e.code==='Space'&&!e.repeat)$('play').click();if(e.key.startsWith('Arrow')){keys.add(e.key);auto=false;full=false}};
+onkeyup=e=>keys.delete(e.key);onblur=()=>keys.clear();
+function frame(t){
+ let step=Math.min(.06,(t-prev)/1000)*128;prev=t;
+ let dx=keys.has('ArrowRight')-keys.has('ArrowLeft'),dy=keys.has('ArrowDown')-keys.has('ArrowUp');
+ if(auto){dx=path[k][0]-x;dy=path[k][1]-y;step=Math.min(step,Math.hypot(dx,dy))}
+ let len=Math.hypot(dx,dy);
+ if(len){x=clamp(x+dx/len*step,20,2540);y=clamp(y+dy/len*step,48,1434);dist+=step;face=(Math.round(Math.atan2(dy,dx)*4/Math.PI)+8)%8;
+ if(auto&&step>=len){if(++k>=path.length){auto=false;face=6}}
+ else if(!auto){let min=Infinity;path.forEach(([a,b],i)=>{let l=Math.hypot(a-x,b-y);if(l<min){min=l;k=Math.max(1,i)}})}}
+ $('play').textContent=auto?'일시 정지':k>=path.length?'처음부터 걷기':'흙길 따라 걷기';
+ if(full){ctx.drawImage(bg,0,0,640,360);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x/4,y/4,4,0,7);ctx.fill()}
+ else{let a=clamp(Math.round(x)-320,0,1920),b=clamp(Math.round(y)-180,0,1080),u=Math.round(x)-a,v=Math.round(y)-b;
+ ctx.drawImage(bg,-a,-b,2560,1440);ctx.drawImage(shadow,u-12,v-4,25,9);ctx.drawImage(walk[face][len?Math.floor(dist/9)%8:8],u-24,v-48,48,48)}
+ requestAnimationFrame(frame)}
+Promise.all([bg,shadow,...walk.flat()].map(i=>i.decode())).then(()=>requestAnimationFrame(frame)).catch(()=>alert('이미지 파일의 위치를 확인해 주세요.'));
+</script></html>

@@ -4,14 +4,14 @@ namespace DongHwa.Zone
 {
     // SkillData를 실제로 발동한다: 판정 모양 안의 몬스터에게 피해·기절을 주고, 판정 범위에 이펙트를 그린다.
     // Player가 스킬 버튼을 누르면 부른다.
-    public static class SkillCaster
+    public sealed class SkillCaster
     {
         const int GroundDecalOrder = -9000; // 바닥(-10000) 바로 위, 캐릭터 아래에 깔리는 원형 이펙트 순서
 
         // 스킬 s를 발동한다.
         // origin: 시전자 발밑 위치, facing: 바라보는 방향(길이 1), power: 플레이어 기본 공격력.
         // 피해 = power × s.damageMultiplier.
-        public static void Cast(SkillData s, Vector2 origin, Vector2 facing, float power)
+        public void Cast(SkillData s, Vector2 origin, Vector2 facing, float power, bool forest)
         {
             float damage = power * s.damageMultiplier;
             switch (s.shape)
@@ -21,8 +21,10 @@ namespace DongHwa.Zone
                     // 각도 비교는 내적으로 한다: cos(사잇각) = dot(몬스터 방향, facing) ≥ cos(arc / 2).
                     // 몸에 거의 붙은 몬스터(0.4 이내)는 방향과 상관없이 맞는다.
                     float minDot = Mathf.Cos(s.arc * 0.5f * Mathf.Deg2Rad);
-                    foreach (var e in Enemy.Alive.ToArray())
+                    for (int i=Enemy.Alive.Count-1;i>=0;i--)
                     {
+                        var e=Enemy.Alive[i];
+                        if (forest && !ForestRoutes.Clear(origin,e.transform.position)) continue;
                         var d = (Vector2)e.transform.position - origin;
                         float dist = d.magnitude;
                         if (dist <= s.range && (dist < 0.4f || Vector2.Dot(d / dist, facing) >= minDot))
@@ -39,8 +41,10 @@ namespace DongHwa.Zone
                 case SkillData.Shape.Circle:
                     // 원 판정: 중심 = origin + facing × range, 중심에서 거리 ≤ radius 인 몬스터.
                     var center = origin + facing * s.range;
-                    foreach (var e in Enemy.Alive.ToArray())
+                    for (int i=Enemy.Alive.Count-1;i>=0;i--)
                     {
+                        var e=Enemy.Alive[i];
+                        if (forest && !ForestRoutes.Clear(origin,e.transform.position)) continue;
                         var d = (Vector2)e.transform.position - center;
                         if (d.magnitude <= s.radius) Hit(e, damage, d == Vector2.zero ? facing : d, s.stun);
                     }
@@ -53,8 +57,7 @@ namespace DongHwa.Zone
                     // 투사체: 이펙트 오브젝트 자체가 날아간다. 판정은 Projectile이 매 프레임 한다.
                     var sr = Effect(s, origin, Quaternion.identity);
                     sr.transform.localScale = Vector3.one * (2 * s.radius * UnitScale(s.effectSprite));
-                    Object.Destroy(sr.GetComponent<SkillEffect>()); // 0.25초 뒤 사라지는 효과를 떼어 내, 맞히거나 사거리 끝까지 유지
-                    sr.gameObject.AddComponent<Projectile>().Init(s, facing, damage);
+                    sr.GetComponent<SkillEffect>().Launch(facing,damage,forest);
                     break;
             }
         }
@@ -70,72 +73,106 @@ namespace DongHwa.Zone
         // 이 배율에 원하는 크기를 곱하면 스프라이트 해상도와 상관없이 그 크기로 그려진다.
         static float UnitScale(Sprite sprite) => sprite ? 1f / sprite.bounds.size.x : 1f;
 
-        // 이펙트 오브젝트를 pos 위치, rot 회전으로 만든다. 기본으로 0.25초 동안 흐려지며 사라진다(SkillEffect).
-        static SpriteRenderer Effect(SkillData s, Vector2 pos, Quaternion rot)
+        readonly UnityEngine.Pool.ObjectPool<SkillEffect> pool;
+        readonly Transform root;
+
+        public SkillCaster()
         {
-            var go = new GameObject(s.displayName);
-            go.transform.SetPositionAndRotation(pos, rot);
-            var sr = go.AddComponent<SpriteRenderer>();
-            sr.sprite = s.effectSprite;
-            sr.color = s.effectColor;
-            go.AddComponent<SkillEffect>();
-            return sr;
+            root=new GameObject("Skill Pool").transform;
+            pool=new UnityEngine.Pool.ObjectPool<SkillEffect>(Create, null,
+                fx=>fx.gameObject.SetActive(false), fx=>Object.Destroy(fx.gameObject), true, 8, 32);
+            var warm=new SkillEffect[8];
+            for(int i=0;i<warm.Length;i++) warm[i]=pool.Get();
+            foreach(var fx in warm) pool.Release(fx);
+        }
+
+        SkillEffect Create()
+        {
+            var go=new GameObject("Skill");
+            go.transform.SetParent(root,false);
+            var sr=go.AddComponent<SpriteRenderer>();
+            var fx=go.AddComponent<SkillEffect>();
+            fx.Bind(sr,pool);
+            return fx;
+        }
+
+        SpriteRenderer Effect(SkillData s, Vector2 pos, Quaternion rot) => pool.Get().Begin(s,pos,rot);
+
+        public void Clear()
+        {
+            if (!root) return;
+            foreach(Transform child in root)
+                if(child.gameObject.activeSelf) pool.Release(child.GetComponent<SkillEffect>());
+        }
+
+        public void Dispose()
+        {
+            if (root) Object.Destroy(root.gameObject);
         }
     }
 
-    // 임시 이펙트 수명: 0.25초 동안 투명도가 처음 값에서 0까지 직선으로 줄어든 뒤 오브젝트를 지운다.
-    // 투명도 = 처음 투명도 × (1 - 지난 시간 / 0.25).
-    public class SkillEffect : MonoBehaviour
+    public sealed class SkillEffect : MonoBehaviour
     {
-        const float Life = 0.25f;
+        UnityEngine.Pool.ObjectPool<SkillEffect> owner;
         SpriteRenderer sr;
-        float start, alpha;
-
-        void Start()
-        {
-            sr = GetComponent<SpriteRenderer>();
-            alpha = sr.color.a;
-            start = Time.time;
-        }
-
-        void Update()
-        {
-            float t = (Time.time - start) / Life;
-            if (t >= 1) { Destroy(gameObject); return; }
-            var c = sr.color; c.a = alpha * (1 - t); sr.color = c;
-        }
-    }
-
-    // 투사체 스킬: dir 방향으로 초당 projectileSpeed만큼 곧게 날아간다.
-    // 매 프레임 살아 있는 몬스터 중 (radius + 0.4) 거리 안에 들어온 첫 몬스터를 맞히고 사라진다.
-    // 아무도 못 맞히고 range만큼 날아가면 그냥 사라진다.
-    public class Projectile : MonoBehaviour
-    {
         SkillData skill;
         Vector2 dir;
-        float damage, travelled; // travelled: 지금까지 날아간 거리
+        float damage, travelled, start;
 
-        public void Init(SkillData skill, Vector2 dir, float damage)
+        public void Bind(SpriteRenderer renderer, UnityEngine.Pool.ObjectPool<SkillEffect> pool)
         {
-            this.skill = skill; this.dir = dir; this.damage = damage;
+            sr=renderer;
+            owner=pool;
+        }
+
+        public SpriteRenderer Begin(SkillData s, Vector2 pos, Quaternion rot)
+        {
+            skill=s;
+            start=Time.time;
+            travelled=0;
+            sr.sprite=s.effectSprite;
+            sr.color=s.effectColor;
+            transform.SetPositionAndRotation(pos,rot);
+            sr.sortingOrder=-Mathf.RoundToInt(pos.y*100)+1;
+            gameObject.SetActive(true);
+            return sr;
+        }
+
+        bool inForest;
+        public void Launch(Vector2 aim,float power,bool forest)
+        {
+            inForest=forest;
+            dir=aim;
+            damage=power;
         }
 
         void Update()
         {
-            float step = skill.projectileSpeed * Time.deltaTime;
-            transform.position += (Vector3)(dir * step);
-            travelled += step;
-            GetComponent<SpriteRenderer>().sortingOrder = -Mathf.RoundToInt(transform.position.y * 100) + 1; // 탑다운 깊이(Unit과 같은 공식)
-
-            foreach (var e in Enemy.Alive)
+            if (skill.shape!=SkillData.Shape.Projectile)
             {
-                // 0.4 = 몬스터 몸 반지름 대략값
-                if (((Vector2)(e.transform.position - transform.position)).magnitude > skill.radius + 0.4f) continue;
-                SkillCaster.Hit(e, damage, dir, skill.stun);
-                Destroy(gameObject);
+                float u=(Time.time-start)/.25f;
+                if (u>=1) { owner.Release(this); return; }
+                var c=skill.effectColor;
+                c.a*=1-u;
+                sr.color=c;
                 return;
             }
-            if (travelled >= skill.range) Destroy(gameObject);
+            float step=Mathf.Min(skill.range-travelled,skill.projectileSpeed*Time.deltaTime);
+            Vector2 from=transform.position;
+            if(inForest && ForestRoutes.Ray(from,dir,step)<step){owner.Release(this);return;}
+            transform.position+=(Vector3)(dir*step);
+            travelled+=step;
+            sr.sortingOrder=-Mathf.RoundToInt(transform.position.y*100)+1;
+            foreach(var e in Enemy.Alive)
+            {
+                Vector2 d=(Vector2)e.transform.position-from;
+                float along=Mathf.Clamp(Vector2.Dot(d,dir),0,step);
+                if((d-dir*along).magnitude>skill.radius+.4f) continue;
+                SkillCaster.Hit(e,damage,dir,skill.stun);
+                owner.Release(this);
+                return;
+            }
+            if (travelled>=skill.range || skill.projectileSpeed<=0) owner.Release(this);
         }
     }
 }

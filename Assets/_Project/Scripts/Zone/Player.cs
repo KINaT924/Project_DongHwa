@@ -1,16 +1,12 @@
 using System;
+using DongHwa.Common;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace DongHwa.Zone
 {
-    // 구역(Run 씬)에서 조작하는 주인공.
-    // - 8방향 이동, 기본 단검 5연타와 변신 캐릭터의 부채꼴 공격(누르고 있으면 연속), 회피(짧은 무적 대시), 스킬 1·2.
-    // - 조준: 키보드는 마지막으로 움직인 방향. 게임패드는 오른쪽 스틱을 기울이면 그 방향, 놓으면 이동 방향.
-    // - 만난 주인공으로 변신하면 외형·이동 속도·기본 공격·스킬이 그 캐릭터(CharacterData) 것으로 바뀐다. 규칙은 HeroSlots.
-    // - 스킬 쿨타임은 캐릭터마다 따로 돈다(변신했다 돌아와도 초기화되지 않는다).
-    // 입력(InputAction)은 ZoneRun이 만들어 BindInput으로 넘겨 준다.
+    // 움직임과 조준을 독립적으로 읽고 공격 시작 시점에만 방향을 잠근다.
     public class Player : Unit
     {
         [Header("Character")]
@@ -37,14 +33,42 @@ namespace DongHwa.Zone
         bool moving;
 
         [Header("Dagger / 기본 주인공")]
-        [Tooltip("동쪽부터 반시계 방향으로 8장. 한 장에 공격 96칸, 회피 8칸, 타격 효과 6칸")]
+        [Tooltip("동쪽부터 반시계 방향으로 8장. 한 장에 단검 4방향과 회피 및 타격 효과")]
         [SerializeField] Texture2D[] combatSheets;
-        [SerializeField] AudioClip[] swingSounds, hitSounds;
+        [SerializeField] Texture2D crimsonSheet;
+        [SerializeField] TextAsset combatLayout;
+        CombatFrames combat;
+        GameplayInput controls;
+        SkillCaster skills;
+        Camera aimCamera;
+        CharacterData redHood;
+        bool Crimson => Transformed && Character == redHood;
+        public enum ActionState { Free, Combo, Dodge, Guard, Windup, Impact, Recover }
+        public ActionState State { get; private set; }
+        public Vector2 Facing => facing;
+        public bool Parrying => State == ActionState.Guard && Time.time < stateStart+.18f;
+        float stateStart, counterUntil, heavyAdvance;
+        bool counter;
+        int crimsonFrame;
+        void Enter(ActionState state)
+        {
+            State=state;
+            stateStart=Time.time;
+        }
         readonly DaggerCombo combo = new();
         DaggerView view;
-        AudioSource sound;
+        StrideView stride,hoodStride;
+        Vector2 strideStep;
+        public int VisualHeading => (Crimson?hoodStride:stride)?.Row ?? direction*4;
+        internal CombatFx Fx { get; private set; }
+        float hitPause, clockDelay;
+
         Vector2 attackOrigin, attackAim;
+        float cutDistance;
+        Enemy linkedEnemy;
         float dodgeProgress = 1f;
+        const float DodgeAttackBuffer = .12f;
+        bool queuedAfterDodge, landingCut;
         // 그림 프레임으로 그릴지: 변신하지 않았고 104장이 모두 있을 때만.
         bool HasArt => !Transformed && heroFrames?.Length == 8 * FramesPerDirection;
 
@@ -58,11 +82,21 @@ namespace DongHwa.Zone
         public HeroSlots Slots { get; } = new();
         public CharacterData Character { get; private set; } // 지금 모습(기본 캐릭터 또는 변신한 주인공)
         public CharacterData BaseCharacter => baseCharacter;
+        public Vector3 CameraOffset => view?.CameraOffset ?? Vector3.zero;
+        public Sprite HoodSprite { get; set; }
+        public bool InStory { get; set; }
+        public void StoryPose(Vector2 dir, bool walk)
+        {
+            direction = DirectionIndex(dir);
+            moving = walk;
+            walkPhase = (walkPhase + Time.deltaTime * 12f) % 8f;
+        }
+
         public bool Transformed => Character != baseCharacter;
 
         const float CenterHeight = 0.6f; // 발밑에서 몸 중심까지 높이. 임시 공격 표시(slash)의 기준점
 
-        InputAction move, attack, dodge, skill1, skill2;
+        InputAction attack, dodge, skill;
         Vector2 facing = Vector2.right; // 조준 방향(길이 1)
         Vector2 dodgeDir;
         float nextAttack, nextDodge, dodgeUntil, slashUntil, transformingUntil;
@@ -86,22 +120,31 @@ namespace DongHwa.Zone
                 baseCharacter.color = body.color;
             }
             Apply(baseCharacter);
-            sound = gameObject.AddComponent<AudioSource>();
-            sound.playOnAwake = false;
-            if (combatSheets?.Length == 8 && Array.TrueForAll(combatSheets, sheet => sheet && sheet.width == 1600 && sheet.height == 1760))
-                view = new DaggerView(body, combatSheets);
+            stride=new StrideView(body);
+            hoodStride=new StrideView(body,true);
+            Fx = new CombatFx();
+            skills=new SkillCaster();
+            if (combatLayout && combatSheets?.Length == 8 && Array.TrueForAll(combatSheets, sheet => sheet != null))
+            {
+                combat = new CombatFrames(combatSheets,crimsonSheet,combatLayout);
+                view = new DaggerView(body,combat);
+            }
         }
 
-        // ZoneRun이 만든 입력을 받는다. 받기 전에는 Update가 아무것도 하지 않는다.
-        public void BindInput(InputAction move, InputAction attack, InputAction dodge, InputAction skill1, InputAction skill2)
+        public void BindInput(GameplayInput input, CharacterData hood)
         {
-            this.move = move; this.attack = attack; this.dodge = dodge; this.skill1 = skill1; this.skill2 = skill2;
+            controls=input;
+            aimCamera=Camera.main;
+            redHood=hood;
+            attack=input["Attack"];
+            dodge=input["Guard"];
+            skill=input["Skill"];
         }
 
         // 새 구역 시작: 기본 캐릭터로, 체력 가득, 만난 주인공·스킬 쿨타임·회피·변신 상태 모두 초기화.
-        // (체스판에서 이어지는 판이면 ZoneRun이 이 뒤에 RunState의 주인공과 체력을 다시 넣는다.)
         public void ResetRun()
         {
+            skills.Clear();
             Slots.Clear();
             skillReadyAt.Clear();
             Apply(baseCharacter);
@@ -133,7 +176,10 @@ namespace DongHwa.Zone
         {
             Character = c;
             CancelActions();
-            baseColor = HasArt ? Color.white : c.color;
+            body.flipX = false;
+            body.transform.localPosition = Vector3.zero;
+            body.transform.localRotation = Quaternion.identity;
+            baseColor = HasArt || Crimson ? Color.white : c.color;
             body.sprite = HasArt ? heroFrames[direction * FramesPerDirection + 8] : placeholder;
             body.transform.localScale = HasArt ? Vector3.one * 1.3f : new Vector3(c.bodySize.x, c.bodySize.y, 1);
         }
@@ -164,7 +210,7 @@ namespace DongHwa.Zone
             var readyAt = ReadyAt(Character);
             if (!s || Time.time < readyAt[i]) return;
             readyAt[i] = Time.time + s.cooldown;
-            SkillCaster.Cast(s, transform.position, facing, Power);
+            skills.Cast(s, transform.position, facing, Power, InForest);
         }
 
         // ---- 매 프레임 ----
@@ -172,92 +218,240 @@ namespace DongHwa.Zone
         // 회피가 공격보다 우선한다. 공격 도중의 방향 입력은 다음 타격부터 적용한다.
         void Update()
         {
-            if (Dead || move == null || Transforming) return;
-            if (dodgeProgress < 1f)
+            strideStep=Vector2.zero;
+            if (InStory || Dead || controls == null || Transforming) return;
+            var input=controls.Movement;
+            facing=controls.Facing(aimCamera,transform.position+Vector3.up*CenterHeight,facing);
+            if (State == ActionState.Guard)
             {
-                float progress = Mathf.Clamp01(1f - (dodgeUntil - Time.time) / Mathf.Max(0.001f, dodgeTime));
-                Move(dodgeDir * (dodgeDistance * (progress - dodgeProgress)));
-                dodgeProgress = progress;
-                if (Dodging) return;
+                crimsonFrame=16+Mathf.Min(7,(int)((Time.time-stateStart)*24));
+                if (Time.time-stateStart < .34f) return;
+                Enter(ActionState.Free);
             }
-
-            var input = Vector2.ClampMagnitude(move.ReadValue<Vector2>(), 1f);
-            Aim(input);
-            if (dodge.WasPressedThisFrame() && Time.time >= nextDodge)
+            if (State == ActionState.Windup || State == ActionState.Impact || State == ActionState.Recover)
             {
-                StartDodge(input.sqrMagnitude > 0.01f ? input.normalized : facing);
+                TickHeavy();
                 return;
             }
+            bool landed=State==ActionState.Dodge;
+            if (State == ActionState.Dodge)
+            {
+                // Buffer the button only. Aim stays live until the landing frame.
+                if (!Transformed && dodgeUntil-Time.time <= DodgeAttackBuffer && attack.WasPressedThisFrame())
+                    queuedAfterDodge=true;
+                float progress = Mathf.Clamp01(1f - (dodgeUntil - Time.time) / Mathf.Max(0.001f, dodgeTime));
+                float Distance(float u) => u * (1.55f - .55f*u);
+                Move(dodgeDir * (dodgeDistance * (Distance(progress) - Distance(dodgeProgress))));
+                dodgeProgress = progress;
+                if (Dodging) return;
+                Enter(ActionState.Free);
+            }
 
-            if (!Transformed) UpdateCombo();
+            if (dodge.WasPressedThisFrame() && Time.time >= nextDodge)
+            {
+                if (Crimson)
+                {
+                    moving=false;
+                    attackAim=facing;
+                    direction=DirectionIndex(facing);
+                    crimsonFrame=16;
+                    nextDodge=Time.time+.64f;
+                    Enter(ActionState.Guard);
+                }
+                else StartDodge(input.sqrMagnitude>.01f ? input.normalized : facing);
+                return;
+            }
+            if (Crimson && attack.IsPressed() && Time.time>=nextAttack)
+            {
+                moving=false;
+                attackAim=facing;
+                direction=DirectionIndex(facing);
+                attackOrigin=transform.position;
+                counter=Time.time<counterUntil;
+                counterUntil=heavyAdvance=0;
+                crimsonFrame=0;
+                Enter(ActionState.Windup);
+                return;
+            }
+            bool steering = input.sqrMagnitude > .0001f;
+            if (steering)
+            {
+                Vector2 before=transform.position;
+                Move(input * Character.moveSpeed * Time.deltaTime);
+                strideStep=(Vector2)transform.position-before;
+                // Keep locomotion separate from blade travel.
+                if (combo.Active) attackOrigin+=strideStep;
+            }
+            if (!Transformed) UpdateCombo(input,landed);
+            if (landed) queuedAfterDodge=false;
             if (!combo.Active)
             {
-                moving = input.sqrMagnitude > 0.01f;
-                if (moving) direction = DirectionIndex(input);
-                walkPhase = moving ? (walkPhase + Time.deltaTime * 16f * input.magnitude) % 8f : 0f;
-                Move(input * Character.moveSpeed * Time.deltaTime);
+                moving=strideStep.sqrMagnitude>.0000001f;
+                direction=DirectionIndex(facing);
+                walkPhase=moving ? (walkPhase+strideStep.magnitude*4)%8f : 0f;
             }
-            if (Transformed && attack.IsPressed() && Time.time >= nextAttack) DoAttack();
-            if (skill1.WasPressedThisFrame()) TryCast(0);
-            if (skill2.WasPressedThisFrame()) TryCast(1);
+            if (Transformed && !Crimson && attack.IsPressed() && Time.time >= nextAttack) DoAttack();
+            if (skill.WasPressedThisFrame()) TryCast(0);
         }
 
-        void UpdateCombo()
+        // Stop just beyond the last enemy in the lane, so the return cut is in reach.
+        float OpeningDistance(float limit)
         {
-            float now = Time.time;
+            if(limit<=1.2f) return limit;
+            Vector2 end=attackOrigin+attackAim*limit;
+            float last=-1;
+            foreach(var enemy in Enemy.Alive)
+            {
+                if(!enemy || enemy.Dead || !enemy.gameObject.activeInHierarchy) continue;
+                Vector2 point=enemy.transform.position;
+                if(!DaggerCombo.InReach(1,attackOrigin,end,attackAim,point,Character.attackRange,Character.attackArc)) continue;
+                if(InForest && !ForestRoutes.Clear(attackOrigin,point)) continue;
+                last=Mathf.Max(last,Vector2.Dot(point-attackOrigin,attackAim));
+            }
+            return last<0 ? limit : Mathf.Min(limit,last+1.2f);
+        }
+
+        bool TryLinkedAim(float now,out Vector2 aim)
+        {
+            aim=facing;
+            if(!linkedEnemy || linkedEnemy.Dead || !linkedEnemy.gameObject.activeInHierarchy || !combo.CanLink(now))
+            {
+                linkedEnemy=null;
+                return false;
+            }
+            Vector2 offset=linkedEnemy.transform.position-transform.position;
+            if(offset.magnitude>Character.attackRange ||
+                (InForest && !ForestRoutes.Clear(transform.position,linkedEnemy.transform.position)))
+            {
+                linkedEnemy=null;
+                return false;
+            }
+            aim=offset.sqrMagnitude>.0001f ? offset.normalized : attackAim;
+            return true;
+        }
+
+        void UpdateCombo(Vector2 input,bool landed)
+        {
+            // 명중한 공격 프레임만 연장하고 회피와 다른 유닛의 시간은 유지한다.
+            float held = Mathf.Min(Time.deltaTime, hitPause);
+            clockDelay += held;
+            hitPause -= held;
+            float now = Time.time - clockDelay;
+            bool locked=TryLinkedAim(now,out var targetAim);
             if (combo.Active)
             {
+                if(combo.Step>1 && combo.InWindup) attackAim=locked ? targetAim : facing;
                 float before = combo.Advance;
                 bool contact = combo.Tick(now);
-                Move(attackAim * (combo.Advance - before));
-                if (contact) ResolveHit(combo.Step, attackOrigin, attackAim);
+                float advance=combo.Advance-before;
+                if(advance>0 && cutDistance>0)
+                {
+                    float travel=advance*cutDistance/DaggerCombo.Distance(combo.Step);
+                    if(InForest)
+                    {
+                        float safe=ForestRoutes.Ray(transform.position,attackAim,travel);
+                        if(safe<travel || !ForestMap.CanStand((Vector2)transform.position+attackAim*travel))
+                        {
+                            travel=Mathf.Max(0,safe-.09f);
+                            cutDistance=0;
+                        }
+                    }
+                    Move(attackAim*travel);
+                }
+                if (contact)
+                {
+                    Fx.Cut(attackOrigin,transform.position,attackAim,combo.Step);
+                    ResolveHit(combo.Step, attackOrigin, attackAim);
+                }
+                if (!combo.Active) Enter(ActionState.Free);
             }
-            if (!combo.TryStart(now, attack.WasPressedThisFrame(), attack.IsPressed(), Character.attackCooldown)) return;
-            attackAim = facing;
+            bool pressed=attack.WasPressedThisFrame() || (landed && queuedAfterDodge);
+            if (!combo.TryStart(now, pressed, attack.IsPressed(), Character.attackCooldown)) return;
+            landingCut=landed;
+            if(combo.Step==1) linkedEnemy=null;
+            attackAim = combo.Step>1 && TryLinkedAim(now,out var nextAim) ? nextAim : facing;
             attackOrigin = transform.position;
+            cutDistance=OpeningDistance(DaggerCombo.Distance(combo.Step)*DaggerCombo.Drive(input,attackAim));
             direction = DirectionIndex(attackAim);
             moving = false;
             walkPhase = 0;
-            Play(swingSounds, combo.Step);
+            Enter(ActionState.Combo);
+            if(combo.Step==1) Fx.Dust(transform.position,-attackAim);
         }
 
-        void Play(AudioClip[] clips, int step)
+        void TickHeavy()
         {
-            if (clips != null && clips.Length >= step && clips[step - 1])
-                sound.PlayOneShot(clips[step - 1], 0.75f);
+            float age=Time.time-stateStart;
+            if (State==ActionState.Windup)
+            {
+                float u=Mathf.Clamp01(age/(counter ? .125f : .34f));
+                crimsonFrame=Mathf.Min(7,(int)(u*8));
+                float advance=Mathf.SmoothStep(0,counter ? .43f : .38f,Mathf.InverseLerp(.6f,1,u));
+                Move(attackAim*(advance-heavyAdvance));
+                heavyAdvance=advance;
+                if (u<1) return;
+                Enter(ActionState.Impact);
+                crimsonFrame=8;
+                Fx.Sweep(transform.position,attackAim,Character.attackRange,Character.attackArc);
+                Fx.Dust(transform.position,-attackAim);
+                ResolveHit(0,attackOrigin,attackAim);
+                return;
+            }
+            if (State==ActionState.Impact)
+            {
+                if (age>=.10f) Enter(ActionState.Recover);
+                return;
+            }
+            crimsonFrame=9+Mathf.Min(6,(int)(age*21));
+            if (age>=Mathf.Max(.15f,Character.attackCooldown-.44f)) Enter(ActionState.Free);
         }
 
         // 방을 넘거나 변신할 때 이전 위치에서 시작한 이동이나 예약 공격을 이어 가지 않는다.
         public void CancelActions()
         {
+            linkedEnemy=null;
             combo.Cancel();
+            Enter(ActionState.Free);
+            counter=false;
+            nextDodge=nextAttack=0;
+            counterUntil=hitPause=clockDelay=0;
+            stride?.Hide();
+            hoodStride?.Hide();
+            Fx?.Clear();
             dodgeProgress = 1;
+            queuedAfterDodge=false;
             dodgeUntil = slashUntil = walkPhase = 0;
             moving = false;
             view?.Reset();
         }
 
+        public void ClearRoomEffects() => skills?.Clear();
+
         void OnDisable() => CancelActions();
-        void OnDestroy() => view?.Dispose();
-
-
-        // 조준 방향(facing)을 정한다: 게임패드 오른쪽 스틱을 기울였으면(세기 0.2 이상) 그 방향, 아니면 이동 방향.
-        // 아무 입력도 없으면 마지막 방향을 유지한다(멈춰 서서 공격하면 마지막으로 걷던 쪽을 친다).
-        void Aim(Vector2 moveInput)
+        void OnDestroy()
         {
-            var stick = Gamepad.current?.rightStick.ReadValue() ?? Vector2.zero;
-            var dir = stick.sqrMagnitude > 0.04f ? stick : moveInput;
-            if (dir.sqrMagnitude > 0.01f) facing = dir.normalized;
+            combat?.Dispose();
+            stride?.Dispose();
+            hoodStride?.Dispose();
+            view?.Dispose();
+            Fx?.Dispose();
+            skills?.Dispose();
         }
+
 
         // 회피 시작: 공격 모션을 끊고, dodgeTime초 동안 dir로 대시. 다음 회피 가능 = 회피 끝 + dodgeCooldown.
         void StartDodge(Vector2 dir)
         {
+            linkedEnemy=null;
             combo.Cancel();
             moving = false;
+            Enter(ActionState.Dodge);
+            queuedAfterDodge=false;
             dodgeProgress = slashUntil = 0;
             view?.Reset();
             direction = DirectionIndex(dir);
+            hitPause = 0;
+            Fx.Dust(transform.position,-dir);
             dodgeDir = dir;
             dodgeUntil = Time.time + dodgeTime;
             nextDodge = dodgeUntil + dodgeCooldown;
@@ -267,7 +461,9 @@ namespace DongHwa.Zone
         void DoAttack()
         {
             nextAttack = Time.time + Character.attackCooldown;
-            slashUntil = Time.time + 0.1f;
+            slashUntil = Time.time + .2f;
+            Fx.Sweep(transform.position,facing,Character.attackRange,Character.attackArc);
+
             ResolveHit(0, transform.position, facing);
         }
 
@@ -275,25 +471,64 @@ namespace DongHwa.Zone
         {
             Vector2 end = transform.position;
             bool hit = false;
-            // 사망한 몬스터는 즉시 Alive에서 빠진다. SkillCaster와 같은 방식으로 사본을 순회한다.
-            foreach (var enemy in Enemy.Alive.ToArray())
+            float nearest=float.PositiveInfinity;
+            // 사망한 대상은 즉시 목록에서 제거되므로 뒤부터 판정한다.
+            for(int i=Enemy.Alive.Count-1;i>=0;i--)
             {
+                var enemy=Enemy.Alive[i];
                 Vector2 point = enemy.transform.position;
+                if (InForest && !ForestRoutes.Clear(end,point)) continue;
                 if (!DaggerCombo.InReach(step, origin, end, aim, point, Character.attackRange, Character.attackArc)) continue;
                 var delta = point - end;
-                Vector2 push = step == DaggerCombo.Count || delta.sqrMagnitude < 0.0001f ? aim : delta.normalized;
-                if (step > 0) view?.Impact(step, point);
-                enemy.TakeHit(Power, push);
+                Vector2 push = step > 0 || delta.sqrMagnitude < 0.0001f ? aim : delta.normalized;
+                if (step > 0)
+                {
+                    view?.Impact(step, point, push);
+                    Fx.CutImpact(point,aim,step);
+                }
+                else Fx.Burst(point,push,true);
+                enemy.TakeHit(Power*(Crimson && counter ? 1.65f : 1f),push);
+                if(step>0 && step<DaggerCombo.Count && !enemy.Dead)
+                {
+                    enemy.StopKnockback();
+                    if(step==1 && delta.sqrMagnitude<nearest)
+                    {
+                        nearest=delta.sqrMagnitude;
+                        linkedEnemy=enemy;
+                    }
+                }
+                if (Crimson && !enemy.Dead) enemy.Stun(counter ? .58f : .25f);
                 hit = true;
             }
-            if (hit && step > 0) Play(hitSounds, step);
+            if (!hit) return;
+            if (step > 0) hitPause = step == DaggerCombo.Count ? .062f : .036f;
+            else if (Crimson) view?.Kick(aim,6);
         }
 
 
         // 피격: 회피 중이거나 변신 연출 중이면 무적이라 무시한다.
+        public void ReceiveStrike(Enemy source,float damage, Vector2 direction)
+        {
+            bool guarding=Parrying;
+            TakeHit(damage,direction);
+            if (guarding && !Parrying && !Dead && counterUntil>Time.time) source.Deflect(-direction);
+        }
+
         public override void TakeHit(float damage, Vector2 dir)
         {
-            if (!Dodging && !Transforming) base.TakeHit(damage, dir);
+            if (Dead || Dodging || Transforming) return;
+            if (Parrying && Vector2.Dot(attackAim,-dir.normalized)>.1f)
+            {
+                StopKnockback();
+                Fx.Burst(transform.position,attackAim,true);
+                view?.Kick(-attackAim,3);
+                counterUntil=Time.time+.95f;
+                nextAttack=Time.time;
+                Enter(ActionState.Free);
+                return;
+            }
+            base.TakeHit(damage, dir);
+            Fx.Burst(transform.position, dir, false, true);
         }
 
         protected override void OnDeath()
@@ -303,14 +538,14 @@ namespace DongHwa.Zone
         }
 
         // 몸 색: 변신 연출 중이면 초당 10번 하얗게 깜빡임(0.05초마다 흰색/원래 색 번갈아),
-        // 회피 중이면 반투명(투명도 0.4), 죽었으면 회색.
+        // 회피 중간에 잔상이 잘 보이도록 투명도를 바꾸고 착지하며 복원한다.
         protected override Color CurrentColor
         {
             get
             {
                 if (Transforming) return (int)(Time.time * 20) % 2 == 0 ? Color.white : baseColor;
                 var c = baseColor;
-                if (Dodging) c.a = 0.4f;
+                if (Dodging) c.a = .62f+.32f*Mathf.Abs(2*dodgeProgress-1);
                 else if (Dead) c = Color.gray;
                 return c;
             }
@@ -319,6 +554,7 @@ namespace DongHwa.Zone
         // 방향 벡터를 8방향 번호(0~7)로 바꾼다.
         // 각도 = atan2(y, x)를 도(-180~180)로 → 45도로 나눠 반올림 → +8 후 8로 나눈 나머지(음수 방지).
         // 예) 오른쪽 0, 위 2, 왼쪽 4, 아래 6.
+        static Vector2 Heading(int index) => new(Mathf.Cos(index*Mathf.PI/4),Mathf.Sin(index*Mathf.PI/4));
         static int DirectionIndex(Vector2 dir) =>
             (Mathf.RoundToInt(Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg / 45f) + 8) % 8;
 
@@ -326,21 +562,69 @@ namespace DongHwa.Zone
         protected override void LateUpdate()
         {
             base.LateUpdate();
+            Fx.Draw();
+            bool free=State==ActionState.Free && !Dead && !Transforming && !InStory && controls!=null;
+            if (!HasArt || (!free && !combo.Active && !Dodging)) stride.Hide();
+            if (!Crimson || Dead || Transforming || InStory) hoodStride.Hide();
             if (HasArt)
             {
                 if (slash) slash.enabled = false;
+                if (free)
+                {
+                    stride.Draw(facing,strideStep,Time.deltaTime);
+                    view?.Draw(stride.Row,-1,false);
+                    return;
+                }
                 bool active = !Dead && !Transforming;
                 int frame = active && moving ? (int)walkPhase : 8;
                 int action = -1;
-                if (active && Dodging) action = 96 + Mathf.Min(7, (int)(dodgeProgress * 8));
-                else if (active && combo.Active) action = combo.Frame;
+                if (active && Dodging)
+                {
+                    // Foot travel stays locked to dodgeDir. Turn back toward the cursor
+                    // as the planted foot takes the weight, without resetting stride.
+                    if (dodgeProgress<.6f)
+                        stride.ActionPose(dodgeDir,Mathf.InverseLerp(0,.22f,dodgeProgress));
+                    else
+                        stride.ActionPose(facing,Mathf.InverseLerp(.6f,.94f,dodgeProgress));
+                    action=CombatFrames.StrikeCount+Mathf.Min(CombatFrames.DodgeCount-1,
+                        Mathf.FloorToInt(dodgeProgress*CombatFrames.DodgeCount+.0001f));
+                }
+                else if (active && combo.Active)
+                {
+                    stride.ActionPose(attackAim,combo.AimProgress);
+                    action=landingCut && combo.Frame<CombatFrames.LandingCount
+                        ? CombatFrames.LandingStart+combo.Frame : combo.Frame;
+                }
                 if (action < 0 || view == null)
                 {
                     if (combo.Active) frame = 9 + (combo.Frame / 4) % 4;
                     body.sprite = heroFrames[direction * FramesPerDirection + frame];
                 }
-                bool trail = Dodging || (combo.Step == DaggerCombo.Count && combo.Advance > 0 && combo.Frame < 88);
-                view?.Draw(direction, action, trail);
+                bool trail = (Dodging && dodgeProgress<.62f) || (combo.Active && cutDistance>0 && combo.Advance<DaggerCombo.Distance(combo.Step));
+                view?.Draw(stride.Row, action, trail);
+                return;
+            }
+            view?.Draw(hoodStride.Row,-1,false);
+            if (Crimson && HoodSprite)
+            {
+                body.sprite = HoodSprite;
+                body.flipX = Heading(direction).x < -.2f;
+                body.transform.localScale = Vector3.one;
+                body.transform.localPosition=Vector3.up*(moving ? Mathf.Sin(walkPhase*Mathf.PI/2)*.045f : 0);
+                if (free && Time.time>=counterUntil)
+                {
+                    body.transform.localPosition=Vector3.zero;
+                    hoodStride.Draw(facing,strideStep,Time.deltaTime);
+                }
+                else if ((State!=ActionState.Free || counterUntil>Time.time) && crimsonSheet && combat!=null)
+                {
+                    float turn=State==ActionState.Windup ? crimsonFrame/4f : 1f;
+                    hoodStride.ActionPose(State==ActionState.Free ? facing : attackAim,turn);
+                    body.sprite=combat.Crimson(hoodStride.Row,State==ActionState.Free ? 21 : crimsonFrame);
+                    body.flipX=false;
+                }
+                if (slash) slash.enabled = false;
+                baseColor = Color.white;
                 return;
             }
             if (!slash) return;

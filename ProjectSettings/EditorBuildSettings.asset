@@ -11,7 +11,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/TrialHall.unity
     guid: e24d8fbb3f825f1428fcafd0e400b5c7
-  - enabled: 1
+  - enabled: 0
     path: Assets/_Project/Scenes/ChessBoard.unity
     guid: ecc6b000e69f89b48b6c999ad843f912
   - enabled: 1

@@ -1493,7 +1493,7 @@ MonoBehaviour:
   body: "\uC7AC\uB2A5\uC744 \uCC3E\uC544 \uC2DC\uB828\uC744 \uBC1B\uC73C\uB7EC\uC628\uC790\uC5EC..\n\uB108\uC758
     \uC7AC\uB2A5\uC740 '\uB3D9\uD654'\n\uC774\uC57C\uAE30\uB97C \uB2F4\uC740 \uC2DC\uB828\uC744
     \uD1B5\uACFC\uD558\uACE0 \uD798\uC744 \uB108\uC758 \uAC83\uC73C\uB85C \uB9CC\uB4E4\uB77C"
-  nextScene: ChessBoard
+  nextScene: Run
 --- !u!4 &1347549360
 Transform:
   m_ObjectHideFlags: 0

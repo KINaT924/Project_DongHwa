@@ -1,0 +1,345 @@
+fileFormatVersion: 2
+guid: 5ff3506bf9a269742b1d0d7971a67f86
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5704335981101275153
+    second: RubyHud_0
+  - first:
+      213: -6475525181414059906
+    second: RubyHud_1
+  - first:
+      213: -3916263271859614444
+    second: RubyHud_2
+  - first:
+      213: -8481389934824846128
+    second: RubyHud_3
+  - first:
+      213: -5204088931589576633
+    second: RubyHud_4
+  - first:
+      213: -4318509583605503029
+    second: RubyHud_5
+  - first:
+      213: -4165688624918586379
+    second: RubyHud_6
+  - first:
+      213: -626183726230576474
+    second: RubyHud_7
+  - first:
+      213: 2175185644235544362
+    second: RubyHud_8
+  - first:
+      213: -2728127654536673007
+    second: RubyHud_9
+  - first:
+      213: -3024256446541198339
+    second: RubyHud_10
+  - first:
+      213: 5028742327343604743
+    second: RubyHud_11
+  - first:
+      213: 916365274094864877
+    second: RubyHud_12
+  - first:
+      213: 6601747479831745455
+    second: RubyHud_13
+  - first:
+      213: 7768393674930931059
+    second: RubyHud_14
+  - first:
+      213: 2690949574751554015
+    second: RubyHud_15
+  - first:
+      213: 447824334925350875
+    second: RubyHud_16
+  - first:
+      213: -4871440200985987487
+    second: RubyHud_17
+  - first:
+      213: -5587048242395924204
+    second: RubyHud_18
+  - first:
+      213: -8591759246241622514
+    second: RubyHud_19
+  - first:
+      213: 5582224112276870398
+    second: RubyHud_20
+  - first:
+      213: -7867897943373405721
+    second: RubyHud_21
+  - first:
+      213: -2620955428964449782
+    second: RubyHud_22
+  - first:
+      213: -3259805269797957872
+    second: RubyHud_23
+  - first:
+      213: 2887149879153439666
+    second: RubyHud_24
+  - first:
+      213: 6799463744998465634
+    second: RubyHud_25
+  - first:
+      213: 3992909097693733483
+    second: RubyHud_26
+  - first:
+      213: 414367010419426167
+    second: RubyHud_27
+  - first:
+      213: -5411470732094590899
+    second: RubyHud_28
+  - first:
+      213: -31295046912648697
+    second: RubyHud_29
+  - first:
+      213: -5254004009724138026
+    second: RubyHud_30
+  - first:
+      213: -5787241058661559061
+    second: RubyHud_31
+  - first:
+      213: -8863075052415053306
+    second: RubyHud_32
+  - first:
+      213: -7745497285526633412
+    second: RubyHud_33
+  - first:
+      213: 4813437276012027463
+    second: RubyHud_34
+  - first:
+      213: 2234778255139544116
+    second: RubyHud_35
+  - first:
+      213: -8618669894313880549
+    second: RubyHud_36
+  - first:
+      213: -8206900067709361371
+    second: RubyHud_37
+  - first:
+      213: -8471542452786543130
+    second: RubyHud_38
+  - first:
+      213: -1439763213216154956
+    second: RubyHud_39
+  - first:
+      213: -8691610855811226652
+    second: RubyHud_40
+  - first:
+      213: -4458897325816517870
+    second: RubyHud_41
+  - first:
+      213: -4717280748111140728
+    second: RubyHud_42
+  - first:
+      213: -489862378452475101
+    second: RubyHud_43
+  - first:
+      213: 1424445723642051709
+    second: RubyHud_44
+  - first:
+      213: -4604179350409053481
+    second: RubyHud_45
+  - first:
+      213: -8910760831768437035
+    second: RubyHud_46
+  - first:
+      213: -1216951714693611077
+    second: RubyHud_47
+  - first:
+      213: 6471414654026139643
+    second: RubyHud_48
+  - first:
+      213: 3977724348028475741
+    second: RubyHud_49
+  - first:
+      213: 3383018776524824594
+    second: RubyHud_50
+  - first:
+      213: 7950488011649268014
+    second: RubyHud_51
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Ruby heart
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 752
+        width: 1536
+        height: 224
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 809ad7ac1555ce844aea9e04d103e1e7
+      internalID: 1518576976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dagger slash
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 48
+        width: 660
+        height: 634
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d78eab30be757244ae227b42ca115b2
+      internalID: 1127327618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Dagger slash: 1127327618
+      Ruby heart: 1518576976
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

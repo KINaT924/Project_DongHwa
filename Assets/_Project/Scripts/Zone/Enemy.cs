@@ -4,93 +4,235 @@ using UnityEngine;
 
 namespace DongHwa.Zone
 {
-    // 몬스터·보스 공통 행동(Prefabs/Enemy, Prefabs/Boss).
-    // 행동 순서: 플레이어에게 다가감 → 사거리 안이면 공격 예고(windupColor로 바뀜, windup초) → 공격 판정 → 쿨타임.
-    // 체력·공격력은 ZoneRun이 방 번호에 맞춰 ZoneRules 공식으로 정해 Init에 넘기고,
-    // 속도·사거리·예고 시간 같은 움직임 수치는 프리팹 인스펙터에서 조정한다.
     public class Enemy : Unit
     {
-        // 지금 살아 있는 몬스터 전체 목록. 플레이어 공격·스킬 판정과 ZoneRun의 방 클리어 판정이 이 목록을 본다.
         public static readonly List<Enemy> Alive = new();
+        [SerializeField] float speed = 1.6f;
+        [SerializeField] float range = 1f;
+        [SerializeField] float windup = .5f;
+        [SerializeField] float cooldown = 1.2f;
+        [SerializeField] Color windupColor = new(1f, .85f, .2f);
 
-        [SerializeField] float speed = 1.6f;    // 초당 이동 거리
-        [SerializeField] float range = 1.0f;    // 이 거리 안이면 공격을 시작한다
-        [SerializeField] float windup = 0.5f;   // 공격 예고 시간(초). 이 동안 피할 수 있다
-        [SerializeField] float cooldown = 1.2f; // 공격이 끝난 뒤 다음 공격까지(초)
-        [SerializeField] Color windupColor = new(1f, 0.85f, 0.2f);
-
-        // 죽을 때 알린다(ZoneRun이 듣고 방 클리어를 확인한다).
         public event Action<Enemy> Killed;
-
         Player target;
-        float damage;
-        float nextAttack;  // 이 시각 이후에 다음 공격 예고를 시작할 수 있다
-        float hitAt = -1;  // 공격 판정이 일어날 시각. -1이면 예고 중이 아님
-        float stunUntil;   // 이 시각까지 기절
-
-        bool Stunned => Time.time < stunUntil;
-        public bool WindingUp => hitAt >= 0; // 공격 예고 중인지
-
-        // seconds초 동안 기절시킨다: 이동·공격을 멈추고 진행 중인 공격 예고도 취소한다.
-        // 이미 기절 중이면 더 늦게 끝나는 쪽으로 늘린다(짧은 기절이 긴 기절을 줄이지 않는다).
-        public void Stun(float seconds)
+        ForestHunt hunt;
+        internal void ActivateScout(ForestHunt owner,Player hero)
         {
-            stunUntil = Mathf.Max(stunUntil, Time.time + seconds);
-            hitAt = -1;
+            hunt=owner;
+            Init(hero,ZoneRules.MonsterHp(0),ZoneRules.MonsterDamage(0));
+        }
+        internal void Patrol(Vector2 step)
+        {
+            Move(step);
+            stride=(stride+step.magnitude*3.7f)%4;
+            state=State.Chase;
+        }
+        internal void LookEast(bool east,bool stopped)
+        {
+            body.flipX=east;
+            if(stopped) state=State.Watch;
+        }
+        float damage, nextAttack, stunUntil, recoilUntil, began, stride, travel;
+        bool struck, boss;
+        Vector2 aim;
+        Sprite[] poses;
+        SpriteRenderer[] claw;
+        Vector3 rest;
+        float leapFraction;
+        enum State { Watch, Chase, Crouch, Leap, Recover, Fall }
+        State state;
+        public bool WindingUp => state == State.Crouch;
+        public bool Leaping => state == State.Leap;
+
+        public void Init(Player player, float health, float power)
+        {
+            target = player;
+            damage = power;
+            MaxHp = Hp = health;
+            Alive.Add(this);
         }
 
-        // 생성 직후 ZoneRun이 부른다: 쫓을 대상, 체력, 공격력을 넣고 Alive 목록에 등록한다.
-        public void Init(Player target, float hp, float damage)
+        public void SetWolf(Sprite[] frames, bool isBoss, Player owner=null)
         {
-            this.target = target;
-            this.damage = damage;
-            MaxHp = Hp = hp;
-            Alive.Add(this);
+            if(owner) target=owner;
+            poses = frames;
+            rest = body.transform.localPosition;
+            claw = new SpriteRenderer[3];
+            for (int i=0;i<3;i++)
+            {
+                var line = new GameObject("Claw warning").AddComponent<SpriteRenderer>();
+                line.transform.SetParent(transform,false);
+                line.sprite = target.Fx.Pixel;
+                line.sortingOrder = -6900;
+                line.enabled = false;
+                claw[i]=line;
+            }
+            boss = isBoss;
+            body.sprite = poses[0];
+            body.transform.localScale = Vector3.one * (boss ? 2.5f : 1f);
+            baseColor = body.color = boss ? new Color(1f, .73f, .65f) : Color.white;
+            if (InForest) speed = 3.1f;
+        }
+
+        void Enter(State next)
+        {
+            state = next;
+            began = Time.time;
+        }
+
+        public void Deflect(Vector2 away)
+        {
+            Stun(.52f);
+            Push(away.normalized*(boss?5f:9f));
+        }
+
+        public void Stun(float seconds)
+        {
+            if (Dead || seconds <= 0) return;
+            stunUntil = Mathf.Max(stunUntil, Time.time + seconds);
+            Enter(State.Watch);
+        }
+
+        public override void TakeHit(float amount, Vector2 dir)
+        {
+            if (Dead) return;
+            hunt?.Alarm();
+            base.TakeHit(amount, dir);
+            if (!Dead && !Leaping && !WindingUp) recoilUntil = Time.time + .105f;
         }
 
         void Update()
         {
-            if (!target || target.Dead) { hitAt = -1; return; }
-            if (Stunned) return;
-            var d = (Vector2)(target.transform.position - transform.position);
-            float dist = d.magnitude;
-
-            // 1) 예고 중: 판정 시각이 되면 공격. 그 순간 플레이어가 사거리 + 0.2 밖으로 빠져나갔으면 빗나간다.
-            if (hitAt >= 0)
+            if (Dead || !target || target.Dead || Time.time < stunUntil || Time.time < recoilUntil) return;
+            if(hunt!=null && !hunt.Alert) return;
+            float age = Time.time - began;
+            if (state == State.Recover && age < .38f) return;
+            if (WindingUp)
             {
-                if (Time.time < hitAt) return;
-                hitAt = -1;
-                if (dist <= range + 0.2f) target.TakeHit(damage, d);
-                return;
+                if (age < windup) return;
+                Enter(State.Leap);
+                leapFraction = 0;
+                target.Fx.Dust(transform.position,-aim);
+                struck = false;
+                age = 0;
             }
-
-            // 2) 사거리 안: 쿨타임이 끝났으면 예고 시작. 판정 = 지금 + windup, 다음 예고 가능 = 판정 + cooldown.
-            if (dist <= range)
+            if (Leaping)
             {
-                if (Time.time >= nextAttack)
+                // 예고 때 정한 방향을 유지한다. 한 프레임 이동이 길어도 실제 이동 구간을 검사한다.
+                const float duration = .22f;
+                float u = Mathf.Clamp01(age / duration);
+                float next = u*u*(3-2*u);
+                Vector2 start = transform.position;
+                Move(aim * (travel * (next - leapFraction)));
+                leapFraction = next;
+                Vector2 step = (Vector2)transform.position - start;
+                Vector2 delta = (Vector2)target.transform.position - start;
+                float along = Mathf.Clamp01(Vector2.Dot(delta, step) / Mathf.Max(.00001f, step.sqrMagnitude));
+                if (!struck && u >= .24f && (delta - step * along).magnitude < range * .85f &&
+                    Vector2.Dot(delta, aim) >= -.2f && (!InForest || ForestRoutes.Clear(transform.position,target.transform.position)))
                 {
-                    hitAt = Time.time + windup;
-                    nextAttack = hitAt + cooldown;
+                    struck = true;
+                    target.ReceiveStrike(this,damage,aim);
+                    if (!Leaping) return;
+                }
+                if (u >= 1)
+                {
+                    Enter(State.Recover);
+                    target.Fx.Dust(transform.position,aim);
+                    nextAttack = Time.time + cooldown;
                 }
                 return;
             }
 
-            // 3) 사거리 밖: 사거리의 80% 지점까지 다가간다. 한 프레임 이동량은 speed × deltaTime을 넘지 않는다.
-            Move(Vector2.ClampMagnitude(d.normalized * (dist - range * 0.8f), speed * Time.deltaTime));
+            Vector2 d = target.transform.position - transform.position;
+            float distance = d.magnitude;
+            bool blocked=hunt!=null && (distance>5f || !ForestRoutes.Clear(transform.position,target.transform.position));
+            if (Mathf.Abs(d.x) > .05f) body.flipX = d.x > 0;
+            if (!blocked && distance <= range + (boss ? 1f : 1.65f) && Time.time >= nextAttack)
+            {
+                aim = distance > .001f ? d / distance : Vector2.left;
+                travel = distance + .36f;
+                Enter(State.Crouch);
+                return;
+            }
+            if (!blocked && distance <= range)
+            {
+                // 착지 후 겹친 채 다음 공격을 준비하지 않도록 한 발 물러난다.
+                if (distance < range*.9f)
+                {
+                    Vector2 back = distance > .01f ? -d/distance : aim;
+                    Move(back * Mathf.Min(range*.9f-distance,Time.deltaTime*speed));
+                }
+                state = State.Watch;
+                return;
+            }
+            Vector2 before = transform.position;
+            Vector2 pursuit = blocked ? hunt.Track(before) : d.normalized;
+            foreach (var other in Alive)
+            {
+                if (other == this) continue;
+                Vector2 gap = before-(Vector2)other.transform.position;
+                if (gap.sqrMagnitude < 2.25f)
+                    pursuit += gap.normalized * (1.5f-gap.magnitude)*(blocked ? .38f : 1);
+            }
+            float pace = hunt!=null && distance>4 ? 4.45f : speed;
+            Move(pursuit.normalized * Mathf.Min(Mathf.Max(.1f,distance-range*.8f),pace*Time.deltaTime));
+            float moved = Vector2.Distance(before, transform.position);
+            stride = (stride + moved * 3.7f) % 4f;
+            state = moved > .00001f ? State.Chase : State.Watch;
         }
 
-        // 몸 색: 기절 중이면 원래 색과 회색을 6:4로 섞은 색(회색 쪽 60%), 예고 중이면 windupColor, 평소엔 원래 색.
-        protected override Color CurrentColor =>
-            Stunned ? Color.Lerp(baseColor, Color.gray, 0.6f) : hitAt >= 0 ? windupColor : baseColor;
+        int Frame(float age)
+        {
+            if (Dead) return 12 + Mathf.Min(3, (int)(age * 10f));
+            if (Time.time < recoilUntil || Time.time < stunUntil) return 12;
+            switch (state)
+            {
+                case State.Crouch: return age < windup * .35f ? 2 : age < windup * .8f ? 3 : 8;
+                case State.Leap: return age < .125f ? 9 : 10;
+                case State.Recover: return age < .22f ? 11 : 2;
+                case State.Chase: return 4 + (int)stride;
+                default: return Mathf.Repeat(Time.time + GetInstanceID() % 7 * .3f, 2.6f) < .58f ? 1 : 0;
+            }
+        }
+
+        protected override void LateUpdate()
+        {
+            base.LateUpdate();
+            if (poses == null) return;
+            float age = Time.time - began;
+            body.sprite = poses[Frame(age)];
+            float load = WindingUp ? Mathf.Clamp01(age/Mathf.Max(.01f,windup)) : 0;
+            float lift = Leaping ? Mathf.Sin(Mathf.PI*Mathf.Clamp01(age/.22f)) : 0;
+            float land = state == State.Recover ? Mathf.Clamp01(1-age/.12f) : 0;
+            body.transform.localPosition = rest + Vector3.up*(lift*.39f) - (Vector3)aim*(load*.13f);
+            float squash = load*.12f+land*.2f;
+            body.transform.localScale = new Vector3(1+squash*.6f+lift*.08f,1-squash,1)*(boss?2.5f:1);
+            for (int i=0;i<claw.Length;i++)
+            {
+                var line = claw[i];
+                line.enabled = WindingUp;
+                if (!WindingUp) continue;
+                float length = travel*(.35f+load*.65f)*(i==1?1:.78f);
+                line.transform.right = aim;
+                line.transform.localPosition = aim*(travel-length*.5f) + Vector2.Perpendicular(aim)*((i-1)*.17f);
+                line.transform.localScale = new Vector3(length,.037f+.04f*load,1);
+                line.color = Color.Lerp(new Color(.7f,.035f,.025f,.45f),new Color(1,.38f,.12f,1),load*load);
+            }
+            if (Dead) body.color = new Color(.78f,.67f,.73f,1 - Mathf.InverseLerp(.42f,.68f,age));
+        }
+
+        protected override Color CurrentColor => Time.time < stunUntil ? Color.gray :
+            WindingUp ? Color.Lerp(baseColor, windupColor, Mathf.Clamp01((Time.time-began)/Mathf.Max(.01f,windup))) : baseColor;
 
         protected override void OnDeath()
         {
+            Enter(State.Fall);
             Alive.Remove(this);
             Killed?.Invoke(this);
-            Destroy(gameObject);
+            Destroy(gameObject, poses != null ? .7f : 0);
         }
 
-        // 방을 넘어갈 때 ZoneRun이 한꺼번에 지우는 경우에도 목록에서 빠지도록.
         void OnDestroy() => Alive.Remove(this);
     }
 }

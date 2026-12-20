@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Hero_Slash
   m_EditorClassIdentifier: DongHwa::DongHwa.MainField.SkillData
   displayName: Hero Slash
+  hudIcon: {fileID: 1127327618, guid: 5ff3506bf9a269742b1d0d7971a67f86, type: 3}
   shape: 0
   cooldown: 4
   damageMultiplier: 2

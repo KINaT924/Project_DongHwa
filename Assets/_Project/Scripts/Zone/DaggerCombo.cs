@@ -9,12 +9,21 @@ namespace DongHwa.Zone
         public const float LinkWindow = 0.18f; // 한 동작이 끝나고도 다음 입력을 받는 시간
         // 동작 시안의 30fps 기준. 그림은 한 프레임 사이에 한 장씩 더 있다.
         static readonly int[] First = { 0, 8, 16, 24, 36, 48 };
-        static readonly int[] Contact = { 3, 3, 3, 7, 4 };
-        static readonly int[] Hold = { 1, 1, 1, 1, 3 };
+        static readonly int[] Contact = { 4, 4, 4, 5, 5 };
+        public static float Distance(int step) => step==1 ? 3.15f : 0f;
+        public bool InWindup => Active && !resolved;
+        public bool CanLink(float now) => Active || (previous>0 && previous<Count && now<=linkUntil);
+        // Full cut by default. Strafe shortens it; pulling away keeps the backstep.
+        public static float Drive(Vector2 input,Vector2 aim)
+        {
+            if(input.sqrMagnitude<.01f) return 1;
+            return Mathf.InverseLerp(-.35f,.35f,Vector2.Dot(input.normalized,aim));
+        }
 
         public int Step { get; private set; } // 1~5, 동작이 끝나면 0
         public bool Active => Step != 0;
         public int Frame { get; private set; }
+        public float AimProgress => Active ? Mathf.Clamp01((Frame-2*First[Step-1]) / 5f) : 1f;
         public float Advance { get; private set; } // 이번 타격 시작점부터의 누적 전진 거리
         int previous;
         float started, tick, linkUntil;
@@ -38,23 +47,21 @@ namespace DongHwa.Zone
             if (!pressed && !held && !queued) return false;
             Step = previous < Count && now <= linkUntil ? previous + 1 : 1;
             started = now;
-            tick = Mathf.Max(0.01f, cooldown / 9f);
+            tick = Mathf.Max(0.01f, cooldown / 12f);
             Frame = First[Step - 1] * 2;
             Advance = 0;
             queued = resolved = false;
             return true;
         }
 
-        // 판정 시점을 건너뛴 느린 프레임에도 한 번만 true. 마지막 타격은 모으기 2칸, 회수 2칸을 더 준다.
+        // Resolve once on exit, even if a slow frame crossed the entire slash.
         public bool Tick(float now)
         {
             if (!Active) return false;
             int i = Step - 1;
             float t = Mathf.Max(0, now - started) / tick;
-            if (Step == Count) t -= Mathf.Clamp(t - 2, 0, 2);
-            t -= Mathf.Clamp(t - Contact[i], 0, Hold[i]);
-            Advance = Step == 1 ? 0.26f * Mathf.Clamp01((t - 1) / 2)
-                : Step == Count ? (44f / 32f) * Mathf.Clamp01((t - 2) / 2) : 0;
+            float u=Mathf.InverseLerp(Contact[i]-2.75f,Contact[i],t);
+            Advance=Distance(Step)*u*u*(3-2*u);
             Frame = Mathf.Min(First[i + 1] * 2 - 1, First[i] * 2 + Mathf.FloorToInt(t * 2));
             if (!resolved && t >= Contact[i])
             {
@@ -62,7 +69,7 @@ namespace DongHwa.Zone
                 Frame = (First[i] + Contact[i]) * 2;
                 return true;
             }
-            if (t >= First[i + 1] - First[i] + (Step == Count ? 2 : 0))
+            if (t >= First[i + 1] - First[i])
             {
                 previous = Step;
                 linkUntil = now + LinkWindow;
@@ -71,19 +78,24 @@ namespace DongHwa.Zone
             return false;
         }
 
-        // 4타는 주위 전체. 찌르기는 돌진 중 통과한 적과 끝점 앞쪽을 한 번에 검사한다.
+        // A single swept cut along the travelled path, including a short blade reach.
         public static bool InReach(int step, Vector2 origin, Vector2 end, Vector2 aim,
             Vector2 target, float range, float arc)
         {
             Vector2 delta = target - end;
             float distance = delta.magnitude;
-            if (step == 4) return distance <= range;
-            if (step == 1 || step == Count)
+            if (step == 1)
             {
-                Vector2 path = end - origin + aim * range;
-                float u = Mathf.Clamp01(Vector2.Dot(target - origin, path) / Mathf.Max(path.sqrMagnitude, 0.0001f));
-                return Vector2.Dot(delta, aim) <= range && (target - origin - path * u).sqrMagnitude <= 0.4f * 0.4f;
+                const float width=.67f;
+                float reach=Mathf.Min(range,1.05f);
+                Vector2 path=end-origin+aim*reach;
+                Vector2 offset=target-origin;
+                float u=Mathf.Clamp01(Vector2.Dot(offset,path)/Mathf.Max(path.sqrMagnitude,.0001f));
+                return Vector2.Dot(delta,aim)<=reach && Vector2.Dot(offset,aim)>=-.28f &&
+                       (offset-path*u).sqrMagnitude<=width*width;
             }
+            if(step==4) arc=Mathf.Max(arc,155f);
+            if(step==Count) arc=Mathf.Min(arc,80f);
             return distance <= range && (distance < 0.4f ||
                 Vector2.Dot(delta / distance, aim) >= Mathf.Cos(arc * 0.5f * Mathf.Deg2Rad));
         }

@@ -26,7 +26,7 @@ namespace DongHwa.Zone
         public float Suspicion {get; private set;}
         public int Deployed => deployed;
 
-        public ForestHunt(Player hero,Camera view,Material mat,System.Func<Enemy> create)
+        public ForestHunt(Player hero,Camera view,Material mat,System.Func<PackRank,Enemy> create)
         {
             player=hero;
             camera=view;
@@ -44,13 +44,13 @@ namespace DongHwa.Zone
                 left[i]=WoodlandMask.World(new(b.x,b.z));
                 right[i]=WoodlandMask.World(new(b.y,b.z));
                 east[i]=i%2==0;
-                var wolf=scouts[i]=create();
+                var wolf=scouts[i]=create(PackRank.Wolf);
                 wolf.transform.position=east[i]?left[i]:right[i];
                 wolf.ActivateScout(this,hero);
             }
             for(int i=0;i<reserve.Length;i++)
             {
-                var wolf=reserve[i]=create();
+                var wolf=reserve[i]=create(i%4==0 ? PackRank.Commander : PackRank.Wolf);
                 wolf.gameObject.SetActive(false);
             }
         }
@@ -140,6 +140,17 @@ namespace DongHwa.Zone
 
         public void Dispose()
         {
+            // A dying wolf has already left Enemy.Alive and may still be fading.
+            foreach (var scout in scouts)
+                if (scout && scout.Dead) scout.gameObject.SetActive(false);
+            for (int i=0; i<deployed; i++)
+                if (reserve[i] && reserve[i].Dead) reserve[i].gameObject.SetActive(false);
+            if (ground)
+            {
+                ground.SetFloat("_Hunt",0);
+                System.Array.Clear(cones,0,cones.Length);
+                ground.SetVectorArray("_Cones",cones);
+            }
             for(int i=deployed;i<reserve.Length;i++)
                 if(reserve[i]) Object.Destroy(reserve[i].gameObject);
             Object.Destroy(sight);

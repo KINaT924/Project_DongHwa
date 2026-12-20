@@ -512,6 +512,9 @@ public class DaggerPlayTests
         Assert.Greater(forestUI.transform.Find("Voice").GetComponent<CanvasGroup>().alpha,0);
         Assert.GreaterOrEqual(zone.Reinforcements,3);
         var hunter=Enemy.Alive[count];
+        Assert.AreEqual(PackRank.Commander,hunter.Rank);
+        Assert.AreEqual(PackRank.Wolf,Enemy.Alive[count+1].Rank);
+        Assert.AreEqual(.5f,Enemy.Alive[count+1].GetComponentInChildren<SpriteRenderer>().transform.localScale.y,.001f);
         for(int i=count;i<Enemy.Alive.Count;i++)
         {
             var offset=Enemy.Alive[i].transform.position-Camera.main.transform.position;

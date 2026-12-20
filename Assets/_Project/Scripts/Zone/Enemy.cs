@@ -35,7 +35,14 @@ namespace DongHwa.Zone
         float damage, nextAttack, stunUntil, recoilUntil, began, stride, travel;
         bool struck, boss;
         Vector2 aim;
-        Sprite[] poses;
+        PackArt pack;
+        public PackRank Rank { get; private set; }
+        Vector2 look = Vector2.down;
+        Enemy leader;
+        Vector2 muster;
+        float nextCall, callingUntil, gatherUntil, rushUntil;
+        public bool Calling => !Dead && Time.time < callingUntil;
+        public bool FollowingOrder => leader && leader.isActiveAndEnabled && !leader.Dead && Time.time < rushUntil;
         SpriteRenderer[] claw;
         Vector3 rest;
         float leapFraction;
@@ -49,13 +56,16 @@ namespace DongHwa.Zone
             target = player;
             damage = power;
             MaxHp = Hp = health;
+            nextCall = Time.time + 1.1f;
             Alive.Add(this);
         }
 
-        public void SetWolf(Sprite[] frames, bool isBoss, Player owner=null)
+        internal void SetPack(PackArt art, PackRank rank, Player owner, Sprite shadow)
         {
-            if(owner) target=owner;
-            poses = frames;
+            pack = art;
+            Rank = rank;
+            target = owner;
+            SetShadow(shadow, rank==PackRank.Wolf ? .675f : rank==PackRank.King ? 1.76f : 1.14f);
             rest = body.transform.localPosition;
             claw = new SpriteRenderer[3];
             for (int i=0;i<3;i++)
@@ -67,11 +77,39 @@ namespace DongHwa.Zone
                 line.enabled = false;
                 claw[i]=line;
             }
-            boss = isBoss;
-            body.sprite = poses[0];
-            body.transform.localScale = Vector3.one * (boss ? 2.5f : 1f);
-            baseColor = body.color = boss ? new Color(1f, .73f, .65f) : Color.white;
+            boss = rank == PackRank.King;
+            body.sprite = pack.Frame(rank,0,look);
+            body.transform.localScale = Vector3.one * PackArt.Scale(rank);
+            baseColor = body.color = Color.white;
             if (InForest) speed = 3.1f;
+        }
+
+        // Only idle/chasing wolves answer. Committed leaps keep their original target.
+        bool CallPack()
+        {
+            if (Rank != PackRank.Commander || Time.time < nextCall) return false;
+            nextCall = Time.time + .45f;
+            int count = 0;
+            Vector2 side = Vector2.Perpendicular(look);
+            foreach (var wolf in Alive)
+            {
+                if (wolf.Rank != PackRank.Wolf || wolf.target != target || wolf.InForest != InForest ||
+                    !wolf.isActiveAndEnabled || wolf.FollowingOrder || wolf.state != State.Watch && wolf.state != State.Chase ||
+                    (wolf.transform.position-transform.position).sqrMagnitude > 81) continue;
+                Vector2 point = (Vector2)transform.position + side * (count%2==0 ? .91f : -.91f)
+                    + look * (.56f - count/2*.84f);
+                if (InForest && (!ForestMap.CanStand(point) || !ForestRoutes.Clear(wolf.transform.position,point))) continue;
+                wolf.leader = this;
+                wolf.muster = point;
+                wolf.gatherUntil = Time.time + .66f;
+                wolf.rushUntil = wolf.gatherUntil + 1.75f;
+                if (++count == 4) break;
+            }
+            if (count == 0) return false;
+            callingUntil = Time.time + .66f;
+            nextCall = Time.time + 5.2f;
+            Enter(State.Watch);
+            return true;
         }
 
         void Enter(State next)
@@ -105,6 +143,7 @@ namespace DongHwa.Zone
         {
             if (Dead || !target || target.Dead || Time.time < stunUntil || Time.time < recoilUntil) return;
             if(hunt!=null && !hunt.Alert) return;
+            if (Calling) return;
             float age = Time.time - began;
             if (state == State.Recover && age < .38f) return;
             if (WindingUp)
@@ -147,7 +186,23 @@ namespace DongHwa.Zone
             Vector2 d = target.transform.position - transform.position;
             float distance = d.magnitude;
             bool blocked=hunt!=null && (distance>5f || !ForestRoutes.Clear(transform.position,target.transform.position));
-            if (Mathf.Abs(d.x) > .05f) body.flipX = d.x > 0;
+            if (distance > .01f) look = d/distance;
+            if (Rank == PackRank.Wolf)
+            {
+                if (Mathf.Abs(d.x) > .05f) body.flipX = d.x > 0;
+            }
+            else
+            {
+                body.flipX = d.x < 0;
+                if (CallPack()) return;
+            }
+            if (FollowingOrder && Time.time < gatherUntil)
+            {
+                Vector2 offset = muster-(Vector2)transform.position;
+                if (Mathf.Abs(offset.x) > .05f) body.flipX = offset.x > 0;
+                Patrol(Vector2.ClampMagnitude(offset,Time.deltaTime*5.6f));
+                return;
+            }
             if (!blocked && distance <= range + (boss ? 1f : 1.65f) && Time.time >= nextAttack)
             {
                 aim = distance > .001f ? d / distance : Vector2.left;
@@ -176,6 +231,7 @@ namespace DongHwa.Zone
                     pursuit += gap.normalized * (1.5f-gap.magnitude)*(blocked ? .38f : 1);
             }
             float pace = hunt!=null && distance>4 ? 4.45f : speed;
+            if (FollowingOrder) pace *= 1.4f;
             Move(pursuit.normalized * Mathf.Min(Mathf.Max(.1f,distance-range*.8f),pace*Time.deltaTime));
             float moved = Vector2.Distance(before, transform.position);
             stride = (stride + moved * 3.7f) % 4f;
@@ -186,6 +242,7 @@ namespace DongHwa.Zone
         {
             if (Dead) return 12 + Mathf.Min(3, (int)(age * 10f));
             if (Time.time < recoilUntil || Time.time < stunUntil) return 12;
+            if (Calling) return 16;
             switch (state)
             {
                 case State.Crouch: return age < windup * .35f ? 2 : age < windup * .8f ? 3 : 8;
@@ -199,15 +256,15 @@ namespace DongHwa.Zone
         protected override void LateUpdate()
         {
             base.LateUpdate();
-            if (poses == null) return;
+            if (pack == null) return;
             float age = Time.time - began;
-            body.sprite = poses[Frame(age)];
+            body.sprite = pack.Frame(Rank,Frame(age),look);
             float load = WindingUp ? Mathf.Clamp01(age/Mathf.Max(.01f,windup)) : 0;
             float lift = Leaping ? Mathf.Sin(Mathf.PI*Mathf.Clamp01(age/.22f)) : 0;
             float land = state == State.Recover ? Mathf.Clamp01(1-age/.12f) : 0;
             body.transform.localPosition = rest + Vector3.up*(lift*.39f) - (Vector3)aim*(load*.13f);
             float squash = load*.12f+land*.2f;
-            body.transform.localScale = new Vector3(1+squash*.6f+lift*.08f,1-squash,1)*(boss?2.5f:1);
+            body.transform.localScale = new Vector3(1+squash*.6f+lift*.08f,1-squash,1)*PackArt.Scale(Rank);
             for (int i=0;i<claw.Length;i++)
             {
                 var line = claw[i];
@@ -230,7 +287,7 @@ namespace DongHwa.Zone
             Enter(State.Fall);
             Alive.Remove(this);
             Killed?.Invoke(this);
-            Destroy(gameObject, poses != null ? .7f : 0);
+            Destroy(gameObject, pack != null ? .7f : 0);
         }
 
         void OnDestroy() => Alive.Remove(this);

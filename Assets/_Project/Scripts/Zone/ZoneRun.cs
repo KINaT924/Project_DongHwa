@@ -24,7 +24,7 @@ namespace DongHwa.Zone
         [SerializeField] Enemy enemyPrefab;
         [SerializeField] Enemy bossPrefab;
         [SerializeField] SpriteRenderer exit;
-        [Tooltip("이 구역의 주인공. 스토리 방에서 합류한다.")]
+        [Tooltip("오두막에서 동화하는 이 장의 주인공.")]
         [SerializeField] CharacterData zoneHero;
         [SerializeField] Sprite discovery;
         [SerializeField] float spawnInterval = 0.8f; // 몬스터가 한 마리씩 나오는 간격(초)
@@ -35,7 +35,9 @@ namespace DongHwa.Zone
         int spawned, toSpawn;  // 이 방에서 지금까지 나온 몬스터 수 / 나와야 할 전체 수
         float nextSpawn;       // 다음 몬스터가 나올 시각
         bool exitOpen;         // 출구가 열렸는지
-        bool ending;           // 구역이 끝나 씬을 넘기는 중인지(중복 처리 방지)
+        bool ending;
+        bool bossDefeated;
+        public SaveStore Saves { get; set; }
         GameplayInput controls;
         InputAction skip;
         readonly InputAction[] slotKeys = new InputAction[HeroSlots.Max];
@@ -61,11 +63,15 @@ namespace DongHwa.Zone
             skip = controls["Skip"];
             for (int i=0;i<slotKeys.Length;i++) slotKeys[i]=controls[$"Slot{i+1}"];
             player.BindInput(controls,zoneHero);
-            player.Died += () => StartCoroutine(EndRun("RUN OVER", 2f, hubScene));
+            Saves = SaveSystem.Default;
+            player.Died += OnPlayerDied;
         }
 
         void OnDestroy()
         {
+            if (player) player.Died -= OnPlayerDied;
+            sequence?.Dispose();
+            pack?.Dispose();
             hunt?.Dispose();
             ambience?.Dispose();
             if (forestMaterial) Destroy(forestMaterial);
@@ -82,6 +88,7 @@ namespace DongHwa.Zone
                 frame.name = $"Wolf_{i:00}";
                 wolfFrames[i] = frame;
             }
+            pack = new PackArt(wolfFrames);
             player.SetShadow(footShadow, .8f);
             ambience = new ForestAmbience(transform);
             // Keep sight cones and alert state local to this run.
@@ -105,24 +112,17 @@ namespace DongHwa.Zone
         [SerializeField] Sprite woods, cottage, sword, gate, wolf, hood, clearing;
         [SerializeField] Texture2D wolfAtlas;
         [SerializeField] Sprite footShadow;
+        PackArt pack;
         readonly Sprite[] wolfFrames = new Sprite[16];
         ForestAmbience ambience;
         Camera follow;
-        SpriteRenderer blade, portal;
         UnityEngine.UI.Image veil;
+        Coroutine openingFade;
+        CottageCutscene sequence;
         bool skipStory;
         public bool InCottage { get; private set; }
-        public bool WalkingToGate { get; private set; }
-
-        SpriteRenderer Prop(Sprite art, Vector2 feet, int order)
-        {
-            var sr = new GameObject(art.name).AddComponent<SpriteRenderer>();
-            sr.transform.SetParent(transform);
-            sr.transform.position = feet;
-            sr.sprite = art;
-            sr.sortingOrder = order;
-            return sr;
-        }
+        public bool WalkingToGate => CottagePhase == CottageBeat.Walk;
+        public CottageBeat CottagePhase => sequence?.Beat ?? (InCottage ? CottageBeat.Transition : CottageBeat.None);
 
         void SetGround(Sprite art)
         {
@@ -136,6 +136,8 @@ namespace DongHwa.Zone
 
         void LateUpdate()
         {
+            // 모든 Update의 피격·투사체 처리가 끝난 뒤 승리를 확정한다. 동시 사망은 패배다.
+            if (bossDefeated && !ending) FinishRun(!player.Dead);
             Follow();
             if (hunt != null && !ending && !player.Dead && player.InForest && !InCottage)
                 forestHud.Draw(follow,player.transform.position,Suspicion,Detected);
@@ -149,6 +151,11 @@ namespace DongHwa.Zone
             float window = (float)Screen.width / Mathf.Max(1, Screen.height);
             float w = Mathf.Min(1, aspect / window), h = Mathf.Min(1, window / aspect);
             follow.rect = new Rect((1 - w) / 2, (1 - h) / 2, w, h);
+            if (sequence != null)
+            {
+                sequence.FrameCamera(follow);
+                return;
+            }
             follow.orthographicSize = player.InForest ? Mathf.Clamp(forestZoom, .1f, 22.5f) : 5.625f;
             var p = player.transform.position;
             if (!player.InForest) p += player.CameraOffset;
@@ -166,24 +173,26 @@ namespace DongHwa.Zone
 
         void NewRun()
         {
-            ending = false;
+            ending = bossDefeated = false;
+            hunt?.Dispose();
+            ClearEnemies();
+            if (forestMaterial) forestMaterial.SetFloat("_Hunt", 0);
             follow = Camera.main;
             player.ResetRun();
             player.HoodSprite = hood;
             player.InForest = true;
             player.transform.position = forestStart;
-            player.StoryPose(Vector2.up, false);
+            player.StoryPose(Vector2.up);
             SetGround(woods);
             exit.enabled = false;
             hud.SetRoom("");
             forestHud.Begin();
 
-            Enemy CreateWolf()
+            Enemy CreateWolf(PackRank rank)
             {
                 var wolf=Instantiate(enemyPrefab,transform);
                 wolf.InForest=true;
-                wolf.SetWolf(wolfFrames,false,player);
-                wolf.SetShadow(footShadow,1.35f);
+                wolf.SetPack(pack,rank,player,footShadow);
                 return wolf;
             }
             hunt=new ForestHunt(player,follow,forestMaterial,CreateWolf);
@@ -199,7 +208,7 @@ namespace DongHwa.Zone
                 veil.color = Color.clear;
             }
             veil.color = Color.black;
-            StartCoroutine(Fade(0,.55f));
+            openingFade = StartCoroutine(Fade(0,.55f));
         }
 
         IEnumerator Fade(float to, float duration)
@@ -211,23 +220,6 @@ namespace DongHwa.Zone
                 yield return null;
             }
             veil.color = new Color(0,0,0,to);
-        }
-
-        IEnumerator StoryWait(float duration)
-        {
-            for (float t = 0; !skipStory && t < duration; t += Time.deltaTime) yield return null;
-        }
-
-        IEnumerator WalkTo(Vector2 destination)
-        {
-            while (Vector2.Distance(player.transform.position, destination) > .01f && (!skipStory || WalkingToGate))
-            {
-                player.StoryPose(destination - (Vector2)player.transform.position, true);
-                player.transform.position = Vector2.MoveTowards(player.transform.position, destination, 2.7f * Time.deltaTime);
-                yield return null;
-            }
-            player.transform.position = destination;
-            player.StoryPose(Vector2.up, false);
         }
 
         void ClearEnemies()
@@ -243,79 +235,43 @@ namespace DongHwa.Zone
         IEnumerator CottageSequence()
         {
             InCottage = player.InStory = true;
+            skipStory = skip.WasPressedThisFrame();
+            if (openingFade != null) StopCoroutine(openingFade);
             forestHud.gameObject.SetActive(false);
             hunt?.Dispose();
-            hunt=null;
-            skipStory = false;
+            hunt = null;
             player.CancelActions();
             player.ClearRoomEffects();
             player.StopKnockback();
             ClearEnemies();
             hud.SetRoom("");
+            hud.ShowMessage("", 0);
             hud.Cinematic(true);
-            hud.SetStatus("Space / Esc  건너뛰기");
-            hud.ShowMessage("",0);
-            yield return Fade(1,.25f);
+            yield return Fade(1, .25f);
+
             player.InForest = false;
-            player.transform.position = new Vector2(0,-4.7f);
-            player.StoryPose(Vector2.up,false);
             SetGround(cottage);
-            blade = Prop(sword, new Vector2(4.35f,-1.7f), -500);
-            portal = Prop(gate, new Vector2(2.2f,1.1f), -600);
-            portal.enabled = false;
-            yield return Fade(0,.35f);
-            if (!skipStory)
-            {
-                var reaction = Prop(discovery, (Vector2)player.transform.position + Vector2.up * 2.1f, 1000);
-                yield return StoryWait(.85f);
-                Destroy(reaction.gameObject);
-            }
-            Vector2 mark = new(3.65f,-2.15f);
-            yield return WalkTo(mark);
-            if (!skipStory)
-            {
-                ground.color = new Color(1,.48f,.42f);
-                var memory = Prop(wolf,new Vector2(1,-1.4f),100);
-                memory.transform.localScale = Vector3.one * 2;
-                memory.flipX = true;
-                hud.ShowMessage("늑대 왕이 할머니를 덮쳤다.", 1.7f);
-                yield return StoryWait(1.8f);
-                if (!skipStory) hud.ShowMessage("끝까지 맞서던 소녀의 검이 떨어졌다.", 2f);
-                yield return StoryWait(2.1f);
-                Destroy(memory.gameObject);
-                ground.color = Color.white;
-            }
-            if (!skipStory) hud.ShowMessage("..... 그랬구나.",1.45f);
-            yield return StoryWait(1.6f);
-            if (!skipStory) hud.ShowMessage("... 복수해줄게",1.4f);
-            yield return StoryWait(1.5f);
-            hud.ShowMessage("",0);
-            Destroy(blade.gameObject);
-            player.Slots.Join(zoneHero);
-            player.SelectSlot(0);
-            portal.enabled = true;
-            for (float t=0; !skipStory && t<1; t+=Time.deltaTime)
-            {
-                portal.transform.localScale = new Vector3(1,Mathf.SmoothStep(0,1,t),1);
-                yield return null;
-            }
-            portal.transform.localScale = Vector3.one;
-            hud.SetStatus("");
-            WalkingToGate = true;
-            yield return WalkTo(portal.transform.position);
-            yield return Fade(1,.35f);
-            Destroy(portal.gameObject);
+            sequence = new CottageCutscene(transform, player, hud, ground, sword, gate,
+                discovery, pack, footShadow);
+            yield return Fade(0, .35f);
+            while (!sequence.Tick(Time.deltaTime, skipStory)) yield return null;
+
+            yield return Fade(1, .35f);
+            sequence.Dispose();
+            sequence = null;
             SetGround(clearing);
             ground.color = new Color(.65f,.61f,.79f);
-            plan = System.Array.FindAll(ZoneRules.Plan(rng), r => r == RoomType.Combat || r == RoomType.Boss);
+            plan = ZoneRules.Plan(rng);
             exit.enabled = true;
             exit.sprite = gate;
             exit.transform.position = new Vector2(0,3.4f);
             exit.transform.localScale = Vector3.one * .6f;
             EnterRoom(0);
             yield return Fade(0,.35f);
-            WalkingToGate = InCottage = player.InStory = false;
+            InCottage = player.InStory = false;
             hud.Cinematic(false);
+            nextStatus = 0;
+            UpdateStatus();
             hud.ShowMessage("늑대 왕을 찾아라",1.4f);
         }
 
@@ -326,7 +282,6 @@ namespace DongHwa.Zone
             room = index;
             spawned = toSpawn = 0;
             nextSpawn = Time.time + 0.8f;
-            ending = false;
             ClearEnemies();
             player.CancelActions();
             player.ClearRoomEffects();
@@ -347,31 +302,34 @@ namespace DongHwa.Zone
             exit.color = open ? Color.white : new Color(.36f, .32f, .42f);
         }
 
-        // 몬스터가 죽을 때마다 불린다. 이 방에 나올 몬스터가 모두 나왔고 살아 있는 몬스터가 없으면 방 클리어.
-        // 보스 처치 시 누적 클리어 수를 저장하고 시련의 방으로 돌아간다.
         void OnKilled(Enemy _)
         {
-            if (spawned < toSpawn || Enemy.Alive.Count > 0) return;
-            if (Type == RoomType.Boss)
-            {
-                var save = SaveSystem.Load() ?? new SaveData();
-                save.zoneClears++;
-                SaveSystem.Save(save);
-                StartCoroutine(EndRun("ZONE CLEAR!", 3f, hubScene));
-            }
+            if (ending || player.Dead || spawned < toSpawn || Enemy.Alive.Count > 0) return;
+            if (Type == RoomType.Boss) bossDefeated = true;
             else SetExit(true);
         }
 
-        // 구역을 끝낸다: 가운데 문구를 delay초 보여 준 뒤 nextScene으로 넘어간다.
-        // 그 씬이 빌드 목록에 없으면(이 씬만 따로 실행한 테스트) 같은 구역을 처음부터 다시 한다.
-        IEnumerator EndRun(string message, float delay, string nextScene)
+        void OnPlayerDied() => FinishRun(false);
+
+        void FinishRun(bool victory)
         {
-            forestHud.gameObject.SetActive(false);
-            if (ending) yield break;
+            if (ending) return;
             ending = true;
+            player.FinishRun();
+            forestHud.gameObject.SetActive(false);
+            string message = "RUN OVER";
+            if (victory)
+                message = Saves.RecordClear() ? "ZONE CLEAR!" : "클리어 성공 · 기록 저장 실패";
+            float delay = victory ? 3f : 2f;
             hud.ShowMessage(message, delay);
+            StartCoroutine(ReturnToHub(delay));
+        }
+
+        IEnumerator ReturnToHub(float delay)
+        {
             yield return new WaitForSeconds(delay);
-            if (Application.CanStreamedLevelBeLoaded(nextScene)) UnityEngine.SceneManagement.SceneManager.LoadScene(nextScene);
+            if (Application.CanStreamedLevelBeLoaded(hubScene))
+                UnityEngine.SceneManagement.SceneManager.LoadScene(hubScene);
             else NewRun();
         }
 
@@ -380,10 +338,10 @@ namespace DongHwa.Zone
         void Update()
         {
             hud.SetHp(player.Hp / player.MaxHp);
-            if (ending || player.Dead) return;
+            if (ending || bossDefeated || player.Dead) return;
             if (InCottage)
             {
-                if (!WalkingToGate && skip.WasPressedThisFrame()) skipStory = true;
+                if (!WalkingToGate && skip.WasPressedThisFrame()) skipStory = true; // 문까지 걷기 시작한 뒤에는 무시한다.
                 return;
             }
             if (player.InForest)
@@ -397,13 +355,13 @@ namespace DongHwa.Zone
             for (int i = 0; i < slotKeys.Length; i++)
                 if (slotKeys[i].WasPressedThisFrame()) player.SelectSlot(i);
 
-            if (!ending && !player.Dead && spawned < toSpawn && Enemy.Alive.Count < ZoneRules.MaxAlive && Time.time >= nextSpawn)
+            if (spawned < toSpawn && Enemy.Alive.Count < ZoneRules.MaxAlive && Time.time >= nextSpawn)
             {
                 Spawn();
                 nextSpawn = Time.time + spawnInterval;
             }
 
-            if (exitOpen && !ending && Vector2.Distance(player.transform.position, ExitPos) < ExitReach && room + 1 < plan.Length)
+            if (exitOpen && Vector2.Distance(player.transform.position, ExitPos) < ExitReach && room + 1 < plan.Length)
                 EnterRoom(room + 1);
 
             hud.SetRoom($"늑대의 숲    {room + 1} / {plan.Length}    {(exitOpen ? "북쪽 문으로" : Type == RoomType.Boss ? "늑대 왕" : "늑대 처치")}");
@@ -461,8 +419,8 @@ namespace DongHwa.Zone
             var enemy = Instantiate(boss ? bossPrefab : enemyPrefab, pos, Quaternion.identity);
             if (boss) enemy.Init(player, ZoneRules.BossHp(room), ZoneRules.BossDamage(room));
             else enemy.Init(player, ZoneRules.MonsterHp(room), ZoneRules.MonsterDamage(room));
-            enemy.SetWolf(wolfFrames, boss);
-            enemy.SetShadow(footShadow, boss ? 3.2f : 1.35f);
+            var rank = boss ? PackRank.King : spawned == 0 ? PackRank.Commander : PackRank.Wolf;
+            enemy.SetPack(pack,rank,player,footShadow);
             enemy.Killed += OnKilled;
             spawned++;
         }

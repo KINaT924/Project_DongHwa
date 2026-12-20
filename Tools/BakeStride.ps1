@@ -1,6 +1,6 @@
 # Pose atlas for the two playable forms. Each body row has an independent yaw.
 Add-Type -AssemblyName System.Drawing
-Add-Type -ReferencedAssemblies 'System.Drawing.Common','System.Drawing.Primitives','System.Private.Windows.Core','System.Private.Windows.GdiPlus' -TypeDefinition @'
+$source=@'
 using System;
 using System.Drawing;
 using static System.Math;
@@ -9,7 +9,7 @@ public class WalkRig
 {
     const int Cell=76;
     static Bitmap[] idle=new Bitmap[8];
-    static Bitmap sheet, hood;
+    static Bitmap sheet;
     static int ox,oy;
     static Color C(int n) => Color.FromArgb(255,n>>16,(n>>8)&255,n&255);
     static Color outline=C(0x211b25), shadow=C(0x302b40), braid=C(0x264549);
@@ -19,6 +19,8 @@ public class WalkRig
         if(c.A>80 && i>=0 && i<Cell && j>=0 && j<Cell)sheet.SetPixel(ox+i,oy+j,c);
     }
     static void Brush(double x,double y,double radius,Color c){
+        // Quantize the centre once. Rounding each point on a half-pixel track drops odd columns.
+        x=Round(x); y=Round(y);
         int n=(int)Ceiling(radius);
         for(int j=-n;j<=n;j++)for(int i=-n;i<=n;i++)
             if(i*i+j*j<=radius*radius) Dot(x+i,y+j,c);
@@ -27,154 +29,179 @@ public class WalkRig
         int n=Max(1,(int)Ceiling(Max(Abs(a-x),Abs(b-y))));
         for(int i=0;i<=n;i++)Brush(x+(a-x)*i/n,y+(b-y)*i/n,radius,c);
     }
-    static void Sleeve(double x,double y,double dx,double dy,bool red){
-        double h=x+dx, k=y+dy;
-        Line(x,y,h,k,3,outline);
-        Brush(h,k+2,2,outline);
-        Line(x,y,h,k,2.2,red?C(0x782238):C(0xb99880));
-        Line(x-1,y,h-1,k-2,1.55,red?C(0xc03638):C(0xffebcd));
-        Line(h-1,k-1,h+1,k-1,.5,red?C(0xeeb15b):C(0xfbe4bf));
-        Brush(h,k+2,1.15,C(0xffc9a6));
+    static void Scarf(double x,double y,double dx,double dy,double time,bool red) {
+        for(int tail=0;tail<2;tail++){
+            double width=red?2.6:2.1;
+            double len=(red?17:23)-tail*5;
+            for(int layer=0;layer<2;layer++)for(int i=0;i<=len;i++){
+                double u=i/len;
+                // Slipstream behind each shoulder, with a small crosswind from the right.
+                double px=x-u*len*dx-u*(3+(red?5:10)*Abs(dy))+tail*4*u*Abs(dy);
+                double py=y+u*(3+tail*5-dy*8)+u*Sin(u*5-time+tail)*1.9;
+                double w=width*(1-.44*u);
+                if(layer==0) Brush(px,py,w+1,red?C(0x50182c):C(0x17323d));
+                else {
+                    Brush(px,py,w,red?C(0xad2436):C(0x366771));
+                    Dot(px,py-w+1,red?C(0xf0594a):C(0x90c2b7));
+                    if(i==len-3) Dot(px,py,C(0xffe7aa));
+                }
+            }
+        }
     }
+    static void Head(int yaw,double x,double neck,bool red) {
+        double dx=Cos(yaw*PI/16),dy=-Sin(yaw*PI/16);
+        int view=(yaw+2)/4%8;
+        Bitmap hair=idle[view];
+        double turn=dx-Cos(view*PI/4);
+        if(!red){
+            for(int j=3;j<29;j++)for(int i=9;i<=53;i++){
+                Color c=hair.GetPixel(i,j);
+                if(dy>.94 && j>=12 && i>25 && i<42 && c.R>133)c=outline;
+                if(j>=22 && (c.G>c.R+9 || Abs(i-32)>11)) continue;
+                Dot(x+i-32+Round(turn*3),neck+j-28,c);
+            }
+            if(dy>.94){
+                string[] eyes={
+                    "...ktkkttktk...",".kttkfktktktk..",".ktkkfftfffktk.",
+                    "ktkkpffkfffpktk","ktkfkbbffbbfktk","ktkffkbffbkffkk",
+                    ".kkffbwffwbffkk",".kkppffffffppkk","..kpffffffffpk.",
+                    "...kpffppffpk..","....kpffffpk...",".....kkkkkk...."};
+                StampFace(x-7+Round(dx*3),neck-14,1,eyes);
+            }
+            return;
+        }
+        // Tailored cowl with different front opening, side trim, back folds and central seam.
+        double centre=x+Round(dx);
+        int[] profile={2,4,6,7,8,9,9,10,10,10,10,10,10,10,9,9,9,8,7,6};
+        for(int j=0;j<profile.Length;j++){
+            int w=profile[j];
+            for(int i=-w;i<=w;i++){
+                double s=(double)i/w;
+                double z=dx*s+dy*Sqrt(Max(0,1-s*s));
+                double seam=Abs(i+dx*(4+j*.27));
+                int dye=s<-.7?0xe44842:s<-.25?0xc12a38:s>.54?0x74152d:0x9f1a31;
+                if(Abs(i)==w || j==0 || j==19)dye=0x351627;
+                else if(j<3 || i==1-w)dye=0xf25646;
+                else if(dy<0 && seam<1)dye=seam<.55?0x681530:0xe33a42;
+                else if(j>13 && j+Abs(i)*.51>17)dye=0x6c142b;
+                if(dy<-.55 && j>9 && Abs(i)<w-1){
+                    int fold=j+(int)Round(Abs(i+dx*5)*.48);
+                    if(fold==15 || fold==18)dye=0x72102c;
+                    if(fold==16)dye=0xba2735;
+                }
+                double rim=5+Max(0,(.79-z)*7)+Abs(i-dx*6)*.32;
+                bool open=dy>-.65 && z>-.17 && j>=rim;
+                Color c=Dye(dye);
+                if(open){
+                    // Only the matching, direction-specific face below should show through the rim.
+                    c=(j+i)%5==0 ? C(0x3d2935):C(0x241c28);
+                    if(Abs(dx)>.9 && Abs(i)>8 && j>12)continue;
+                }else if(dy>-.65 && z>-.18 && j>=rim-1.3)c=C(0xff9755);
+                Dot(centre+i,neck-20+j,c);
+            }
+        }
+        if(dy>-.5){
+            // Stagger the bangs and the visible eye along the rim of the hood.
+            double side=dx<0?-1:1;
+            if(Abs(dx)>.48){
+                string[] profileFace={
+                    "....kkk..","...kttck.","..ktkfck.",".ktkfpfk.","ktkfffck.",
+                    "ktkfkbkk.","kkkfwbfk.","..kffppfk","..kpffkk.","...kppk..","....kk..."};
+                StampFace(centre+side,neck-13,side,profileFace);
+            }else{
+                string[] frontFace={
+                    "..kttkcttk..",".ktktkkkctk.",".ktkffffktk.","ktkpkffkpttk",
+                    "ktkfbffbfktk","ktkfwffwfktk",".kkpffffpkk.","..kpfppfpk..",
+                    "...kpffpk...","....kkkk...."};
+                StampFace(centre-5+Round(dx*5),neck-12,1,frontFace);
+            }
+        }
+    }
+    static void StampFace(double x,double y,double side,string[] rows){
+        for(int j=0;j<rows.Length;j++)for(int i=0;i<rows[j].Length;i++){
+            char p=rows[j][i];
+            if(p=='.')continue;
+            Dot(x+side*i,y+j,p=='k'?outline:p=='t'?C(0x42313b):p=='c'?C(0x705456):
+                p=='b'?C(0x70372a):p=='p'?C(0xe5a07e):p=='w'?C(0xffedc8):C(0xffdab3));
+        }
+    }
+    static Color Dye(int rgb)=>C(rgb);
     static void Pose(int yaw,int frame,bool red){
-        double a=PI*yaw/16, fx=Cos(a),fy=-Sin(a);
+        double a=PI*yaw/16, dx=Cos(a),dy=-Sin(a);
         double t=frame*PI/6;
-        double wave=frame==12?0:Cos(t);
-        double bounce=frame==12?0:Abs(Sin(t));
-        int lift=R(bounce*(red?1.25:2));
-        int facing=(yaw+2)/4%8;
-        // Rotate the entire shoulder line around the spine. Use one rounded
-        // anchor for the hair, collar and shoulders so they never shear apart.
-        double x=R(fx*1.25+wave*fy*.62);
+        bool idlePose=frame==12;
+        double wave=idlePose?0:Cos(t);
+        double lift=idlePose?0:Round(Abs(Sin(t))*(red?1.3:1.9));
+        double x=Round(dx*1.25+wave*dy*.68);
         double belt=(red?-17:-22)-lift;
         double neck=belt-(red?8:12);
-        // The trailing cloth is in wind space, independent of which side of north the face crosses.
-        for(int tail=0;tail<2;tail++){
-            double length=(red?19:26)-tail*4+3*fx;
-            for(int layer=0;layer<2;layer++)for(int i=0;i<=R(length);i++){
-                double u=i/length;
-                double py=neck-1+u*(tail*8-2-3*fy)+Sin(u*6.2-t+tail*.8)*u*2.3;
-                double px=x-i;
-                Color cloth=red?C(0x9e2134):C(0x416971);
-                if(layer==0)Brush(px,py,red?3.8:2.8,red?C(0x481628):C(0x18333a));
-                else{
-                    Brush(px,py,red?3:2.15,cloth);
-                    Dot(px,py-2,red?C(0xf24c43):C(0x79a6a1));
-
-                }
+        double width=red?6.4:7.2;
+        int near=dx>=0?1:-1;
+        void Arm(int side) {
+            double depth=side*dx;
+            double sx=x+side*(-dy*width+dx*1.15);
+            double sy=neck+1.5+depth*1.6;
+            double swing=side*wave*(red?2.8:4.6);
+            double hx=sx+dx*(swing+.4)-side*dy*1.1;
+            double hy=sy+(red?8.5:11)+dy*swing*.58-Abs(wave);
+            double ex=(hx+sx)*.5-dx*1.55,ey=(sy+hy)*.5+1;
+            for(int pass=0;pass<2;pass++){
+                double w=pass==0?2.24:1.3;
+                Line(sx,sy,ex,ey,w,pass==0?outline:red?C(0xaf2838):C(0xf7c99f));
+                Line(ex,ey,hx,hy,w-.22,pass==0?outline:red?C(0x60314a):C(0xdda57f));
+                Brush(hx,hy+1,w,pass==0?outline:C(0xffdabb));
             }
-            if(!red){
-                double u=(length-3)/length;
-                double cx=x-length+3;
-                double cy=neck-1+u*(tail*8-2-3*fy)+Sin(u*6.2-t+tail*.8)*u*2.3;
-                foreach(int k in new[]{-1,1}){
-                    Dot(cx+2*k,cy,C(0xffe6c8));Dot(cx,cy+k,C(0xffe6c8));
-                }
-            }
+            Line(ex-1,ey-1,ex+1,ey-1,.55,red?C(0xe9af6d):C(0xffe3bc));
+            if(!red || side!=1)return;
+            // The right hand keeps the hilt. The blade projects past the hip in the rear view.
+            double bx=dx*19-dy*(dy<0?16:12),by=9+dy*4;
+            if(Abs(bx)<8)by+=8-Abs(bx);
+            double length=Max(1,Sqrt(bx*bx+by*by));
+            Line(hx,hy,hx+bx,hy+by,2.5,outline);
+            Line(hx,hy,hx+bx,hy+by,1.5,C(0x736c86));
+            Line(hx,hy-1,hx+bx,hy+by-1,.95,C(0xffedcc));
+            Line(hx-by*4/length,hy+bx*4/length,hx+by*4/length,hy-bx*4/length,1,C(0xc28244));
+            Brush(hx,hy,1.1,C(0xffd4ad));
         }
-        // The far and near sleeve swing in opposite directions about the shoulder.
-        double front=Abs(fy);
-        double half=red?4+front*1.65:1.6+front*5.6;
-        double travel=wave*(red?2:4.5);
-        void Arm(int side){
-            double depth=red?0:-side*fx;
-            Sleeve(x+side*half,neck+3+depth,side*(1.2+travel*Abs(fx))-.7*fx,
-                (red?7:10)+side*wave*1.5-Abs(wave),red);
-        }
-        int near=fx>=0?-1:1;
-        Arm(-near);
-        if(Abs(fx)<.42)Arm(near);
-        // Folds and pleats use the original skirt. Anchor the waist above both feet.
-        Bitmap skirt=idle[6];
-        for(int j=0;j<15;j++){
-            int hem=6+Min(j,6);
-            for(int i=-hem;i<=hem;i++){
-                Color c=skirt.GetPixel(32+i,40+j);
-                if(c.A<90 || c.R>145) continue;
-                int px=R(i*(red?.77:1)-fx*j*.21+Sin(t-.48)*j*(frame==12?0:.11));
-                if(red && j>10)continue;
-                Dot(px,belt+j,c);
-            }
-        }
-        double width=red?4.1:3.25+front*1.45;
-        Line(x,neck,0,belt,width+1.1,outline);
-        Line(x,neck,0,belt,width,shadow);
-        Line(x-1,neck+1,-1,belt-1,1.42,C(0x464157));
-        if(!red){
-            Line(-width,belt-1,width,belt-1,.7,C(0x201f31));
-            if(fy>=-.01){
-                double seam=R(fx*3);
-                for(int j=4;j<=10;j+=3)Dot(seam+x*(1-j/12.0),neck+j,C(0xe1b37e));
-            }
-        }
-        if(Abs(fx)>=.42)Arm(near);
-        if(red){
-            // Greatsword carried low. The screen projection shortens when pointed north.
-            double hx=x+near*half,hy=neck+10;
-            double tx=hx+fx*16,ty=hy+8+fy*6;
-            Line(hx,hy,tx,ty,2.8,outline);
-            Line(hx,hy,tx,ty,1.75,C(0x886058));
-            Line(hx,hy-1,tx,ty-1,.7,C(0xe4c193));
-            Line(hx-fy*3,hy+fx*3,hx+fy*3,hy-fx*3,1,C(0xc18352));
-        }
-        // Select a profile and project its features around the centre of the skull.
-        // Keep the outlines opaque; no cross-fades between faces.
-
-        double lead=Cos(a)*2;
-        if(!red){
-            Bitmap hair=idle[facing];
-            // Recenter each original view on the collar, not the windblown hair.
-            int pivot=facing==0 || facing==7?31:32;
-            double turn=fx-Cos(facing*PI/4);
-            for(int j=2;j<30;j++)for(int i=11;i<53;i++){
-                var color=hair.GetPixel(i,j);
-                if(color.A<80 || (j>=24 && Abs(i-32)>10 && color.B>color.R+12))continue;
-                Dot(i-pivot+x+R(turn*2),neck+j-28,color);
-            }
-        }else{
-            for(int j=15;j<36;j++)for(int i=23;i<=44;i++){
-                var color=hood.GetPixel(i,j);
-                if(color.A<80)continue;
-                int sx=fx<0?34-i:i-34;
-                if(fy<-.38 && j>=19){
-                    int band=Abs(sx+(j-19)/4);
-                    color=band>8?C(0x401826):band>5?C(0x7b1e2e):C(0xa32235);
-                    if((j+sx+22)%11==0)color=C(0xd3383d);
-                }
-                Dot(sx+x+lead*.47,neck+j-34+fy,color);
-            }
-        }
-        double collar=red?6:5+front*1.6;
-        double knot=x+R(fx*2);
-        Line(x-collar,neck-1,knot,neck+1,1.6,red?C(0x71192c):braid);
-        Line(knot,neck+1,x+collar,neck-1,1.5,red?C(0x9d2736):C(0x47717b));
-        Dot(x+fx*3,neck+1,red?C(0xffc97c):C(0x7caaa4));
+        if(dy>-.33) Scarf(x,neck,dx,dy,t,red);
+        if(Abs(dx)>.48)Arm(-near);
+        Costume.Paint((u,v,col)=>Dot(u,belt+v,col),yaw,red,x,neck-belt,wave*1.1,0);
+        if(dy<=-.33) Scarf(x,neck,dx,dy,t,red);
+        if(Abs(dx)<=.48)Arm(-near);
+        Arm(near);
+        Head(yaw,x,neck,red);
+        double w=red?5:6;
+        Line(x-w,neck,x,neck+2,1.3,red?C(0x74152e):braid);
+        Line(x,neck+2,x+w,neck,1.4,red?C(0xb3283b):C(0x47717b));
+        if(dy>-.45) Dot(x+dx*3,neck+2,C(0xffdc83));
     }
     static void Boot(int yaw,bool red){
         double a=yaw*PI/16;
         double x=Cos(a),y=-Sin(a);
+        // Heel and sole are visible from the rear.
         Line(0,-15,0,-2,2.6,outline);
         Line(0,-15,0,-7,1.55,red?C(0x6b4141):C(0xffcba5));
         Line(0,-6,0,-2,1.65,C(0x784c39));
         Line(0,-1,3*x,-1+y,1.65,outline);
         Line(0,-2,3*x,-2+y,1,C(0x966046));
         Line(-1,-5,1,-5,.5,C(0xc49062));
-        Dot(x,-5,C(0xffcf9d));
+        if(y<-.4)Line(-1,-1,1,-1,.5,C(0x432d36));
+        else Dot(x,-5,C(0xffcf9d));
     }
     public static void Bake(string root,bool red){
         string[] names={"E","NE","N","NW","W","SW","S","SE"};
         for(int i=0;i<8;i++)idle[i]=new Bitmap(root+"/Art/Tutorial/Gameplay/Hero/Walk/Walk_"+names[i]+"_08.png");
-        hood=new Bitmap(root+"/Art/RedHood/Greatsword_SE.png");
         sheet=new Bitmap(14*Cell,32*Cell);
         for(int yaw=0;yaw<32;yaw++)for(int frame=0;frame<14;frame++){
             ox=frame*Cell;oy=yaw*Cell;
             if(frame==13)Boot(yaw,red);else Pose(yaw,frame,red);
         }
         sheet.Save(root+"/Resources/"+(red?"HoodStride":"HeroStride")+".png",System.Drawing.Imaging.ImageFormat.Png);
-        sheet.Dispose();hood.Dispose();foreach(var tex in idle)tex.Dispose();
+        sheet.Dispose();foreach(var tex in idle)tex.Dispose();
     }
 }
 '@
+Add-Type -ReferencedAssemblies 'System.Drawing.Common','System.Drawing.Primitives','System.Private.Windows.Core','System.Private.Windows.GdiPlus' -TypeDefinition ($source + [IO.File]::ReadAllText("$PSScriptRoot/Costume.cs"))
 $root=(Resolve-Path "$PSScriptRoot/../Assets/_Project").Path
 [WalkRig]::Bake($root,$false)
 [WalkRig]::Bake($root,$true)

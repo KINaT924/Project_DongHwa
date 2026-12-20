@@ -21,11 +21,39 @@ namespace DongHwa.Zone
         [SerializeField] Image skillIcon, cooldownShade;
         [SerializeField] Text cooldownText, skillName;
 
+        int originalSize;
+        Vector2 originalPosition;
+        Color originalColor;
+
         public void Cinematic(bool active)
         {
             health.gameObject.SetActive(!active);
             skillPlate.enabled = false;
             skillBadge.gameObject.SetActive(false);
+            if (active)
+            {
+                originalSize = messageText.fontSize;
+                originalColor = messageText.color;
+                originalPosition = messageText.rectTransform.anchoredPosition;
+                messageText.fontSize = 32;
+                messageText.rectTransform.anchoredPosition = new Vector2(0, -242);
+                SetStatus("Space  /  Esc  /  Start     건너뛰기");
+            }
+            else
+            {
+                messageText.fontSize = originalSize;
+                messageText.color = originalColor;
+                messageText.rectTransform.anchoredPosition = originalPosition;
+                SetStatus("");
+            }
+        }
+
+        internal void StoryLine(string line, float opacity = 1)
+        {
+            var color = originalColor;
+            color.a *= Mathf.Clamp01(opacity);
+            messageText.color = color;
+            ShowMessage(line, line.Length > 0 ? 1f : 0f);
         }
 
         void OnEnable()

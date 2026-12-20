@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>동화 · Run 제작 방향 결정표</title>
+<style>
+:root{color-scheme:dark;--bone:#f6edde;--dim:#c2b7ad;--ash:#29262e;--rust:#fc987b;--edge:#463f46;--mint:#91d6ce}
+*{box-sizing:border-box}
+body{background:#17161c;margin:0;color:var(--bone);font:16px/1.7 "Malgun Gothic",sans-serif;word-break:keep-all}
+main,header{max-width:1140px;margin:auto;padding:0 28px}
+header{padding-top:48px;padding-bottom:32px;border-bottom:1px solid var(--edge)}
+h1,h2,h3,legend{line-height:1.4;text-wrap:balance}
+h1{font:700 clamp(34px,5vw,56px)/1.25 "Batang",serif;letter-spacing:-.05em;margin:16px 0}
+h2{font-size:26px;margin:40px 0 12px}
+p{margin:8px 0 15px} small,.sub,summary,figcaption{color:var(--dim)}
+a{color:var(--mint);text-underline-offset:4px}
+.eyebrow,b{color:var(--rust);font-weight:bold;letter-spacing:.08em}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:32px}
+aside{align-self:start;position:sticky;top:18px;border:1px solid var(--edge);padding:20px;border-radius:10px;background:#201f25;margin-top:36px}
+aside h3{margin:0 0 8px}
+textarea{background:#131219;resize:vertical;width:100%;padding:13px;color:var(--bone);font:inherit;border:1px solid #5c5057;border-radius:6px;word-break:normal}
+button{font:inherit;cursor:pointer;padding:8px 14px;font-weight:bold;background:var(--rust);color:#241c21;border:none;border-radius:6px}
+button.blank{background:none;font-size:13px;color:var(--dim);padding:4px 0;border-bottom:1px dotted #847c83;border-radius:0}
+button:hover{filter:brightness(1.12)}
+summary{cursor:pointer;font-weight:bold;font-size:18px;padding:17px 0;color:var(--mint)}
+details{margin:20px 0;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge)}
+details+details{border-top:0}
+.ref{padding:18px 0;display:grid;grid-template-columns:175px 1fr 1fr;gap:20px;align-items:start;border-top:1px solid var(--edge);font-size:15px}
+.ref p{margin:0}
+.ref div span{display:block;font-weight:bold}
+.ref p:last-child{color:#e8cfb5}
+fieldset{padding:20px 0;margin:24px 0 0;border:none;border-bottom:1px solid var(--edge);min-width:0}
+legend{font-weight:bold;font-size:19px}
+legend b{margin-right:10px;font:18px monospace}
+label{display:flex;gap:12px;align-items:baseline;padding:11px 13px;cursor:pointer;border:1px solid var(--edge);border-radius:6px;margin:0 0 8px}
+label:hover{background:var(--ash)}
+label:has(input:checked){border-color:var(--mint);background:#1f3737;color:#fbfff5}
+input{accent-color:var(--mint);margin:0;flex-shrink:0}
+label strong{color:var(--dim);font-family:monospace}
+#result{font-size:14px;line-height:1.6}
+#msg{min-height:26px;color:var(--mint);font-size:14px;margin-top:8px}
+nav{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;margin-top:22px}
+footer{padding:28px 0 60px;color:var(--dim);font-size:14px}
+@media(max-width:880px){.cols,.ref{grid-template-columns:1fr;gap:8px}header,main{padding-left:18px;padding-right:18px}aside{position:static;margin-top:12px}.ref p:before{content:'작품  ·  ';color:var(--dim)}.ref p:last-child:before{content:'적용  ·  ';color:var(--rust)}}
+@media(max-height:650px){aside{position:static}}
+@media print{body{background:white;color:black}aside{position:static}.cols{display:block}fieldset{break-inside:avoid}button,nav{display:none}*{color:black!important}}
+</style></head>
+<body><header><div class="eyebrow">동화 同化　 /　 STEAM　 /　기획 초안</div>
+<h1>어떤 순간을 다시 플레이하고 싶은가</h1>
+<p>Run 씬을 새로 설계하기 위한 비교표입니다. 먼저 1~6번에서 원하는 경험을 골라 주세요.<br>기존 설정을 유지할지 바꿀지도 자유롭게 적을 수 있습니다. 선택지는 모두 제안입니다.</p>
+<nav><a href="#reference">출시작 비교</a><a href="#first">첫 결정 6개</a><a href="#more">다음 결정</a><a href="#out">답변 복사</a></nav>
+</header>
+<main>
+<details id="reference" open><summary>비교할 작품 7개　·　제목을 누르면 원문과 화면을 볼 수 있습니다</summary>
+<small>작품별 자료에서 확인한 특징과 동화에 적용할 아이디어를 나눴습니다. 외부 링크는 인터넷 연결이 필요합니다.</small>
+<div class="ref"><strong>작품과 비교 항목</strong><strong>작품의 특징</strong><strong>동화에 적용할 경우</strong></div>
+<div class="ref"><div><a target="_blank" rel="noopener noreferrer" href="https://store.steampowered.com/app/2071280/Ravenswatch/?l=koreana">Ravenswatch ↗</a><span>동화와 탐험</span></div><p>어두운 동화의 영웅들이 여러 목표가 있는 지도에서 보스전까지 남은 시간을 쓴다.</p><p>숲에서 울음소리를 따라갈지 흔적을 조사할지 고르게 한다. 어느 쪽을 포기하는지 보여 줘야 한다.</p></div>
+<div class="ref"><div><a target="_blank" rel="noopener noreferrer" href="https://store.steampowered.com/app/1145360/Hades/?l=koreana">Hades ↗</a><span>다시 시작할 이유</span></div><p>탈출을 거듭하면서 인물 관계와 이야기가 진행된다.</p><p>죽기 직전에 썼던 동화가 귀환 후 첫 대사를 바꾼다. 반응을 늘릴수록 집필과 분기 검수가 늘어난다.</p></div>
+<div class="ref"><div><a target="_blank" rel="noopener noreferrer" href="https://store.steampowered.com/app/1147560/Skul_The_Hero_Slayer/?l=koreana">Skul: The Hero Slayer ↗</a><span>교체의 손맛</span></div><p>장착한 스컬에 따라 콤보와 기술이 달라진다. 횡스크롤 작품이다.</p><p>단검으로 파고든 뒤 망토로 바꿔 버티는 식으로 교체에 이유를 준다. 형태가 늘 때마다 조합을 검증해야 한다.</p></div>
+<div class="ref"><div><a target="_blank" rel="noopener noreferrer" href="https://blog.playstation.com/?p=346485">Curse of the Dead Gods ↗</a><span>방어와 반격</span></div><p>회피와 패링은 타이밍에 따라 기력을 돌려준다. 패링 성공은 반격의 기회를 만든다.</p><p>무리의 돌진을 보고 피할지 막을지 고르게 한다. 화면이 복잡한 상황에서도 예고가 읽혀야 한다.</p></div>
+<div class="ref"><div><a target="_blank" rel="noopener noreferrer" href="https://store.steampowered.com/app/1135230/Ember_Knights/?l=koreana">Ember Knights ↗</a><span>빠른 연계와 조합</span></div><p>무기와 기술, 유물을 조합하고 공격과 회피를 연속으로 잇는다.</p><p>같은 검도 보상 선택에 따라 동작이 달라지게 한다. 피해 효과가 적 예고를 덮지 않게 관리한다.</p></div>
+<div class="ref"><div><a target="_blank" rel="noopener noreferrer" href="https://store.steampowered.com/app/330020/Children_of_Morta/?l=koreana">Children of Morta ↗</a><span>픽셀 연기와 조명</span></div><p>수작업 픽셀 아트에 프레임별 애니메이션과 조명을 결합한다.</p><p>어두운 배경 위에서 손과 어깨만으로도 두려움을 읽게 한다. 방향과 의상 수가 늘면 작화량이 커진다.</p></div>
+<div class="ref"><div><a target="_blank" rel="noopener noreferrer" href="https://www.digipen.edu/showcase/news/hades-2-graphic-programmer">Hades II ↗</a><span>회전하는 몸과 배경</span></div><p>회화적인 화면 안에서 캐릭터는 실시간 3D 모델로 그린다. 링크에서 그래픽 담당자의 설명을 볼 수 있다.</p><p>얼굴과 골격을 하나로 유지하면서 여러 각도로 돌려 볼 수 있다. 모델링과 리깅, 배경에 맞춘 재질 작업이 필요하다.</p></div>
+</details>
+<div class="cols"><section id="first">
+<h2>먼저 정할 여섯 가지</h2>
+<p class="sub">서로 다른 작품의 장점을 섞어도 됩니다. 고민되는 문항은 비워 두거나 맨 아래에 원하는 방식을 적어 주세요.</p>
+<fieldset data-label="게임의 핵심"><legend><b>01</b> 첫 플레이에서 가장 기억에 남아야 할 순간은?</legend>
+<label><input type="radio" name="q1" value="A" data-text="동화로 바꾸는 순간 전투의 흐름이 뒤집힌다"><strong>A</strong> 동화로 바꾸는 순간 전투의 흐름이 뒤집힌다</label>
+<label><input type="radio" name="q1" value="B" data-text="희생자의 기억을 이해하고 복수에 나선다"><strong>B</strong> 희생자의 기억을 이해하고 복수에 나선다</label>
+<label><input type="radio" name="q1" value="C" data-text="숲에서 위험을 감수하고 길과 보상을 고른다"><strong>C</strong> 숲에서 위험을 감수하고 길과 보상을 고른다</label>
+<button class="blank" type="button">선택 해제</button></fieldset>
+<fieldset data-label="화풍"><legend><b>02</b> 주인공을 어떤 그림으로 만나고 싶은가?</legend>
+<label><input type="radio" name="q2" value="A" data-text="촘촘한 수작업 픽셀과 극적인 조명"><strong>A</strong> 촘촘한 수작업 픽셀과 극적인 조명</label>
+<label><input type="radio" name="q2" value="B" data-text="회화적인 배경과 실시간 3D 캐릭터"><strong>B</strong> 회화적인 배경과 실시간 3D 캐릭터</label>
+<label><input type="radio" name="q2" value="C" data-text="선이 또렷한 손그림 2D 캐릭터"><strong>C</strong> 선이 또렷한 손그림 2D 캐릭터</label>
+<label><input type="radio" name="q2" value="D" data-text="작고 단순한 픽셀 캐릭터와 선명한 무기 동작"><strong>D</strong> 작고 단순한 픽셀 캐릭터와 선명한 무기 동작</label>
+<button class="blank" type="button">선택 해제</button></fieldset>
+<fieldset data-label="카메라"><legend><b>03</b> 평소 전투에서 무엇이 얼마나 보여야 하는가?</legend>
+<label><input type="radio" name="q3" value="A" data-text="3/4 탑뷰 중거리로 무기 끝과 주변 적까지 본다"><strong>A</strong> 3/4 탑뷰 중거리로 무기 끝과 주변 적까지 본다</label>
+<label><input type="radio" name="q3" value="B" data-text="3/4 탑뷰 근거리로 표정과 자세를 크게 본다"><strong>B</strong> 3/4 탑뷰 근거리로 표정과 자세를 크게 본다</label>
+<label><input type="radio" name="q3" value="C" data-text="넓은 탑뷰로 무리의 대형과 이동 경로를 본다"><strong>C</strong> 넓은 탑뷰로 무리의 대형과 이동 경로를 본다</label>
+<label><input type="radio" name="q3" value="D" data-text="횡스크롤로 바꾸고 점프와 지형까지 다시 설계한다"><strong>D</strong> 횡스크롤로 바꾸고 점프와 지형까지 다시 설계한다</label>
+<button class="blank" type="button">선택 해제</button></fieldset>
+<fieldset data-label="시선과 조준"><legend><b>04</b> 이동 중 몸은 무엇을 향해야 하는가?</legend>
+<label><input type="radio" name="q4" value="A" data-text="평소에는 이동 방향, 공격 준비부터 조준 방향"><strong>A</strong> 평소에는 이동 방향, 공격 준비부터 조준 방향</label>
+<label><input type="radio" name="q4" value="B" data-text="항상 마우스·오른쪽 스틱을 향하며 뒷걸음도 허용"><strong>B</strong> 항상 마우스·오른쪽 스틱을 향하며 뒷걸음도 허용</label>
+<label><input type="radio" name="q4" value="C" data-text="선택한 적을 향해 돌고 좌우로 선회"><strong>C</strong> 선택한 적을 향해 돌고 좌우로 선회</label>
+<button class="blank" type="button">선택 해제</button></fieldset>
+<fieldset data-label="전투 리듬"><legend><b>05</b> 첫 늑대 무리와 어떤 싸움을 원하는가?</legend>
+<label><input type="radio" name="q5" value="A" data-text="빠르게 파고들고 회피하며 연속 공격"><strong>A</strong> 빠르게 파고들고 회피하며 연속 공격</label>
+<label><input type="radio" name="q5" value="B" data-text="예고를 읽고 패링한 뒤 무거운 한 방"><strong>B</strong> 예고를 읽고 패링한 뒤 무거운 한 방</label>
+<label><input type="radio" name="q5" value="C" data-text="단검은 기동전, 망토는 방어와 반격으로 분리"><strong>C</strong> 단검은 기동전, 망토는 방어와 반격으로 분리</label>
+<button class="blank" type="button">선택 해제</button></fieldset>
+<fieldset data-label="정체성"><legend><b>06</b> 동화하면 주인공에게 무엇이 남는가?</legend>
+<label><input type="radio" name="q6" value="A" data-text="외모와 자아를 지키고 옷과 기술을 빌린다"><strong>A</strong> 외모와 자아를 지키고 옷과 기술을 빌린다</label>
+<label><input type="radio" name="q6" value="B" data-text="얼굴은 유지하고 자세·말투·감정에 기억이 스민다"><strong>B</strong> 얼굴은 유지하고 자세·말투·감정에 기억이 스민다</label>
+<label><input type="radio" name="q6" value="C" data-text="그 동화의 원래 인물이 모습을 드러낸다"><strong>C</strong> 그 동화의 원래 인물이 모습을 드러낸다</label>
+<button class="blank" type="button">선택 해제</button></fieldset>
+<details id="more"><summary>다음에 정할 여섯 가지　·　진행과 데모 범위</summary>
+<fieldset data-label="변신 규칙"><legend><b>07</b> 한 번의 도전에서 무엇을 바꿀 수 있는가?</legend>
+<label><input type="radio" name="q7" value="A" data-text="얻은 동화 사이를 전투 중 전환"><strong>A</strong> 얻은 동화 사이를 전투 중 전환</label>
+<label><input type="radio" name="q7" value="B" data-text="이번 판에 선택한 두 형태만 교대"><strong>B</strong> 이번 판에 선택한 두 형태만 교대</label>
+<label><input type="radio" name="q7" value="C" data-text="한 형태를 정해 장이 끝날 때까지 강화"><strong>C</strong> 한 형태를 정해 장이 끝날 때까지 강화</label>
+<button class="blank" type="button">선택 해제</button></fieldset>
+<fieldset data-label="첫 장"><legend><b>08</b> 첫 장의 시작은 어떻게 진행하는가?</legend>
+<label><input type="radio" name="q8" value="A" data-text="추격을 피해서 기억에 닿는다"><strong>A</strong> 추격을 피해서 기억에 닿는다</label>
+<label><input type="radio" name="q8" value="B" data-text="첫 전투부터 힘을 익히고 기억을 추적한다"><strong>B</strong> 첫 전투부터 힘을 익히고 기억을 추적한다</label>
+<label><input type="radio" name="q8" value="C" data-text="바로 동화해 싸우고 전투 사이에 기억을 되짚는다"><strong>C</strong> 바로 동화해 싸우고 전투 사이에 기억을 되짚는다</label>
+<button class="blank" type="button">선택 해제</button></fieldset>
+<fieldset data-label="연출"><legend><b>09</b> 오두막처럼 중요한 기억은 어떻게 보는가?</legend>
+<label><input type="radio" name="q9" value="A" data-text="실제 공간에서 무언 연기와 조명으로 전달"><strong>A</strong> 실제 공간에서 무언 연기와 조명으로 전달</label>
+<label><input type="radio" name="q9" value="B" data-text="핵심 순간에만 별도 일러스트와 짧은 음향 삽입"><strong>B</strong> 핵심 순간에만 별도 일러스트와 짧은 음향 삽입</label>
+<label><input type="radio" name="q9" value="C" data-text="직접 걷고 흔적에 반응해 장면을 복원"><strong>C</strong> 직접 걷고 흔적에 반응해 장면을 복원</label>
+<button class="blank" type="button">선택 해제</button></fieldset>
+<fieldset data-label="실패와 성장"><legend><b>10</b> 다음 판에 남는 것은?</legend>
+<label><input type="radio" name="q10" value="A" data-text="인물의 기억과 대사, 새 선택지"><strong>A</strong> 인물의 기억과 대사, 새 선택지</label>
+<label><input type="radio" name="q10" value="B" data-text="무기와 기술 조합의 해금"><strong>B</strong> 무기와 기술 조합의 해금</label>
+<label><input type="radio" name="q10" value="C" data-text="기본 능력의 영구 성장과 이야기 진전"><strong>C</strong> 기본 능력의 영구 성장과 이야기 진전</label>
+<button class="blank" type="button">선택 해제</button></fieldset>
+<fieldset data-label="분량"><legend><b>11</b> 한 판을 어디에서 끝낼 것인가?</legend>
+<label><input type="radio" name="q11" value="A" data-text="동화 한 편을 한 판으로 완결"><strong>A</strong> 동화 한 편을 한 판으로 완결</label>
+<label><input type="radio" name="q11" value="B" data-text="한 판에 여러 동화를 연달아 여행"><strong>B</strong> 한 판에 여러 동화를 연달아 여행</label>
+<label><input type="radio" name="q11" value="C" data-text="장마다 저장하고 이어가는 캠페인"><strong>C</strong> 장마다 저장하고 이어가는 캠페인</label>
+<button class="blank" type="button">선택 해제</button></fieldset>
+<fieldset data-label="공개 범위"><legend><b>12</b> 무엇을 먼저 공개해 반응을 볼 것인가?</legend>
+<label><input type="radio" name="q12" value="A" data-text="첫 동화의 짧은 완결형 데모"><strong>A</strong> 첫 동화의 짧은 완결형 데모</label>
+<label><input type="radio" name="q12" value="B" data-text="두 동화 간 전환이 가능한 전투 데모"><strong>B</strong> 두 동화 간 전환이 가능한 전투 데모</label>
+<label><input type="radio" name="q12" value="C" data-text="한 구역에서 여러 빌드를 비교하는 반복형 데모"><strong>C</strong> 한 구역에서 여러 빌드를 비교하는 반복형 데모</label>
+<button class="blank" type="button">선택 해제</button></fieldset></details>
+<h3>추가로 남길 의견</h3>
+<p class="sub">참고하고 싶은 장면과 피하고 싶은 점, 지킬 설정을 적어 주세요. 제작 인력이나 외주 가능 여부가 정해졌다면 함께 적어 주세요.</p>
+<textarea id="notes" rows="4" aria-label="자유 의견" placeholder="예시　동화 후에도 같은 얼굴을 유지하고, 말투만 조금씩 달라지면 좋겠다."></textarea>
+<details><summary>제작에 들어가기 전에 확인할 것</summary>
+<p><b>01　인물</b>　정면·사선·옆·뒤에서 눈높이, 턱선, 머리 부피와 의상 구조를 한 장으로 맞춥니다. 얼굴이 보이는 방향에서 같은 인물로 읽히는지 확인합니다.</p>
+<p><b>02　동작</b>　실제 게임 크기와 확대 화면으로 천천히 한 바퀴 돌린 뒤, 빠른 방향 전환과 옆걸음·뒷걸음·공격을 확인합니다. 전환 순간의 얼굴 교체, 발 미끄러짐, 손과 무기의 이탈을 검사합니다.</p>
+<p><b>03　첫 교전</b>　한 공간에서 적 한 종류와 두 형태를 시험합니다. 처음 보는 플레이어가 위험을 구별하고, 맞은 이유와 형태를 바꿀 이유를 말할 수 있는지 관찰합니다.</p>
+<p><b>04　스팀 데모</b>　초반 경험이 정해지면 조작 안내, 키보드·패드, 음향 도입 시점, UI 크기, 흔들림·섬광 조절, 저장·재개, 목표 사양, 언어와 데모 끝 지점을 결정합니다.</p>
+<p>기존 비교 자료　<a href="RedHood/DirectionWalk.mp4">회전 보행</a> · <a href="RedHood/CottageFull.mp4">오두막 전경</a></p></details>
+</section>
+<aside id="out"><h3>내가 고른 방향</h3><p class="sub" id="count" aria-live="polite"></p>
+<textarea id="result" rows="10" aria-label="답변 요약" readonly></textarea>
+<button id="copy" type="button">답변 복사</button>　<button class="blank" id="download" type="button">텍스트 저장</button>
+<div id="msg" role="status"></div>
+<small>복사한 내용을 채팅에 보내 주세요. 선택값을 서버로 보내지 않습니다. 창을 닫기 전에 답변을 복사하거나 저장해 주세요.</small>
+</aside>
+</div><footer>동화 · Run 재설계　/　답변용 문서　/　선택 결과는 게임 파일에 영향을 주지 않습니다.</footer>
+</main>
+<script>
+const fields=[...document.querySelectorAll("fieldset")], out=document.getElementById("result"),notes=document.getElementById("notes"),msg=document.getElementById("msg");
+function update(){
+ let a=[],first=0;
+ fields.forEach((f,i)=>{let opt=f.querySelector("input:checked"); if(opt){if(i<6)first++;a.push((i+1)+opt.value+"  "+f.dataset.label+" — "+opt.dataset.text)}});
+ document.getElementById("count").textContent="첫 결정 "+first+" / 6　 ·　 전체 "+a.length+" / 12";
+ if(notes.value.trim())a.push("추가 의견　"+notes.value.trim());
+ out.value=a.join("\n");msg.textContent="";
+}
+fields.forEach(f=>{f.onchange=update;f.querySelector("button").onclick=()=>{f.querySelectorAll("input").forEach(el=>el.checked=false);update()}});
+notes.oninput=update;
+document.getElementById("copy").onclick=async()=>{
+ if(!out.value){msg.textContent="먼저 선택하거나 의견을 적어 주세요.";return}
+ try{await navigator.clipboard.writeText(out.value);msg.textContent="답변을 복사했습니다."}
+ catch{out.focus();out.select();msg.textContent="선택한 문장을 Ctrl+C로 복사해 주세요."}
+};
+document.getElementById("download").onclick=()=>{
+ if(!out.value){msg.textContent="먼저 선택하거나 의견을 적어 주세요.";return}
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff",out.value],{type:"text/plain;charset=utf-8"}));a.download="DongHwa-Run.txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+};
+update();
+</script>
+</body></html>

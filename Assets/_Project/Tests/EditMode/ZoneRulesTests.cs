@@ -8,19 +8,19 @@ using UnityEngine;
 public class ZoneRulesTests
 {
     [Test]
-    public void Plan_HasEightToTenRoomsEndingWithRestThenBoss()
+    public void Plan_HasFiveToSevenCombatRoomsThenOneBoss()
     {
         var rng = new System.Random(1);
+        var lengths = new System.Collections.Generic.HashSet<int>();
         for (int i = 0; i < 200; i++)
         {
             var plan = ZoneRules.Plan(rng);
-            Assert.That(plan.Length, Is.InRange(ZoneRules.MinRooms, ZoneRules.MaxRooms));
-            Assert.AreEqual(RoomType.Combat, plan[0]);
-            Assert.AreEqual(RoomType.Story, plan[plan.Length / 2]);
-            Assert.AreEqual(RoomType.Rest, plan[^2]);
+            lengths.Add(plan.Length);
+            Assert.That(plan.Length, Is.InRange(6, 8));
+            Assert.That(plan.Take(plan.Length - 1), Is.All.EqualTo(RoomType.Combat));
             Assert.AreEqual(RoomType.Boss, plan[^1]);
-            Assert.AreEqual(1, plan.Count(r => r == RoomType.Story));
         }
+        CollectionAssert.AreEquivalent(new[] { 6, 7, 8 }, lengths);
     }
 
     [Test]

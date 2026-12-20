@@ -30,7 +30,8 @@ namespace DongHwa.Tutorial
         [SerializeField] Light2D gateLight;
         [SerializeField] float gateLightIntensity = 1.6f;
         [SerializeField] SpriteRenderer hero;
-        [Tooltip("위쪽(N) 걷기 8장과 마지막 정지 자세 1장")]
+        StrideView stride;
+        [Tooltip("위쪽(N) 걷기 시트가 없을 때 사용할 8장과 정지 자세 1장")]
         [SerializeField] Sprite[] walkNorth;
         [SerializeField] float walkFps = 16f;
 
@@ -59,8 +60,15 @@ namespace DongHwa.Tutorial
             bubbleText.font = KoreanFont.Get(bubbleText.fontSize);
             bubble.gameObject.SetActive(false);
             hero.transform.position = new Vector3(0, startY);
-            hero.sprite = HeroWalk.Idle(walkNorth);
+            if (Resources.Load<Texture2D>("HeroStride"))
+            {
+                stride = new StrideView(hero);
+                stride.Draw(Vector2.up,Vector2.zero,0);
+            }
+            else hero.sprite = HeroWalk.Idle(walkNorth);
         }
+
+        void OnDestroy() => stride?.Dispose();
 
         // 연출 전체 순서(위 설명과 같음). 괄호 안은 걸리는 시간.
         IEnumerator Start()
@@ -100,12 +108,19 @@ namespace DongHwa.Tutorial
             float startY = t.position.y;
             while (!Mathf.Approximately(t.position.y, targetY))
             {
+                float before = t.position.y;
                 t.position = new Vector3(0, Mathf.MoveTowards(t.position.y, targetY, speed * Time.deltaTime));
                 float distance = Mathf.Abs(t.position.y - startY);
-                hero.sprite = HeroWalk.Step(walkNorth, distance * walkFps / 3.5f);
+                if (stride != null) stride.Draw(Vector2.up,Vector2.up*(t.position.y-before),Time.deltaTime);
+                else hero.sprite = HeroWalk.Step(walkNorth, distance * walkFps / 3.5f);
                 yield return null;
             }
-            hero.sprite = HeroWalk.Idle(walkNorth);
+            if (stride != null)
+            {
+                stride.Reset(Vector2.up);
+                stride.Draw(Vector2.up,Vector2.zero,0);
+            }
+            else hero.sprite = HeroWalk.Idle(walkNorth);
         }
 
         // 말풍선을 seconds초 동안 보여 준다. 말풍선 크기 = 그림 픽셀 크기 × 2(캔버스 단위).

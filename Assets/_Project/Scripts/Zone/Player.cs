@@ -85,11 +85,26 @@ namespace DongHwa.Zone
         public Vector3 CameraOffset => view?.CameraOffset ?? Vector3.zero;
         public Sprite HoodSprite { get; set; }
         public bool InStory { get; set; }
-        public void StoryPose(Vector2 dir, bool walk)
+        bool runEnded;
+        // 연출 중에는 실제 이동량만 보행 시트에 전달한다. 입력과 전투 타이머는 건드리지 않는다.
+        internal void StoryPose(Vector2 look, Vector2 step = default)
         {
-            direction = DirectionIndex(dir);
-            moving = walk;
-            walkPhase = (walkPhase + Time.deltaTime * 12f) % 8f;
+            facing = look.normalized;
+            direction = DirectionIndex(facing);
+            strideStep = step;
+        }
+
+        internal void FaceGate(Vector2 look)
+        {
+            StoryPose(look);
+            hoodStride.Reset(facing);
+        }
+
+        internal void TakeStorySword()
+        {
+            if (Crimson) return;
+            Slots.Join(redHood);
+            Apply(redHood);
         }
 
         public bool Transformed => Character != baseCharacter;
@@ -141,9 +156,20 @@ namespace DongHwa.Zone
             skill=input["Skill"];
         }
 
-        // 새 구역 시작: 기본 캐릭터로, 체력 가득, 만난 주인공·스킬 쿨타임·회피·변신 상태 모두 초기화.
+        // 결과 표시 중에 남은 투사체나 새 입력으로 전투가 이어지지 않게 한다.
+        internal void FinishRun()
+        {
+            if (runEnded) return;
+            runEnded = true;
+            CancelActions();
+            ClearRoomEffects();
+            StopKnockback();
+        }
+
+        // 기본 캐릭터로 돌아가 체력, 합류 목록, 기술 대기 시간, 회피와 변신을 초기화한다.
         public void ResetRun()
         {
+            runEnded = false;
             skills.Clear();
             Slots.Clear();
             skillReadyAt.Clear();
@@ -163,7 +189,7 @@ namespace DongHwa.Zone
         // 죽었거나, 변신 연출 중이거나, HeroSlots 규칙상 고를 수 없으면 false.
         public bool SelectSlot(int slot)
         {
-            if (Dead || Transforming) return false;
+            if (InStory || runEnded || Dead || Transforming) return false;
             if (!Slots.TrySelect(slot, Transformed ? Character : null, Time.time, out var next)) return false;
             Apply(next ? next : baseCharacter);
             transformingUntil = Time.time + transformTime;
@@ -219,7 +245,7 @@ namespace DongHwa.Zone
         void Update()
         {
             strideStep=Vector2.zero;
-            if (InStory || Dead || controls == null || Transforming) return;
+            if (runEnded || InStory || Dead || controls == null || Transforming) return;
             var input=controls.Movement;
             facing=controls.Facing(aimCamera,transform.position+Vector3.up*CenterHeight,facing);
             if (State == ActionState.Guard)
@@ -516,7 +542,7 @@ namespace DongHwa.Zone
 
         public override void TakeHit(float damage, Vector2 dir)
         {
-            if (Dead || Dodging || Transforming) return;
+            if (InStory || runEnded || Dead || Dodging || Transforming) return;
             if (Parrying && Vector2.Dot(attackAim,-dir.normalized)>.1f)
             {
                 StopKnockback();
@@ -533,7 +559,7 @@ namespace DongHwa.Zone
 
         protected override void OnDeath()
         {
-            CancelActions();
+            FinishRun();
             Died?.Invoke();
         }
 
@@ -563,9 +589,16 @@ namespace DongHwa.Zone
         {
             base.LateUpdate();
             Fx.Draw();
-            bool free=State==ActionState.Free && !Dead && !Transforming && !InStory && controls!=null;
+            if (InStory)
+            {
+                if (slash) slash.enabled = false;
+                if (Crimson) body.transform.localScale = Vector3.one;
+                (Crimson ? hoodStride : stride).Draw(facing, strideStep, Time.deltaTime);
+                return;
+            }
+            bool free=State==ActionState.Free && !runEnded && !Dead && !Transforming && controls!=null;
             if (!HasArt || (!free && !combo.Active && !Dodging)) stride.Hide();
-            if (!Crimson || Dead || Transforming || InStory) hoodStride.Hide();
+            if (!Crimson || Dead || Transforming) hoodStride.Hide();
             if (HasArt)
             {
                 if (slash) slash.enabled = false;

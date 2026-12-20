@@ -112,7 +112,11 @@ namespace DongHwa.Common
                     +Mathf.Max(0,sign*rise)*(3f-.75f*side);
                 var boot=boots[i];
                 boot.transform.localPosition=new Vector3(Mathf.Round(x*pixelScale),Mathf.Round(y*pixelScale),0)/ppu;
-                boot.sortingOrder=body.sortingOrder-(sign*rise>0?1:2);
+                // Pivot at the ankle. Keep the top of the moving leg under the skirt when strafing.
+                float ankleOffset = (x-sign*spread)*pixelScale;
+                float lean = Mathf.Clamp(Mathf.Atan2(ankleOffset,13f)*Mathf.Rad2Deg,-23,23);
+                boot.transform.localRotation = Quaternion.Euler(0,0,lean);
+                boot.sortingOrder=body.sortingOrder-(y>0 ? 2:1);
                 boot.color=body.color;
                 boot.sprite=shoe;
                 boot.enabled=true;

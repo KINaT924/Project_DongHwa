@@ -4,67 +4,128 @@ using UnityEngine;
 
 namespace DongHwa.Common
 {
-    // 영구 저장 데이터. 로그라이트라 판(런) 안의 상태(체력, 합류한 주인공)는 저장하지 않고
-    // 판이 끝나도 남아야 하는 스토리 진행만 담는다.
+    // 영구 기록만 저장한다. 진행 중인 판의 이어하기 데이터는 별도로 관리할 예정이다.
     [Serializable]
     public class SaveData
     {
-        // 지금까지 보스를 쓰러뜨려 마친 구역 수(ZoneRun이 보스 처치 때 1씩 올린다).
-        public int zoneClears; // shortcut: 클리어한 구역 수만 센다, 스토리 진행 단계(5단계)에서 구역별 기록으로 교체
-        // 마지막으로 저장한 시각(UTC, DateTime.Ticks). Save가 자동으로 채운다.
+        public int version;
+        public int zoneClears;
         public long savedAtUtcTicks;
     }
 
-    // 저장 파일 읽기·쓰기. 위치는 Application.persistentDataPath/save.json
-    // (Windows: %USERPROFILE%/AppData/LocalLow/<회사명>/<제품명>/save.json), 형식은 JsonUtility JSON.
     public static class SaveSystem
     {
-        static string FilePath => Path.Combine(Application.persistentDataPath, "save.json");
-        static string TempPath => FilePath + ".tmp";
+        public static SaveStore Default => new(Application.persistentDataPath);
+        public static SaveData Load() => Default.Load();
+        public static void Save(SaveData data) => Default.Save(data);
+        public static void Delete() => Default.Delete();
+    }
 
-        // 저장 파일을 읽어 돌려준다. 파일이 없으면 null(= 처음 시작).
-        // 순서: 본 파일 → (없으면) 교체 도중 꺼져서 남은 임시 파일 → 둘 다 없으면 null.
-        // 파일이 깨져 읽지 못하면 그 파일을 "*.corrupt"로 복사해 두고 null을 돌려준다(다음 저장이 원본을 덮어써도 복구할 수 있게).
-        public static SaveData Load()
+    // 저장 위치를 인스턴스별로 분리해 테스트에서 실제 플레이 기록에 접근하지 않는다.
+    public sealed class SaveStore
+    {
+        public const int CurrentVersion = 1;
+        readonly string main;
+        string Temp => main + ".tmp";
+        string Backup => main + ".bak";
+
+        public SaveStore(string directory) => main = Path.Combine(directory, "save.json");
+
+        // 버전 필드가 없는 기존 파일은 v0이다. 누락된 필드가 0회 클리어로 해석되지 않게 한다.
+        SaveData ReadBest(out string source)
         {
-            var path = File.Exists(FilePath) ? FilePath : File.Exists(TempPath) ? TempPath : null;
-            if (path == null) return null;
-            try
+            foreach (string path in new[] { main, Temp, Backup })
             {
-                return JsonUtility.FromJson<SaveData>(File.ReadAllText(path));
+                string json;
+                try { json = File.ReadAllText(path); }
+                catch (FileNotFoundException) { continue; }
+                var data = new SaveData { zoneClears = -1 };
+                try
+                {
+                    JsonUtility.FromJsonOverwrite(json, data);
+                }
+                catch (ArgumentException)
+                {
+                    Debug.LogWarning($"[DongHwa] 잘못된 JSON을 건너뜁니다. {path}");
+                    continue;
+                }
+
+                // 최신 버전의 원본을 이전 버전의 백업이나 새 기록으로 덮어쓰지 않는다.
+                if (data.version > CurrentVersion)
+                    throw new InvalidDataException($"지원하지 않는 저장 버전 {data.version}");
+                if (data.version < 0 || data.zoneClears < 0 || data.savedAtUtcTicks <= 0 ||
+                    data.savedAtUtcTicks > DateTime.MaxValue.Ticks)
+                {
+                    Debug.LogWarning($"[DongHwa] 잘못된 저장 값을 건너뜁니다. {path}");
+                    continue;
+                }
+
+                source = path;
+                return data;
             }
+            source = null;
+            return null;
+        }
+
+        public SaveData Load()
+        {
+            try { return ReadBest(out _); }
             catch (Exception e)
             {
-                File.Copy(path, path + ".corrupt", true);
-                Debug.LogError($"[DongHwa] 저장 파일을 읽지 못해 새로 시작합니다. 원본은 {path}.corrupt 에 보관: {e.Message}");
+                Debug.LogWarning($"[DongHwa] 저장 기록 읽기 실패. {e.Message}");
                 return null;
             }
         }
 
-        // data를 저장한다. 저장 시각을 지금으로 채운 뒤,
-        // 임시 파일(save.json.tmp)에 먼저 다 쓰고 → 본 파일을 지우고 → 임시 파일 이름을 본 파일로 바꾼다.
-        // 이렇게 하면 쓰는 도중 게임이 꺼져도 반쯤 쓰인 파일이 본 파일 자리에 남지 않는다.
-        // 실패(디스크 가득 참, 권한 등)하면 오류 로그만 남기고 게임은 계속된다.
-        public static void Save(SaveData data)
+        public bool RecordClear() => Write(previous => new SaveData
         {
-            data.savedAtUtcTicks = DateTime.UtcNow.Ticks;
+            zoneClears = checked((previous?.zoneClears ?? 0) + 1)
+        });
+
+        public bool Save(SaveData data) => data != null && Write(_ => data);
+
+        // 읽기 실패와 첫 실행을 구분한다. 읽기 또는 교체가 실패해도 씬 복귀는 계속된다.
+        bool Write(Func<SaveData, SaveData> update)
+        {
             try
             {
-                File.WriteAllText(TempPath, JsonUtility.ToJson(data));
-                if (File.Exists(FilePath)) File.Delete(FilePath);
-                File.Move(TempPath, FilePath);
+                var previous = ReadBest(out string source);
+                var data = update(previous);
+                if (data.zoneClears < 0 || data.version < 0 || data.version > CurrentVersion)
+                    throw new InvalidDataException("저장 값이 올바르지 않습니다.");
+
+                // 복구한 임시본이 유일한 정상 기록일 수 있으므로 먼저 본 파일로 승격한다.
+                if (source == Temp)
+                {
+                    Commit(false);
+                    source = main;
+                }
+
+                data.version = CurrentVersion;
+                data.savedAtUtcTicks = DateTime.UtcNow.Ticks;
+                File.WriteAllText(Temp, JsonUtility.ToJson(data));
+                Commit(source == main);
+                return true;
             }
             catch (Exception e)
             {
-                Debug.LogError($"[DongHwa] 저장 실패: {e.Message}");
+                Debug.LogWarning($"[DongHwa] 저장 실패. {e.Message}");
+                return false;
             }
         }
 
-        // 저장 파일과 임시 파일을 모두 지운다(처음부터 다시 시작할 때).
-        public static void Delete()
+        void Commit(bool validMain)
         {
-            if (File.Exists(FilePath)) File.Delete(FilePath);
-            if (File.Exists(TempPath)) File.Delete(TempPath);
+            // 같은 디렉터리의 파일끼리 교체한다. 손상된 원본은 정상 백업과 분리한다.
+            if (File.Exists(main)) File.Replace(Temp, main, validMain ? Backup : main + ".corrupt");
+            else File.Move(Temp, main);
+        }
+
+        public void Delete()
+        {
+            File.Delete(Temp);
+            File.Delete(Backup);
+            File.Delete(main);
         }
     }
 }

@@ -2,27 +2,17 @@ using UnityEngine;
 
 namespace DongHwa.Zone
 {
-    // 방 종류. Combat = 몬스터를 모두 잡아야 출구가 열림, Rest = 체력 회복, Story = 주인공 합류, Boss = 구역 마지막.
-    public enum RoomType { Combat, Rest, Story, Boss }
+    // 오두막에서 동화를 마친 뒤 일반 전투방과 마지막 보스방만 진행한다.
+    public enum RoomType { Combat, Boss }
 
-    // 동화 구역 하나의 방 구성과 몬스터 수치(순수 계산만, 테스트: ZoneRulesTests).
-    // shortcut: 엘리트·상점 방은 아직 없다(보상·골드가 생기는 빌드 단계에서 추가). 수치는 임시 공식, 기획 수치표가 나오면 데이터로 옮긴다.
     public static class ZoneRules
     {
-        public const int MinRooms = 8, MaxRooms = 10; // 구역 하나의 방 개수 범위(양 끝 포함)
-        public const int MaxAlive = 4;                // 한 번에 화면에 살아 있을 수 있는 몬스터 수
-        public const float RestHeal = 0.3f;           // 휴식 방 회복량 = 최대 체력 × 0.3
+        public const int MinRooms = 6, MaxRooms = 8; // 보스방 포함
+        public const int MaxAlive = 4;
 
-        // 이번 구역의 방 순서를 정한다. 방 수는 8~10개 중 무작위.
-        // - 가운데(길이 / 2, 소수점 버림) = 스토리 방: 구역 주인공이 합류한다.
-        // - 끝에서 두 번째 = 휴식 방, 마지막 = 보스 방.
-        // - 나머지는 모두 전투 방(배열 기본값 Combat).
-        // 예) 9개: 전 전 전 전 [스토리] 전 전 [휴식] [보스]
         public static RoomType[] Plan(System.Random rng)
         {
             var rooms = new RoomType[rng.Next(MinRooms, MaxRooms + 1)];
-            rooms[rooms.Length / 2] = RoomType.Story;
-            rooms[^2] = RoomType.Rest;
             rooms[^1] = RoomType.Boss;
             return rooms;
         }

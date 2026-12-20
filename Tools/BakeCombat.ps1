@@ -1,6 +1,6 @@
 # Rebuild the articulated game animation from the project's idle sprites.
 Add-Type -AssemblyName System.Drawing
-Add-Type -ReferencedAssemblies 'System.Drawing.Common','System.Drawing.Primitives','System.Private.Windows.Core','System.Private.Windows.GdiPlus' -TypeDefinition @'
+$source=@'
 using System;
 using System.Drawing;
 using static System.Math;
@@ -15,8 +15,7 @@ public class CombatRig {
     }
     static V up=new V(0,-1),right=new V(1,0);
     static V Dir(double a)=>new V(Cos(a),Sin(a));
-    static Bitmap sheet,hood,stride;
-    static Bitmap[] idle=new Bitmap[8];
+    static Bitmap sheet,stride;
     // Trim each frame around its foot pivot. Four adjacent headings share a page.
     static readonly Color[,] pixels=new Color[192,192];
     static int left,top,bottom,rightEdge,x0,y0,nextRow;
@@ -63,10 +62,10 @@ public class CombatRig {
         }
     }
     static void Arm(V a,V elbow,V hand,bool red){
-        Line(a,elbow,3.3,ink);Line(elbow,hand,2.65,ink);
-        Line(a,elbow,2.45,red?C(0x852636):C(0xb7927a));
-        Line(a+up,elbow+up,1.45,red?C(0xde4042):silk);
-        Line(elbow,hand,1.8,red?C(0x513346):silk);
+        Line(a,elbow,2.35,ink);Line(elbow,hand,2.15,ink);
+        Line(a,elbow,1.55,red?C(0x852636):C(0xb7927a));
+        Line(a+up,elbow+up,.85,red?C(0xde4042):silk);
+        Line(elbow,hand,1.35,red?C(0x513346):silk);
         Line(hand,hand,1.45,skin);
     }
     // Short single-edged knife. Draw tang first, then the curled fingers over it.
@@ -147,7 +146,7 @@ public class CombatRig {
         double travel=Ease((phase-.48)/.8);
         double twist=step==4?(travel*2-1)*1.55*Ease(phase/.4)*(1-Ease(recover)):0;
         int heading=(dir+32-(int)Round(twist*16/PI))%32;
-        int face=(heading+2)/4%8;
+        double yaw=heading*PI/16;
         V front=f;
         double side=f.x<-.01?-1:1;
         double pitch=guard?(-1.22+.28*Cos(frame*.91)):(-1.15-.82*coil+2.35*motion-.66*Ease((recover-.47)*2));
@@ -269,11 +268,11 @@ public class CombatRig {
             V last=shoulder+up*4;
             for(int i=0;i<=24;i++){
                 double u=i/24.0;
-                V q=shoulder+up-right*(i*((red?.8:1)-j*.15+drive*.46))
+                V q=shoulder+up-right*(i*((red?.66:.86)*Cos(yaw)+.21-j*.08+drive*.24))
                    -up*(u*(j*8-2-3*f.y-4*drive)+Sin(i*.26-frame*.44+j*.8)*2.3*u);
                 if(dodge||cut)q+=(right*1.46-walk*1.48+up*.12)*(i*Min(1,drive));
                 if(follow)q+=up*(u*(6*load-6*liftOff+Sin(twist)*9));
-                double w=red?3.6:2.2;
+                double w=red?2.6:2.2;
                 if(layer==0)Line(last,q,w+1,red?C(0x731932):C(0x244451));
                 else {
                     Line(last,q,w,red?C(0xaf2633):C(0x416971));
@@ -286,28 +285,14 @@ public class CombatRig {
                 Put(mark-right,silk);Put(mark+right,silk);Put(mark+up,silk);Put(mark-up,silk);
             }
         }
-        Bitmap src=red?hood:idle[face];
-        // Skirt, waistcoat and head are separate rigid costume layers.
-        for(int y=red?53:53;y>=(red?35:31);y--){
-            double u=Max(0,(y-40)/13.0);
-            int mid=red?34:32;
-            int radius=y<42?6:(red?10:15);
-            for(int x=mid-radius;x<=mid+radius;x++){
-                Color c=src.GetPixel(x,y);
-                if(red && y>43 && c.R>110)continue;
-                if(y<=41 && !red && c.R>175 && Abs(x-mid)>3)continue;
-                V at=hip+new V(x-mid,y-(red?44:41))-walk*(u*drive*6)+walk*(Max(0,41-y)*lean*.05);
-                Put(at,c);
-            }
-        }
-        // Match the stride rig's collar, profile and neck.
-        Line(hip+up*2,shoulder,3.8,red?C(0x562235):C(0x302b40));
+        Costume.Paint((x,y,c)=>Put(hip+new V(x,y),c),heading,red,
+            shoulder.x-hip.x,shoulder.y-hip.y,Sin(frame*.4),drive*4);
         V head=shoulder+walk*(drive*2-coil*1.5);
         int neck=red?43:34;
         int anchor=38+(int)Round(Cos(heading*PI/16)*1.25);
         for(int y=0;y<=neck+2;y++) for(int x=-19;x<=19;x++){
             Color c=stride.GetPixel(12*76+anchor+x,heading*76+y);
-            if(y>=neck-8 && Abs(x)>9 && (red?c.R>100:c.G>c.R+9))continue;
+            if(Abs(x)>(red?11:17) || (y>=neck-5 && Abs(x)>8))continue;
             Put(new V(Round(head.x)+x,Round(head.y)+y-neck),c);
         }
         if(!behind){Arm(shoulder,elbow,hand,red);if(red)Arm(shoulder-front*3,elbow-front*4,rear,true);if(red||ready>.1)Blade(hand,blade,red);}
@@ -343,8 +328,6 @@ public class CombatRig {
     }
     public static void Bake(string root){
         string[] names={"E","NE","N","NW","W","SW","S","SE"};
-        for(int i=0;i<8;i++)idle[i]=new Bitmap(root+"/Tutorial/Gameplay/Hero/Walk/Walk_"+names[i]+"_08.png");
-        hood=new Bitmap(root+"/RedHood/Greatsword_SE.png");
         using var writer=new System.IO.BinaryWriter(System.IO.File.Create(root+"/Flash/CombatFrames.bytes"));
         layout=writer;
         stride=new Bitmap(root+"/../Resources/HeroStride.png");
@@ -385,10 +368,11 @@ public class CombatRig {
             Pack();
         }
         SavePage(root+"/Flash/Crimson.png");
-        stride.Dispose();hood.Dispose();foreach(var tex in idle)tex.Dispose();
+        stride.Dispose();
     }
 }
 '@
+Add-Type -ReferencedAssemblies 'System.Drawing.Common','System.Drawing.Primitives','System.Private.Windows.Core','System.Private.Windows.GdiPlus' -TypeDefinition ($source + [IO.File]::ReadAllText("$PSScriptRoot/Costume.cs"))
 $root=(Resolve-Path "$PSScriptRoot/../Assets/_Project/Art").Path
 New-Item -ItemType Directory -Force "$root/Flash" | Out-Null
 [CombatRig]::Bake($root)

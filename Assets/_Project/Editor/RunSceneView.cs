@@ -1,4 +1,3 @@
-using DongHwa.Zone;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -47,19 +46,10 @@ namespace DongHwa.EditorTools
         [MenuItem(Menu)]
         static void Align()
         {
-            var player = Find<Player>();
             var camera = Find<Camera>();
-            var surface = Find<ForestSurface>();
-            if (!player || !camera || !surface) return;
-            Vector2 start = player.transform.position;
-            if (!ForestMap.CanStand(start))
-            {
-                Debug.LogWarning("이 위치는 이동할 수 없어 기본 시작 지점을 사용합니다.", player);
-                start = ForestMap.Start;
-            }
-            Undo.RecordObject(camera.transform, "Run 시작 위치에 카메라 맞추기");
-            camera.transform.position = ZoneRun.CameraPosition(start,
-                surface.GetComponent<SpriteRenderer>().sprite.pixelsPerUnit, camera.orthographicSize);
+            if (!camera) return;
+            Undo.RecordObject(camera.transform, "오두막 중앙에 카메라 맞추기");
+            camera.transform.position = new Vector3(0,0,-10);
             Focus();
         }
     }

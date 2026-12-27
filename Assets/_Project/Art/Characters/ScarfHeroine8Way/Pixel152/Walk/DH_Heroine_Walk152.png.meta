@@ -1,0 +1,2639 @@
+fileFormatVersion: 2
+guid: 3e411c9a4fa8488389913df02b803bf9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: DH_Heroine_Walk152_E_00
+  - first:
+      213: 21300002
+    second: DH_Heroine_Walk152_E_01
+  - first:
+      213: 21300004
+    second: DH_Heroine_Walk152_E_02
+  - first:
+      213: 21300006
+    second: DH_Heroine_Walk152_E_03
+  - first:
+      213: 21300008
+    second: DH_Heroine_Walk152_E_04
+  - first:
+      213: 21300010
+    second: DH_Heroine_Walk152_E_05
+  - first:
+      213: 21300012
+    second: DH_Heroine_Walk152_E_06
+  - first:
+      213: 21300014
+    second: DH_Heroine_Walk152_E_07
+  - first:
+      213: 21300016
+    second: DH_Heroine_Walk152_E_08
+  - first:
+      213: 21300018
+    second: DH_Heroine_Walk152_E_09
+  - first:
+      213: 21300020
+    second: DH_Heroine_Walk152_E_10
+  - first:
+      213: 21300022
+    second: DH_Heroine_Walk152_E_11
+  - first:
+      213: 21300024
+    second: DH_Heroine_Walk152_NE_00
+  - first:
+      213: 21300026
+    second: DH_Heroine_Walk152_NE_01
+  - first:
+      213: 21300028
+    second: DH_Heroine_Walk152_NE_02
+  - first:
+      213: 21300030
+    second: DH_Heroine_Walk152_NE_03
+  - first:
+      213: 21300032
+    second: DH_Heroine_Walk152_NE_04
+  - first:
+      213: 21300034
+    second: DH_Heroine_Walk152_NE_05
+  - first:
+      213: 21300036
+    second: DH_Heroine_Walk152_NE_06
+  - first:
+      213: 21300038
+    second: DH_Heroine_Walk152_NE_07
+  - first:
+      213: 21300040
+    second: DH_Heroine_Walk152_NE_08
+  - first:
+      213: 21300042
+    second: DH_Heroine_Walk152_NE_09
+  - first:
+      213: 21300044
+    second: DH_Heroine_Walk152_NE_10
+  - first:
+      213: 21300046
+    second: DH_Heroine_Walk152_NE_11
+  - first:
+      213: 21300048
+    second: DH_Heroine_Walk152_N_00
+  - first:
+      213: 21300050
+    second: DH_Heroine_Walk152_N_01
+  - first:
+      213: 21300052
+    second: DH_Heroine_Walk152_N_02
+  - first:
+      213: 21300054
+    second: DH_Heroine_Walk152_N_03
+  - first:
+      213: 21300056
+    second: DH_Heroine_Walk152_N_04
+  - first:
+      213: 21300058
+    second: DH_Heroine_Walk152_N_05
+  - first:
+      213: 21300060
+    second: DH_Heroine_Walk152_N_06
+  - first:
+      213: 21300062
+    second: DH_Heroine_Walk152_N_07
+  - first:
+      213: 21300064
+    second: DH_Heroine_Walk152_N_08
+  - first:
+      213: 21300066
+    second: DH_Heroine_Walk152_N_09
+  - first:
+      213: 21300068
+    second: DH_Heroine_Walk152_N_10
+  - first:
+      213: 21300070
+    second: DH_Heroine_Walk152_N_11
+  - first:
+      213: 21300072
+    second: DH_Heroine_Walk152_NW_00
+  - first:
+      213: 21300074
+    second: DH_Heroine_Walk152_NW_01
+  - first:
+      213: 21300076
+    second: DH_Heroine_Walk152_NW_02
+  - first:
+      213: 21300078
+    second: DH_Heroine_Walk152_NW_03
+  - first:
+      213: 21300080
+    second: DH_Heroine_Walk152_NW_04
+  - first:
+      213: 21300082
+    second: DH_Heroine_Walk152_NW_05
+  - first:
+      213: 21300084
+    second: DH_Heroine_Walk152_NW_06
+  - first:
+      213: 21300086
+    second: DH_Heroine_Walk152_NW_07
+  - first:
+      213: 21300088
+    second: DH_Heroine_Walk152_NW_08
+  - first:
+      213: 21300090
+    second: DH_Heroine_Walk152_NW_09
+  - first:
+      213: 21300092
+    second: DH_Heroine_Walk152_NW_10
+  - first:
+      213: 21300094
+    second: DH_Heroine_Walk152_NW_11
+  - first:
+      213: 21300096
+    second: DH_Heroine_Walk152_W_00
+  - first:
+      213: 21300098
+    second: DH_Heroine_Walk152_W_01
+  - first:
+      213: 21300100
+    second: DH_Heroine_Walk152_W_02
+  - first:
+      213: 21300102
+    second: DH_Heroine_Walk152_W_03
+  - first:
+      213: 21300104
+    second: DH_Heroine_Walk152_W_04
+  - first:
+      213: 21300106
+    second: DH_Heroine_Walk152_W_05
+  - first:
+      213: 21300108
+    second: DH_Heroine_Walk152_W_06
+  - first:
+      213: 21300110
+    second: DH_Heroine_Walk152_W_07
+  - first:
+      213: 21300112
+    second: DH_Heroine_Walk152_W_08
+  - first:
+      213: 21300114
+    second: DH_Heroine_Walk152_W_09
+  - first:
+      213: 21300116
+    second: DH_Heroine_Walk152_W_10
+  - first:
+      213: 21300118
+    second: DH_Heroine_Walk152_W_11
+  - first:
+      213: 21300120
+    second: DH_Heroine_Walk152_SW_00
+  - first:
+      213: 21300122
+    second: DH_Heroine_Walk152_SW_01
+  - first:
+      213: 21300124
+    second: DH_Heroine_Walk152_SW_02
+  - first:
+      213: 21300126
+    second: DH_Heroine_Walk152_SW_03
+  - first:
+      213: 21300128
+    second: DH_Heroine_Walk152_SW_04
+  - first:
+      213: 21300130
+    second: DH_Heroine_Walk152_SW_05
+  - first:
+      213: 21300132
+    second: DH_Heroine_Walk152_SW_06
+  - first:
+      213: 21300134
+    second: DH_Heroine_Walk152_SW_07
+  - first:
+      213: 21300136
+    second: DH_Heroine_Walk152_SW_08
+  - first:
+      213: 21300138
+    second: DH_Heroine_Walk152_SW_09
+  - first:
+      213: 21300140
+    second: DH_Heroine_Walk152_SW_10
+  - first:
+      213: 21300142
+    second: DH_Heroine_Walk152_SW_11
+  - first:
+      213: 21300144
+    second: DH_Heroine_Walk152_S_00
+  - first:
+      213: 21300146
+    second: DH_Heroine_Walk152_S_01
+  - first:
+      213: 21300148
+    second: DH_Heroine_Walk152_S_02
+  - first:
+      213: 21300150
+    second: DH_Heroine_Walk152_S_03
+  - first:
+      213: 21300152
+    second: DH_Heroine_Walk152_S_04
+  - first:
+      213: 21300154
+    second: DH_Heroine_Walk152_S_05
+  - first:
+      213: 21300156
+    second: DH_Heroine_Walk152_S_06
+  - first:
+      213: 21300158
+    second: DH_Heroine_Walk152_S_07
+  - first:
+      213: 21300160
+    second: DH_Heroine_Walk152_S_08
+  - first:
+      213: 21300162
+    second: DH_Heroine_Walk152_S_09
+  - first:
+      213: 21300164
+    second: DH_Heroine_Walk152_S_10
+  - first:
+      213: 21300166
+    second: DH_Heroine_Walk152_S_11
+  - first:
+      213: 21300168
+    second: DH_Heroine_Walk152_SE_00
+  - first:
+      213: 21300170
+    second: DH_Heroine_Walk152_SE_01
+  - first:
+      213: 21300172
+    second: DH_Heroine_Walk152_SE_02
+  - first:
+      213: 21300174
+    second: DH_Heroine_Walk152_SE_03
+  - first:
+      213: 21300176
+    second: DH_Heroine_Walk152_SE_04
+  - first:
+      213: 21300178
+    second: DH_Heroine_Walk152_SE_05
+  - first:
+      213: 21300180
+    second: DH_Heroine_Walk152_SE_06
+  - first:
+      213: 21300182
+    second: DH_Heroine_Walk152_SE_07
+  - first:
+      213: 21300184
+    second: DH_Heroine_Walk152_SE_08
+  - first:
+      213: 21300186
+    second: DH_Heroine_Walk152_SE_09
+  - first:
+      213: 21300188
+    second: DH_Heroine_Walk152_SE_10
+  - first:
+      213: 21300190
+    second: DH_Heroine_Walk152_SE_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.10526316}
+  spritePixelsToUnits: 83.2
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_E_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1064
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70be02098b634268a9ffa0774be7e4d7
+      internalID: 21300000
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_E_01
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 1064
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7674d313420d4353b33eff17da749a86
+      internalID: 21300002
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_E_02
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 1064
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdf1c17070b040fc88a60767bb861de7
+      internalID: 21300004
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_E_03
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 1064
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b08f8cf70a74fc2a3fe8a2fb2210934
+      internalID: 21300006
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_E_04
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 1064
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bf69da0ee1743469fb7569e96f9f71e
+      internalID: 21300008
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_E_05
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 1064
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 796580bcdd6e48e8a2ff426bbde41646
+      internalID: 21300010
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_E_06
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 1064
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3d871505c014e289259cc92a0d734de
+      internalID: 21300012
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_E_07
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 1064
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d42adec46b94eeb9adf0251f55c335c
+      internalID: 21300014
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_E_08
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 1064
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06639f1829f942d6a1ef522cc56f1b63
+      internalID: 21300016
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_E_09
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 1064
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9412ac8dc7494cc5814200b278b03079
+      internalID: 21300018
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_E_10
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 1064
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e7dec1f31c24db7b9e9c05995afd9a8
+      internalID: 21300020
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_E_11
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 1064
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87df7b2bd7cc40e981c797b30ad91630
+      internalID: 21300022
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_NE_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 912
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f931c51abdc4e058ba6d9487775e796
+      internalID: 21300024
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_NE_01
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 912
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b8a276748fd4360a8b8c3207acf7998
+      internalID: 21300026
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_NE_02
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 912
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dcd937c98144670a47d079c5d728159
+      internalID: 21300028
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_NE_03
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 912
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69dc3b4c7cdd43d1b852760131de7cce
+      internalID: 21300030
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_NE_04
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 912
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22fc00715c2342f0bd4a10d25824cd08
+      internalID: 21300032
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_NE_05
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 912
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4764f0440f0a42b6a92fff32ecf42eb9
+      internalID: 21300034
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_NE_06
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 912
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74430765a45540788d8ee253aeccd87c
+      internalID: 21300036
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_NE_07
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 912
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 528eccba949a4a409dc6ba717d71dcbc
+      internalID: 21300038
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_NE_08
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 912
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98050ffb6fe54b6ebb56f9338d15bc80
+      internalID: 21300040
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_NE_09
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 912
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f37854a2ba8749e68bc47030f5b11aaf
+      internalID: 21300042
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_NE_10
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 912
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4556d2d3f09c45b0bb5ad0abed4c588b
+      internalID: 21300044
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_NE_11
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 912
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8958486ebbc143d1b651ad3bf8dbb753
+      internalID: 21300046
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_N_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 760
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cfe6807fc3b429d92f9ac30bfdd5f8e
+      internalID: 21300048
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_N_01
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 760
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f400f5aeb70498297a085f429c2e9aa
+      internalID: 21300050
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_N_02
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 760
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5138d4442a96493ba5d142234091f681
+      internalID: 21300052
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_N_03
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 760
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb5842b82ac34310bf42c0cc8b6b215d
+      internalID: 21300054
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_N_04
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 760
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16fb42f407e64c7c9eaf641b099a3d0b
+      internalID: 21300056
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_N_05
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 760
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cd9fbea9b82445cba30a89f97afac27
+      internalID: 21300058
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_N_06
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 760
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faf953d4b9d5449983be222300d237b1
+      internalID: 21300060
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_N_07
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 760
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbdcb49d47b0456cb93b3142f3c0be6c
+      internalID: 21300062
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_N_08
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 760
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2981ffb9c2745c4ac7586c439bbcf8a
+      internalID: 21300064
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_N_09
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 760
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d36170b8c8d74071a20271997f77f92f
+      internalID: 21300066
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_N_10
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 760
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d52f27ffb714570bf0b4865d9ac7f2a
+      internalID: 21300068
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_N_11
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 760
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25d9c82c4aaf47a1a2d471c97aa7dc0d
+      internalID: 21300070
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_NW_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 608
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e1ff113c7c046e0bf35111efba00fab
+      internalID: 21300072
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_NW_01
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 608
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24557709145b4bbb9d9b44ec66017b95
+      internalID: 21300074
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_NW_02
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 608
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a0fe17f3f114eea89021f335add819b
+      internalID: 21300076
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_NW_03
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 608
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aff9c7e628ac4e188e878af800b8270e
+      internalID: 21300078
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_NW_04
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 608
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bd9dd5715564b868080af7e7d450a66
+      internalID: 21300080
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_NW_05
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 608
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51bfd0579a81484e91f26dc7230dbb80
+      internalID: 21300082
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_NW_06
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 608
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e697db58e5d94eae8f53f653e4ad9267
+      internalID: 21300084
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_NW_07
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 608
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd0a07209da14f4d9f104daa08b7df1d
+      internalID: 21300086
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_NW_08
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 608
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2aba654800f4c37b46cf1c46b448858
+      internalID: 21300088
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_NW_09
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 608
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7d87422e42b4236b943d7127993fd3d
+      internalID: 21300090
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_NW_10
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 608
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db16a9b4e259425caa044c266879d78b
+      internalID: 21300092
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_NW_11
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 608
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dfa8d09563a4ba99cb86bf2b68ba63e
+      internalID: 21300094
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_W_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 456
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbb921ec69404f45b23af74323a4ee5c
+      internalID: 21300096
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_W_01
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 456
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a085e2c6f6343d2912949fe66a8f810
+      internalID: 21300098
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_W_02
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 456
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b632027f698d4bc29d919fac2da3d3e0
+      internalID: 21300100
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_W_03
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 456
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27806954f74346ce90e1e363ac61964e
+      internalID: 21300102
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_W_04
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 456
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec7b0762926c45d88aa2c135776924a2
+      internalID: 21300104
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_W_05
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 456
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3c1ca3021ef41d68ea48c60f1bbe87e
+      internalID: 21300106
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_W_06
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 456
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 206724f3805f4166b1370cd54d7cd113
+      internalID: 21300108
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_W_07
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 456
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7df01ec3a424c679c23113afa198d0b
+      internalID: 21300110
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_W_08
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 456
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ede41ee569646cb88068adf07a3252c
+      internalID: 21300112
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_W_09
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 456
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 588221dff07743b8914b417371e77fc5
+      internalID: 21300114
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_W_10
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 456
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3c694ed4fae42fd9bde42130d223001
+      internalID: 21300116
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_W_11
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 456
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fac545eecded413ca7ddbc6a1d4b7c7b
+      internalID: 21300118
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_SW_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 304
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a49817238c9849a79f82a522b214e158
+      internalID: 21300120
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_SW_01
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 304
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a7c02571e414f88b9d335aea5c5725e
+      internalID: 21300122
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_SW_02
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 304
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53d44fd3ed03459ebca20b673c02afd0
+      internalID: 21300124
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_SW_03
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 304
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c3ae7db6c1e486d9b0d2ace9d2e5fbb
+      internalID: 21300126
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_SW_04
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 304
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27838f6002ce4ba6897d1bd49f182542
+      internalID: 21300128
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_SW_05
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 304
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4f24ec30f634451a351517d2082cffc
+      internalID: 21300130
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_SW_06
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 304
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c732ec035c64807a3456893bb9e6456
+      internalID: 21300132
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_SW_07
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 304
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4384fc095ad84de2946a7a84d3d195d3
+      internalID: 21300134
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_SW_08
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 304
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c9f41f00c0b4673b581437f73e0296e
+      internalID: 21300136
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_SW_09
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 304
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59bf50abf54b47e1a5cf6d0400e78aad
+      internalID: 21300138
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_SW_10
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 304
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d024124e37124f5b8bd1f357d4bfde7c
+      internalID: 21300140
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_SW_11
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 304
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07f376d5b50449c1a9d961045d337ef8
+      internalID: 21300142
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_S_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 152
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41c01c0585ec4e88b38cf694884c4938
+      internalID: 21300144
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_S_01
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 152
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f8c2d72c92c419eb8985c82ff0680f7
+      internalID: 21300146
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_S_02
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 152
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5171b6a986d4edaa8c66c5c9a0d2471
+      internalID: 21300148
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_S_03
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 152
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb854ac642c0404cbdb78d37d15a17fc
+      internalID: 21300150
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_S_04
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 152
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33733156146247428b5e35baddccef5c
+      internalID: 21300152
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_S_05
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 152
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81a223d4218b4977876ffdeb6f333dac
+      internalID: 21300154
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_S_06
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 152
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d38ef6c6aba441a828f323368e6881b
+      internalID: 21300156
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_S_07
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 152
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47cd14139712493dbddad8cc0f8bc6da
+      internalID: 21300158
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_S_08
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 152
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e75ec12215404e3fab8a2ae4026a9da2
+      internalID: 21300160
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_S_09
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 152
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 657b7b466a7f41bd80e077af8cd7a4aa
+      internalID: 21300162
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_S_10
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 152
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2d0ee7f23e842258baa9471b486cb15
+      internalID: 21300164
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_S_11
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 152
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b7e39c12eb14a24b810264b9ab8a64f
+      internalID: 21300166
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_SE_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 488f55316b554e758d2ef6cbf4ea9e7b
+      internalID: 21300168
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_SE_01
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 0
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: debe806d97dd42868ec517a56981c79b
+      internalID: 21300170
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_SE_02
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 0
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0dd2512bd4d49dc928fec6d30091d80
+      internalID: 21300172
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_SE_03
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 0
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd9ced4b0554494a9f3cc35fd84d94e6
+      internalID: 21300174
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_SE_04
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 0
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4d9d6e738b64c718d715910eaf59411
+      internalID: 21300176
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_SE_05
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 0
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9d65d952fff4f9abb98fe9c58b29669
+      internalID: 21300178
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_SE_06
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 0
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcaaf432da794359826d22bc5e854539
+      internalID: 21300180
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_SE_07
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 0
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 830d5f78056f464e8fc8388e4ed09c7e
+      internalID: 21300182
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_SE_08
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 0
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 436dc2c986904e7f963a3546ec5973d4
+      internalID: 21300184
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_SE_09
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 0
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3d7babf27ad4d58b0a15bbd80d21bcd
+      internalID: 21300186
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_SE_10
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 0
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6748e6d66a8746009c7a1758121fda88
+      internalID: 21300188
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_Heroine_Walk152_SE_11
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 0
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c988bdb82d64de8acface2bbe1745e9
+      internalID: 21300190
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 04daa3b45fe5468d92e0b6cd8ce15c1a
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      DH_Heroine_Walk152_E_00: 21300000
+      DH_Heroine_Walk152_E_01: 21300002
+      DH_Heroine_Walk152_E_02: 21300004
+      DH_Heroine_Walk152_E_03: 21300006
+      DH_Heroine_Walk152_E_04: 21300008
+      DH_Heroine_Walk152_E_05: 21300010
+      DH_Heroine_Walk152_E_06: 21300012
+      DH_Heroine_Walk152_E_07: 21300014
+      DH_Heroine_Walk152_E_08: 21300016
+      DH_Heroine_Walk152_E_09: 21300018
+      DH_Heroine_Walk152_E_10: 21300020
+      DH_Heroine_Walk152_E_11: 21300022
+      DH_Heroine_Walk152_NE_00: 21300024
+      DH_Heroine_Walk152_NE_01: 21300026
+      DH_Heroine_Walk152_NE_02: 21300028
+      DH_Heroine_Walk152_NE_03: 21300030
+      DH_Heroine_Walk152_NE_04: 21300032
+      DH_Heroine_Walk152_NE_05: 21300034
+      DH_Heroine_Walk152_NE_06: 21300036
+      DH_Heroine_Walk152_NE_07: 21300038
+      DH_Heroine_Walk152_NE_08: 21300040
+      DH_Heroine_Walk152_NE_09: 21300042
+      DH_Heroine_Walk152_NE_10: 21300044
+      DH_Heroine_Walk152_NE_11: 21300046
+      DH_Heroine_Walk152_N_00: 21300048
+      DH_Heroine_Walk152_N_01: 21300050
+      DH_Heroine_Walk152_N_02: 21300052
+      DH_Heroine_Walk152_N_03: 21300054
+      DH_Heroine_Walk152_N_04: 21300056
+      DH_Heroine_Walk152_N_05: 21300058
+      DH_Heroine_Walk152_N_06: 21300060
+      DH_Heroine_Walk152_N_07: 21300062
+      DH_Heroine_Walk152_N_08: 21300064
+      DH_Heroine_Walk152_N_09: 21300066
+      DH_Heroine_Walk152_N_10: 21300068
+      DH_Heroine_Walk152_N_11: 21300070
+      DH_Heroine_Walk152_NW_00: 21300072
+      DH_Heroine_Walk152_NW_01: 21300074
+      DH_Heroine_Walk152_NW_02: 21300076
+      DH_Heroine_Walk152_NW_03: 21300078
+      DH_Heroine_Walk152_NW_04: 21300080
+      DH_Heroine_Walk152_NW_05: 21300082
+      DH_Heroine_Walk152_NW_06: 21300084
+      DH_Heroine_Walk152_NW_07: 21300086
+      DH_Heroine_Walk152_NW_08: 21300088
+      DH_Heroine_Walk152_NW_09: 21300090
+      DH_Heroine_Walk152_NW_10: 21300092
+      DH_Heroine_Walk152_NW_11: 21300094
+      DH_Heroine_Walk152_W_00: 21300096
+      DH_Heroine_Walk152_W_01: 21300098
+      DH_Heroine_Walk152_W_02: 21300100
+      DH_Heroine_Walk152_W_03: 21300102
+      DH_Heroine_Walk152_W_04: 21300104
+      DH_Heroine_Walk152_W_05: 21300106
+      DH_Heroine_Walk152_W_06: 21300108
+      DH_Heroine_Walk152_W_07: 21300110
+      DH_Heroine_Walk152_W_08: 21300112
+      DH_Heroine_Walk152_W_09: 21300114
+      DH_Heroine_Walk152_W_10: 21300116
+      DH_Heroine_Walk152_W_11: 21300118
+      DH_Heroine_Walk152_SW_00: 21300120
+      DH_Heroine_Walk152_SW_01: 21300122
+      DH_Heroine_Walk152_SW_02: 21300124
+      DH_Heroine_Walk152_SW_03: 21300126
+      DH_Heroine_Walk152_SW_04: 21300128
+      DH_Heroine_Walk152_SW_05: 21300130
+      DH_Heroine_Walk152_SW_06: 21300132
+      DH_Heroine_Walk152_SW_07: 21300134
+      DH_Heroine_Walk152_SW_08: 21300136
+      DH_Heroine_Walk152_SW_09: 21300138
+      DH_Heroine_Walk152_SW_10: 21300140
+      DH_Heroine_Walk152_SW_11: 21300142
+      DH_Heroine_Walk152_S_00: 21300144
+      DH_Heroine_Walk152_S_01: 21300146
+      DH_Heroine_Walk152_S_02: 21300148
+      DH_Heroine_Walk152_S_03: 21300150
+      DH_Heroine_Walk152_S_04: 21300152
+      DH_Heroine_Walk152_S_05: 21300154
+      DH_Heroine_Walk152_S_06: 21300156
+      DH_Heroine_Walk152_S_07: 21300158
+      DH_Heroine_Walk152_S_08: 21300160
+      DH_Heroine_Walk152_S_09: 21300162
+      DH_Heroine_Walk152_S_10: 21300164
+      DH_Heroine_Walk152_S_11: 21300166
+      DH_Heroine_Walk152_SE_00: 21300168
+      DH_Heroine_Walk152_SE_01: 21300170
+      DH_Heroine_Walk152_SE_02: 21300172
+      DH_Heroine_Walk152_SE_03: 21300174
+      DH_Heroine_Walk152_SE_04: 21300176
+      DH_Heroine_Walk152_SE_05: 21300178
+      DH_Heroine_Walk152_SE_06: 21300180
+      DH_Heroine_Walk152_SE_07: 21300182
+      DH_Heroine_Walk152_SE_08: 21300184
+      DH_Heroine_Walk152_SE_09: 21300186
+      DH_Heroine_Walk152_SE_10: 21300188
+      DH_Heroine_Walk152_SE_11: 21300190
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

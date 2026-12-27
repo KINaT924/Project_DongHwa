@@ -9,12 +9,34 @@ namespace DongHwa.Common
         readonly InputActionAsset asset;
         readonly InputActionMap map;
         readonly InputAction move, pointer, stick;
-        bool usingStick, insideCenter;
+        bool usingStick, walkFacing, insideCenter;
 
-        public GameplayInput()
+        bool parked;
+        Vector2 parkedAt;
+
+        public GameplayInput(bool fromGamepad = false, bool camp = false)
         {
+            // A Value action reports the cursor's initial position on Enable. A stationary
+            // cursor on the card table must not take aim away from the pad in the cottage.
+            if (fromGamepad)
+            {
+                walkFacing = true;
+                parked = true;
+                parkedAt = Mouse.current?.position.ReadValue() ?? Vector2.zero;
+            }
             asset = Object.Instantiate(Resources.Load<InputActionAsset>("DongHwa"));
             map = asset.FindActionMap("Gameplay", true);
+            if (camp)
+            {
+                var roll=map.AddAction("CampRoll",InputActionType.Button);
+                roll.AddBinding("<Keyboard>/space");
+                roll.AddBinding("<Gamepad>/buttonSouth");
+                // Free-roam confirmation must never share the roll button.
+                var visit=map.AddAction("Visit",InputActionType.Button);
+                visit.AddBinding("<Keyboard>/f");
+                visit.AddBinding("<Keyboard>/enter");
+                visit.AddBinding("<Gamepad>/rightShoulder");
+            }
             move = this["Move"];
             pointer = this["Pointer"];
             stick = this["Aim"];
@@ -29,9 +51,16 @@ namespace DongHwa.Common
         // No rotation relative to aim. Keep analog speed and normalize diagonals.
         public Vector2 Movement => Vector2.ClampMagnitude(move.ReadValue<Vector2>(), 1);
 
+        public bool GamepadAiming => stick.ReadValue<Vector2>().sqrMagnitude > .04f;
+        public bool GamepadMoving => move.activeControl?.device is Gamepad;
+        public bool PointerMoved => !parked && pointer.WasPerformedThisFrame();
+
         void UseMouse(InputAction.CallbackContext context)
         {
-            if (context.control.device is Mouse) usingStick = false;
+            if (context.control.device is not Mouse) return;
+            if (parked && context.action == pointer &&
+                (context.ReadValue<Vector2>() - parkedAt).sqrMagnitude < 4) return;
+            parked = usingStick = walkFacing = false;
         }
 
         public Vector2 Facing(Camera cam, Vector3 center, Vector2 last)
@@ -40,9 +69,20 @@ namespace DongHwa.Common
             if (analog.sqrMagnitude > .04f)
             {
                 usingStick = true;
+                walkFacing = false;
                 insideCenter = false;
                 return analog.normalized;
             }
+            // Before the first deliberate right-stick aim, let a player who
+            // just switched to a pad face the direction they walk. Once aimed,
+            // keep the independent facing for strafing and backsteps.
+            if (!usingStick && GamepadMoving && !PointerMoved && Movement.sqrMagnitude>.04f)
+            {
+                walkFacing = true;
+                insideCenter = false;
+                return Movement.normalized;
+            }
+            if (walkFacing) return last;
             // Releasing the stick must not swing the character back to a parked mouse.
             if (usingStick || !cam || pointer.activeControl == null) return last;
             var cursor = pointer.ReadValue<Vector2>();

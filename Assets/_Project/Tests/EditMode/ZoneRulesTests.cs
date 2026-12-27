@@ -1,5 +1,6 @@
 using System.Linq;
 using DongHwa.Zone;
+using DongHwa.Common;
 using NUnit.Framework;
 using UnityEngine;
 
@@ -8,6 +9,67 @@ using UnityEngine;
 public class ZoneRulesTests
 {
     [Test]
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+    public void ConcealedSpots_DemoIsAlwaysRedFirst_ThenDistinct()
+    {
+        for(int i=0;i<TrialDeck.Cards;i++)
+        {
+            var deck=new TrialDeck(new System.Random(i),true);
+            Assert.IsTrue(deck.Draw(i));
+            Assert.IsFalse(deck.Draw(i));
+            Assert.IsTrue(deck.Draw((i+1)%6));
+            Assert.IsTrue(deck.Draw((i+3)%6));
+            Assert.IsFalse(deck.Draw((i+2)%6));
+            Assert.AreEqual(StoryId.RedHood,deck.Order[0]);
+            Assert.AreEqual(3,deck.Order.Distinct().Count());
+            var demo=new TrialJourney(deck,true,1);
+            Assert.AreEqual(TrialResult.DemoClear,demo.Finish(true));
+        }
+    }
+    [Test]
+    public void FullTrial_FollowsRandomDraftThenFinal_LossEndsAttempt()
+    {
+        var starters=new System.Collections.Generic.HashSet<StoryId>();
+        for(int i=0;i<120;i++)
+        {
+            var deck=new TrialDeck(new System.Random(i),false);
+            deck.Draw(3);deck.Draw(2);deck.Draw(5);
+            starters.Add(deck.Order[0]);
+            var route=new TrialJourney(deck,false,i);
+            Assert.AreEqual(deck.Order[0],route.Story);
+            Assert.AreEqual(TrialResult.NextStory,route.Finish(true));
+            Assert.AreEqual(deck.Order[1],route.Story);
+            Assert.AreEqual(TrialResult.NextStory,route.Finish(true));
+            Assert.AreEqual(deck.Order[2],route.Story);
+            Assert.AreEqual(TrialResult.FinalTrial,route.Finish(true));
+            Assert.IsTrue(route.Final);
+            Assert.AreEqual(TrialResult.DungeonClear,route.Finish(true));
+            var failure=new TrialJourney(deck,false,i);
+            Assert.AreEqual(TrialResult.Defeat,failure.Finish(false));
+            Assert.AreEqual(TrialResult.Defeat,failure.Finish(true));
+        }
+        Assert.AreEqual(6,starters.Count);
+    }
+    [Test]
+    public void AllSeeds_BidirectionalDistinctRooms_BossIsReachable()
+    {
+        for(int i=0;i<200;i++)
+        {
+            var map=new TrialMap(i);
+            Assert.AreEqual(map.Rooms.Count,map.Rooms.Select(n=>n.Cell).Distinct().Count());
+            Assert.GreaterOrEqual(map.Rooms[map.Boss].Depth,5);
+            Assert.IsTrue(map.Rooms[map.Boss].DeadEnd);
+            for(int j=0;j<map.Rooms.Count;j++)
+            {
+                var n=map.Rooms[j];
+                if(j>0)Assert.IsTrue(n.Doors.Any(k=>k>=0 && map.Rooms[k].Depth<n.Depth));
+                for(int d=0;d<4;d++)
+                    if(n.Doors[d]>=0)Assert.AreEqual(j,map.Rooms[n.Doors[d]].Doors[(d+2)%4]);
+            }
+=======
+>>>>>>> Stashed changes
     public void Plan_HasFiveToSevenCombatRoomsThenOneBoss()
     {
         var rng = new System.Random(1);
@@ -19,6 +81,10 @@ public class ZoneRulesTests
             Assert.That(plan.Length, Is.InRange(6, 8));
             Assert.That(plan.Take(plan.Length - 1), Is.All.EqualTo(RoomType.Combat));
             Assert.AreEqual(RoomType.Boss, plan[^1]);
+<<<<<<< Updated upstream
+=======
+>>>>>>> 619de1137a812a3782045e65a7f54af7f3d93b36
+>>>>>>> Stashed changes
         }
         CollectionAssert.AreEquivalent(new[] { 6, 7, 8 }, lengths);
     }

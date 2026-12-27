@@ -11,16 +11,16 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 97de2572aa483774199bb7460c9dd708, type: 3}
   m_Name: Hero_Slash
-  m_EditorClassIdentifier: DongHwa::DongHwa.MainField.SkillData
-  displayName: Hero Slash
+  m_EditorClassIdentifier: DongHwa::DongHwa.Zone.SkillData
+  displayName: 회수 베기
   hudIcon: {fileID: 1127327618, guid: 5ff3506bf9a269742b1d0d7971a67f86, type: 3}
   shape: 0
   cooldown: 4
   damageMultiplier: 2
   range: 2.2
   radius: 1
-  arc: 140
-  stun: 0
+  arc: 155
+  stun: 0.22
   projectileSpeed: 12
   effectSprite: {fileID: 7482667652216324306, guid: c58fab0496922cf43a317e83d6efd63c, type: 3}
   effectColor: {r: 1, g: 1, b: 1, a: 0.6}

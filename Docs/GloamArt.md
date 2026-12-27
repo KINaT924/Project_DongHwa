@@ -1,0 +1,66 @@
+# 숲의 넓은 지형과 통로 원화
+
+Unity Resources의 Gloam 접두사 PNG와 연결된 생성 기록이다. 원화는 imagegen으로 제작했다. 배경과 투명 오브젝트를 분리했고 실제 이동 제약은 ForestReach.cs의 발밑 충돌 영역에만 적용한다. 무기 동작은 Tools/ForgePoses.cs와 기존 캐릭터 픽셀 리그로 구웠다.
+
+## GloamArches.png
+
+~~~text
+A transparent PNG 2D sprite atlas for the pixel art action game "Little Red in the Black Hunting Woods". Square canvas, exactly FOUR separate isolated transparent cutouts arranged in a perfect 2 by 2 grid. NO visible grid. The midlines between cells are empty transparent air; keep 8 percent clear margin in EACH square. Same perspective in all four, camera looking from the south towards north, at 48 degrees down, orthographic RPG top-down map prop (both front and top visible), level straight horizontal foot facing the viewer. Each individual sprite is a gorgeous handcrafted intricate Gothic fairytale pixel-art object. Deep slate purple-gray granite, black-plum outlines, dim blue moonlight on the planes, garnet woodbine, muted lichen, tarnished dull gold. Bold pixel clusters, limited colors, hand dithered shading and single-pixel chips, like the best detailed 16 bit console gothic game assets. Everything solid, vivid legible details, NO soft painting. 
+Top LEFT: Wide broken section of a cloister wall made of cracked gray bricks, gothic lancet recesses, fallen tracery, creeping dark ivy, ends broken jaggedly, almost twice as wide as tall. 
+Top RIGHT: A single broad collapsed gothic chapel column with octagonal stone base, fluted shaft, torn dark wine-red pennant with faded golden wolf crest hanging from an iron nail. 
+Bottom LEFT: A single squat wider than tall stone sarcophagus, fallen knight effigy lying horizontally from left to right, vines, skull relief.
+Bottom RIGHT: half-ruined gothic monument with narrow hooded praying monk stone statue in an alcove at center and red overgrowth at base. 
+All four objects on the same high production level. No scene, no ground texture except a few pixels of shadow and leaves at the foot of the object, no floating particles, no landscape, no words, no borders or labels, no people, no additional items. The grey stone is dark and aged. Entire silhouettes visible, do NOT clip tips or bottom edges. Real transparent alpha background.
+~~~
+
+## GloamRoot.png
+
+~~~text
+Create ONE transparent isolated environmental sprite of a spectacular colossal hollow dead oak tree, viewed looking down at 50 degrees in an orthographic, slightly top-down RPG. It is an in-game prop. The entire silhouette visible, broad and squat, square canvas, transparent PNG. A huge trunk splitting into four jagged lightning-broken limbs, thick twisted, sprawling thorny roots radiate out gripping cold blue-grey rocks where deep indigo violets grow on the forest floor. Wide tall black hollow slit in its trunk resembling a howling beast's mouth, faint ochre eye-like resin glints in the black. Three or four tiny faded crimson scraps of cloth hang tied to boughs and roots, not too saturated. Traces of dried wax, tiny white mushrooms, a forgotten child's straw basket. Spine-like bark with a dramatic silhouette, weathered striated ancient wood, twisted but powerful, roots facing viewer. No big leafy canopy. Atmospheric cool blue and deep plum moonlight on raised wood, deep inky outlines, a few warm amber motes within the hollow, sparse patches of sage moss. Detailed classic dark gothic fairy tale pixel art game sprite, hand crafted 16-bit pixel clusters, legible color blocks and limited palette, 230x230 native pixels enlarged crisply, like a beautiful woodcut in pixels, no soft shading, no antialias blur. Keep a generous transparent 6 percent margin around all sides, no external ground shadow, no background scenery, no UI, no letters, no logos, no creatures.
+~~~
+
+## GloamFord.png
+
+~~~text
+Make a finished seamless playable arena background plate for an atmospheric high quality 2D pixel art action RPG dark children's folklore at night. Widescreen LANDSCAPE 2:1. This is a map, the camera is directly above the ground. Draw ONLY the ground filling 100% of the image, no tilted horizon. All edges fade into midnight leaves but do NOT vignette black. 
+A single narrow VERTICAL STREAM of cold moonlit teal water crosses the image precisely from the MIDDLE OF THE TOP EDGE to MIDDLE OF THE BOTTOM EDGE like a dark turquoise ribbon of running water. The stream is roughly 11% of total image width!! both banks are 44% wide, huge open flat areas of dark reddish brown soil with low patches of shadowy navy-green moss, small copper autumn leaves, damp cinders, subtle pinpricks of muted plum heather. The stream has crumbling undercut dark soil and gray stone banks. IMPORTANT: exactly THREE separate crossings from left to right. At the CENTER (50% height) one wide old flat walkable wooden footbridge, weathered brown planks with gold nails stretching horizontally across the narrow stream, no railings. At 25% and 75% height two natural shallows with flat grey stone stepping stones. No stairs. All three crossings spaced far apart. Two wide trodden tracks clearly branch on the banks leading to these. Quiet terrain, deep but discernible shadows, low key, no shiny objects, leaves and little glimpses of pale roots only at outermost edges. Forest on both sides is open, fully walkable. No objects bigger than a flower. No trees blocking movement. A haunting, gothic Grimm fairy tale aesthetic. Gorgeous 16-bit pixel art, distinct square pixel clusters, muted soft hues, occasional dither and impeccable atmospheric detail. NOT cartoony, no hard comic outlines, no plastic or 3D, no scene borders, no characters, no text, no grid, no UI or overlays. No big rocks. All flat surfaces. The stream MUST run exactly vertically down the middle, NOT horizontally.
+~~~
+
+## GloamAbbey.png
+
+~~~text
+Make a finished seamless playable arena background plate for an atmospheric high quality 2D pixel art action RPG dark children's folklore at night. Widescreen LANDSCAPE 2:1. This is a map, the camera is directly above the ground. Draw ONLY the ground filling 100% of the image, no tilted horizon. All edges fade into midnight leaves but do NOT vignette black. 
+The crumbled floor of an abbey in a black forest at midnight, a procession of tiny ruined flagstones swallowed by ferns. Faded dark mineral violet slate and earth paving, steady low contrast deep values. Large subtle tarnished inlay of a medieval thorn rose with a crescent moon in the center of the floor, almost lost under fallen wet leaves. Two separated broad flagstone paths fork around the central rose and reunite. Muted garnet leaf litter at random. Dark cyan cast shadows of leaves in corners. A few waxy ivory petals and dark thin fissures, moss. Unobstructed and fully WALKABLE ground plane. No trees, no upstanding objects, no walls, no UI, no text or lettering, no characters, no large objects, flat only. Lyrical gothic Grimm fairy tale aesthetic, beautifully crafted detailed SNES pixel art, deliberate clusters and dither, limited atmospheric palette. No perspective tilt.
+~~~
+
+## GloamWays.png
+
+~~~text
+Create a SQUARE transparent PNG production-ready sprite asset sheet for a gothic fairy tale 2D pixel art action RPG. EXACTLY FOUR separate self-contained pieces in a TWO by TWO regular invisible grid with clear gutters and transparent margins. Every asset fills its own quadrant, NEVER overlaps. Every one is a passage through a dense shadowy night forest, intended to be overlaid on dark ground. Strong manual pixel clusters, weathered craftsmanship, low value hues of midnight blue, dark mossy green and burgundy, tiny lit amber lanterns and muted moonlight, gravel and leaf litter. Overhead three-quarter top-down view like a classic 16-bit RPG. 
+TOP LEFT a trail heading UP leading into the woods through a tunnel of twisting dark roots and thorny branches, tiny red ribbon tied on one trunk. An open entrance wide enough to walk through.
+TOP RIGHT a low ruined gothic grey stone archway with weathered carved stone wolves on its two sides, winding crimson ivy, dark OPEN passage with old flagstone steps.
+BOTTOM LEFT a horizontal little old wooden bridge going LEFT TO RIGHT with worn plank surface seen almost directly overhead, two rows of little posts and weathered rope either side of the walkway, tiny candles. No water, no terrain.
+BOTTOM RIGHT a rough short straight ground pathway LEFT TO RIGHT of worn dirt and mossy stepping stones between two horizontal rows of low broken wooden fencing overgrown in dark leaves, warm flickers of fireflies. No vertical doorway in this quadrant. 
+No writing, no background, no frame, no extra objects, no UI, no characters. The FOUR are all isolated and NOT connected.
+~~~
+
+## GloamBower.png
+
+~~~text
+Make a finished seamless playable arena background plate for an atmospheric high quality 2D pixel art action RPG dark children's folklore at night. Widescreen LANDSCAPE 2:1. This is a map, the camera is directly above the ground. Draw ONLY the ground filling 100% of the image, no tilted horizon. All edges fade into midnight leaves but do NOT vignette black. 
+An enchanting old fairytale forest at deep twilight. A LOST PATH traverses the MIDDLE from bottom center to top center vertically. A winding, worn fox-brown dark earth trail about 11% image width strewn with tiny ochre fallen maple leaves, pine needles, pebbles, patches of fine mist and small thin silvery roots. It splits around a broad dark island of tiny ferns and red mushrooms in the very center, and winds back together again after a while, with a little detour curving across the whole screen from left to right. Lush quiet dark moss greens, blue black ferns, delicate crimson leaf litter whirling in subtle patterns, cool blue patches of shadow and pale filtered moonlight, occasional clusters of tiny white flowers like little stars. Fill 100% of the map with detail and deliberate pixel clusters, natural composition and muted contrasts. DARK and quiet so actors will stand out. Top down. Flat ground ONLY, no trees, no raised rocks, no structures, no people, no lettering. Simple walkable paths reaching the exact center of ALL FOUR edges. Masterful 16-bit pixel art in gothic Grimm dark fantasy style. No UI, no borders, no sun or horizon.
+~~~
+
+## GloamVerge.png
+
+~~~text
+Make a finished seamless playable arena background plate for an atmospheric high quality 2D pixel art action RPG dark children's folklore at night. Widescreen LANDSCAPE 2:1. This is a map, the camera is directly above the ground. Draw ONLY the ground filling 100% of the image, no tilted horizon. All edges fade into midnight leaves but do NOT vignette black. 
+This is the first step outside a woodland cottage in the forest of a sinister gothic Little Red Riding Hood tale. A pale trail of trodden walnut brown earth leads from the middle of the bottom edge into the middle of a mossy clearing and meanders up to the exact middle of the top edge. Cool pools of midnight blue and forest green needles, fern clusters, pale flecks of wild carrot in the undergrowth, small thin winding roots, twisted tree branch moon shadows slanting across the darker patches. A faint spatter of very dark dried red drops and scattered triangular scarlet cloth fragments on the dirt at lower left, subtle unsettling suggestion. Slightly warmer accents of fallen amber copper beech leaves. The clearing is broad with simple muted texture, keep ground dark, but beautifully composed with storybook detail at edges. The scene is level. No raised structures or characters or interactive objects, no large rocks or trees, no black margins. Beautiful high quality tactile 16 bit pixel art game level with clusters of crisp pixels and subtle dithering. Flat playable terrain, no text, no UI, no footprints, no frame, no background horizon, no projected light sources.
+~~~
+
+## GloamSnare.png
+
+~~~text
+Make a finished seamless playable arena background plate for an atmospheric high quality 2D pixel art action RPG dark children's folklore at night. Widescreen LANDSCAPE 2:1. This is a map, the camera is directly above the ground. Draw ONLY the ground filling 100% of the image, no tilted horizon. All edges fade into midnight leaves but do NOT vignette black. 
+A sinister abandoned royal hunting ground in a Grimm dark fairy tale. Two aged muddy wagon ruts curve vaguely from the left center diagonally up then down to the right center through the wet near-black expanse of brown churned dirt. In the central clearing worn dark earth with traces of old rain puddles reflecting scant cold moonlight. Quietly richly detailed forest floor. A few broken dark wood slats almost sunken in the wet rut, corroded old chain coiled on the ground and dark burgundy leaves. Groups of lost rusty arrowheads, little tiny pieces of abandoned medieval hunting gear at the outer edges only. Dark garnet and rust against clumps of charcoal ferns with bits of muted petrol blue moss. Outer corners overgrown, cool slanting shadows. No raised obstacles as it is completely traversable. Dark enough for the characters to stand out. Nothing vertical. No trees, no objects taller than a leaf. No tents, weapons, figures, borders, HUD, waterway, black vignette, text or horizon. Lavish subtle SNES pixel art, distinct clusters and intricate broken color dithering, tastefully dark palette and controlled midtones.
+~~~

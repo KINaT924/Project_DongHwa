@@ -2,110 +2,105 @@ using UnityEngine;
 
 namespace DongHwa.Common
 {
-    // One yaw for the torso, independent distance-based steps in world space.
+    // Pixel152 includes hands, boots and the carried weapon. A single renderer owns the full pose.
     public sealed class StrideView
     {
-        const int Size=76, Rows=32, Columns=14;
-        const float Sector=360f/Rows;
+        public const int Directions = 8, Steps = 12;
+        public const float HoodPpu = 64f, HeroPpu = HoodPpu * 1.3f;
+        const int Size = 152, FallFrames = 14;
+        const float Sector = 360f / Directions, Overlap = 3f;
         readonly SpriteRenderer body;
-        readonly SpriteRenderer[] boots=new SpriteRenderer[2];
-        readonly Sprite[] frames=new Sprite[Rows*Columns];
-        readonly Texture2D atlas;
-        readonly float ppu;
-        float angle, phase, weight;
-        Vector2 axis;
-        int row;
+        readonly bool hood;
+        readonly HeroineSprites sprites;
+        Texture2D fallSheet;
+        Sprite[] falls;
+        float angle, phase;
         bool initialized;
+        public int Row { get; private set; }
+        public int StepIndex { get; private set; }
+        public bool HoodDown { get; set; }
 
-        public int Row => row;
-        public StrideView(SpriteRenderer renderer,bool hood=false)
+        public StrideView(SpriteRenderer renderer, bool hood = false)
         {
-            body=renderer;
-            ppu=hood?32f:55.466667f;
-            atlas=Resources.Load<Texture2D>(hood?"HoodStride":"HeroStride");
-            for(int i=0;i<2;i++)
-            {
-                var boot=new GameObject(hood?"Hood boot":"Boot").AddComponent<SpriteRenderer>();
-                boot.transform.SetParent(body.transform,false);
-                boot.sortingLayerID=body.sortingLayerID;
-                boot.enabled=false;
-                boots[i]=boot;
-            }
+            body = renderer;
+            this.hood = hood;
+            sprites = Resources.Load<HeroineSprites>("HeroineSprites");
+            if (!sprites) throw new System.InvalidOperationException("Missing Pixel152 sprite references.");
         }
 
-        Sprite Frame(int heading,int column)
-        {
-            int index=heading*Columns+column;
-            if(!frames[index])
-            {
-                var rect=new Rect(column*Size,(Rows-1-heading)*Size,Size,Size);
-                var sprite=Sprite.Create(atlas,rect,new Vector2(.5f,8f/Size),ppu,0,SpriteMeshType.FullRect);
-                sprite.name=$"{atlas.name}_{heading:00}_{column:00}";
-                frames[index]=sprite;
-            }
-            return frames[index];
-        }
+        static float Angle(Vector2 look) => Mathf.Atan2(look.y, look.x) * Mathf.Rad2Deg;
+        static int Nearest(float degrees) => Mathf.FloorToInt(Mathf.Repeat(degrees + Sector / 2, 360) / Sector) % Directions;
 
         public void Reset(Vector2 look)
         {
-            angle=Mathf.Atan2(look.y,look.x)*Mathf.Rad2Deg;
-            row=(Mathf.RoundToInt(angle/Sector)+Rows)%Rows;
-            weight=phase=0;
-            axis=Vector2.zero;
-            initialized=true;
+            angle = Angle(look);
+            Row = Nearest(angle);
+            phase = 0;
+            initialized = true;
         }
 
-        // Keep the last displayed heading and gait across a swing. Windup borrows
-        // the shortest arc from locomotion and ends exactly on the contact row.
-        public void ActionPose(Vector2 aim,float progress)
+        void Face(float degrees)
         {
-            foreach(var boot in boots) boot.enabled=false;
-            if(!initialized) Reset(aim);
-            float target=Mathf.Atan2(aim.y,aim.x)*Mathf.Rad2Deg;
-            angle=Mathf.LerpAngle(angle,target,progress);
-            row=(Mathf.RoundToInt(angle/Sector)+Rows)%Rows;
+            angle = Mathf.Repeat(degrees, 360);
+            if (Mathf.Abs(Mathf.DeltaAngle(Row * Sector, angle)) > Sector / 2 + Overlap)
+                Row = Nearest(angle);
         }
 
-        public void Draw(Vector2 look,Vector2 displacement,float dt)
+        public void ActionPose(Vector2 aim, float progress)
         {
-            if(!initialized) Reset(look);
-            float target=Mathf.Atan2(look.y,look.x)*Mathf.Rad2Deg;
-            float error=Mathf.DeltaAngle(angle,target);
-            // Wrap through east. A small overlap between sectors suppresses cursor jitter.
-            angle+=Mathf.Clamp(error*(1-Mathf.Exp(-32*dt)),-1080*dt,1080*dt);
-            angle=Mathf.Repeat(angle,360);
-            if(Mathf.Abs(Mathf.DeltaAngle(row*Sector,angle))>Sector*.61f)
-                row=Mathf.RoundToInt(angle/Sector)%Rows;
+            if (!initialized) Reset(aim);
+            Face(Mathf.LerpAngle(angle, Angle(aim), progress));
+        }
 
-            float distance=displacement.magnitude;
-            bool walking=distance>.0001f;
-            if(walking)
+        public void Draw(Vector2 look, Vector2 displacement, float dt)
+        {
+            if (!initialized) Reset(look);
+            if (look.sqrMagnitude > .0001f)
+                Face(Mathf.MoveTowardsAngle(angle, Angle(look), 1080 * dt));
+            body.flipX = false;
+            StepIndex = Step(displacement);
+            body.sprite = sprites.Pose(hood, HoodDown, Row, StepIndex);
+        }
+
+        // Direction changes retain the current footfall. A stopped actor uses the authored idle.
+        int Step(Vector2 displacement)
+        {
+            float distance = displacement.magnitude;
+            if (distance <= .0001f) return -1;
+            phase = Mathf.Repeat(phase + distance / 1.3f, 1);
+            return Mathf.Min(Steps - 1, Mathf.FloorToInt(phase * Steps));
+        }
+
+        public void DrawInjured(Vector2 displacement, float dt)
+        {
+            if (!initialized || Row != 2 || dt == 0) Reset(Vector2.up);
+            body.sprite = sprites.Injured(Step(displacement));
+        }
+
+        public void DrawStagger(float seconds) => body.sprite = sprites.Stagger(seconds);
+        public void DrawPush(float force) => body.sprite = sprites.Push(force);
+
+        // The interior fall and the cleaned version played in reverse start from the
+        // original north-facing poses. Only the hall needs these runtime slices.
+        public void DrawCollapse(float progress, bool healed = false)
+        {
+            if (!fallSheet)
             {
-                var next=displacement/distance;
-                axis=weight==0?next:Vector2.Lerp(axis,next,1-Mathf.Exp(-24*dt));
-                phase=Mathf.Repeat(phase+distance/1.42f,1);
+                fallSheet = Resources.Load<Texture2D>("HeroCollapse152");
+                if (!fallSheet || fallSheet.width != Size * FallFrames || fallSheet.height != Size * 2)
+                    throw new System.InvalidOperationException("Rebuild HeroCollapse152 using Tools/BakeCollapse152.ps1.");
+                falls = new Sprite[2 * FallFrames];
             }
-            weight=Mathf.MoveTowards(weight,walking?1:0,dt*12);
-            int frame=weight>.05f?Mathf.FloorToInt(phase*12):12;
-            body.flipX=false;
-            body.sprite=Frame(row,frame);
-            float yaw=angle*Mathf.Deg2Rad;
-            Vector2 forward=new Vector2(Mathf.Cos(yaw),Mathf.Sin(yaw));
-            float lateral=forward.x*axis.y-forward.y*axis.x;
-            float side=Mathf.Abs(lateral)*weight;
-            float reverse=Mathf.Max(0,-Vector2.Dot(forward,axis))*weight;
-            float stride=weight*Mathf.Cos(phase*2*Mathf.PI);
-            // Lift the returning foot. The other foot travels against the world step.
-            float rise=-weight*Mathf.Sin(phase*2*Mathf.PI);
-            float pixelScale=ppu<40 ? .78f : 1f;
-            // Turn the toes partway into a strafe. A backstep still faces the target.
-            int toes=(row+Mathf.RoundToInt(lateral*weight*3)+Rows)%Rows;
-            Sprite shoe=Frame(toes,13);
-            float front=Mathf.Abs(forward.y);
-            float spread=2.6f+1.8f*front+.55f*side;
-            float reach=Mathf.Lerp(6.3f,3.1f,front)*(1-.20f*reverse);
-            for(int i=0;i<2;i++)
+            int column = Mathf.RoundToInt(Mathf.Clamp01(progress) * (FallFrames - 1));
+            int index = column + (healed ? FallFrames : 0);
+            if (!falls[index])
             {
+<<<<<<< HEAD
+                var rect = new Rect(column * Size, healed ? 0 : Size, Size, Size);
+                var cell = Sprite.Create(fallSheet, rect, new Vector2(.5f, 16f / Size), HeroPpu, 0, SpriteMeshType.FullRect);
+                cell.name = (healed ? "Rise152_" : "Fall152_") + column.ToString("00");
+                falls[index] = cell;
+=======
                 int sign=i==0?1:-1;
                 float x=sign*(spread+axis.x*stride*reach);
                 float y=sign*(axis.y*stride*(3.8f-.8f*reverse)-forward.x*1.15f)
@@ -120,19 +115,17 @@ namespace DongHwa.Common
                 boot.color=body.color;
                 boot.sprite=shoe;
                 boot.enabled=true;
+>>>>>>> 619de1137a812a3782045e65a7f54af7f3d93b36
             }
+            body.sprite = falls[index];
         }
 
-        public void Hide()
-        {
-            foreach(var boot in boots) if(boot) boot.enabled=false;
-            initialized=false;
-        }
+        public void Hide() => initialized = false;
 
         public void Dispose()
         {
-            foreach(var boot in boots) if(boot) Object.Destroy(boot.gameObject);
-            foreach(var frame in frames) if(frame) Object.Destroy(frame);
+            if (falls == null) return;
+            foreach (var frame in falls) if (frame) Object.Destroy(frame);
         }
     }
 }

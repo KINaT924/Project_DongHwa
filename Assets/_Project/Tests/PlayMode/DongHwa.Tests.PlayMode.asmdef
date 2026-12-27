@@ -1,6 +1,6 @@
 {
     "name": "DongHwa.Tests.PlayMode",
-    "references": ["DongHwa", "UnityEngine.TestRunner", "Unity.InputSystem"],
+    "references": ["DongHwa", "UnityEngine.TestRunner", "Unity.InputSystem", "UnityEngine.UI"],
     "overrideReferences": true,
     "precompiledReferences": ["nunit.framework.dll"],
     "autoReferenced": false,

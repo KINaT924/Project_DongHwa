@@ -36,8 +36,10 @@ namespace DongHwa.Zone
         public virtual void TakeHit(float damage, Vector2 dir)
         {
             if (Dead) return;
+            float previous=Hp;
             Hp = Mathf.Max(0, Hp - damage);
-            flashUntil = Time.time + 0.08f;
+            if (previous>Hp) Field?.Hit(this,previous-Hp,dir);
+            flashUntil = Time.time + (Field?.Flashes==false ? 0 : .08f);
             knockback = dir.normalized * 5f;
             if (Dead) OnDeath();
         }
@@ -53,8 +55,11 @@ namespace DongHwa.Zone
         public void StopKnockback() => knockback = Vector2.zero;
         protected void Push(Vector2 velocity) => knockback=velocity;
 
+        public Rect? WalkBounds { get; set; }
+        public CampField Field { get; set; }
+
         public void Move(Vector2 delta) =>
-            transform.position = InForest ? ForestMap.Move(transform.position, delta) : ZoneRun.ClampToRoom((Vector2)transform.position + delta);
+            transform.position = Field!=null ? Field.Slide(transform.position,delta) : InForest ? ForestMap.Move(transform.position, delta) : ZoneRun.ClampToRoom((Vector2)transform.position + delta, WalkBounds);
 
         // 매 프레임 마지막에: 넉백 이동 → 몸 색 → 그리기 순서.
         protected virtual void LateUpdate()

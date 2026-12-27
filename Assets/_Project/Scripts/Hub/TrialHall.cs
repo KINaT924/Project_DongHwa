@@ -1,171 +1,404 @@
 using System.Collections;
 using DongHwa.Common;
+using DongHwa.Tutorial;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace DongHwa.Hub
 {
-    // 시련의 방(TrialHall 씬): 던전에 처음 들어오거나 판(런)이 끝나면 돌아오는 한 화면짜리 방.
-    // - 주인공을 직접 움직인다(8방향 걷기). 석판에 가까이 가면 "[F] 읽기"가 뜨고, 읽으면 던전 설명 패널이 열린다.
-    // - 위쪽 계단에 오르면 하얗게 페이드아웃하며 첫 동화로 간다.
-    // 좌표는 방 그림(640×360) 기준: 카메라가 (0, 0)에 고정, 1유닛 = 32px.
-    public class TrialHall : MonoBehaviour
+    public sealed class TrialHall : MonoBehaviour
     {
-        // 걸을 수 있는 바닥(발밑 기준): 왼쪽 아래 (-8.4, -4.7)부터 가로 16.8 × 세로 7.1.
-        static readonly Rect Floor = new(-8.4f, -4.7f, 16.8f, 7.1f);
-        // 계단: 가운데 |x| ≤ 1.1 폭에서만 바닥 위쪽(y 3까지)으로 더 올라갈 수 있고, y ≥ 2.85에 닿으면 입장한다.
-        const float StairsHalfWidth = 1.1f, StairsTop = 3f, EnterY = 2.85f;
-        const float ReadDistance = 1.4f; // 석판 아래 가운데에서 이 거리 안이면 읽을 수 있다
-
         [SerializeField] Camera cam;
         [SerializeField] SpriteRenderer hero;
-        [Tooltip("방향별 걷기 8장과 마지막 정지 자세 1장")]
-        [SerializeField] Sprite[] walkS, walkE, walkN, walkW;
-        [SerializeField] Sprite[] walkNE, walkNW, walkSW, walkSE;
-        [SerializeField] float speed = 3.5f;   // 초당 이동 거리
-        [SerializeField] SpriteRenderer tablet;
-        [Tooltip("석판 아래쪽에서 주인공이 지나갈 수 없는 두께(유닛)")]
-        [SerializeField] float tabletDepth = 0.55f;
+        [SerializeField] SpriteRenderer room;
+        [SerializeField] Image fade;
+        [Header("시련 진행 / 두 옵션을 끄면 무작위 세 동화와 최종 시련")]
+        [Tooltip("어느 카드 위치를 골라도 처음 공개되는 동화를 빨간 망토로 고정")]
+        [SerializeField] bool redHoodFirst=true;
+        [Tooltip("첫 장의 왕을 쓰러뜨리면 데모 완료. 끄면 남은 두 장과 최종 시련으로 이어짐")]
+        [SerializeField] bool endDemoAfterFirst=true;
+        [SerializeField] string nextScene="Run";
 
-        [Header("UI")]
-        [SerializeField] RectTransform prompt; // 석판 위에 뜨는 "[F] 읽기"
-        [SerializeField] GameObject panel;     // 석판 내용 패널(어둡게 덮는 배경 포함)
-        [SerializeField] Text titleText, bodyText;
-        [SerializeField] Button closeButton;
-        [SerializeField] Image fade;           // 화면 전체를 덮는 페이드용 이미지
-
-        [Header("Tablet")]
-        [SerializeField] string title = "시련의 던전";
-        [SerializeField, TextArea(4, 8)] string body =
-            "재능을 찾아 이 문을 넘은 모험가여,\n" +
-            "이곳의 시련은 들어서는 자마다 모습을 바꾼다.\n" +
-            "이야기 속 주인공들을 만나 그 힘을 빌려라.\n" +
-            "쓰러져도 그대는 다시 이 방에서 눈을 뜨리니,\n" +
-            "계단 너머로 나아가 첫 번째 시련에 맞서라.";
-        [SerializeField] string nextScene = "Run";
-
-        GameplayInput controls;
-        InputAction interact, cancel;
+        enum Entry { Return, Wounded, Skip }
+        static Entry entry;
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetEntry() => entry=Entry.Return;
+        internal static void EnterFromTrail(string scene,bool skip)
+        {
+            entry=skip ? Entry.Skip : Entry.Wounded;
+            SceneManager.LoadScene(scene);
+        }
+        public enum Moment { Collapse, Blackout, Wake, Call, Explain, Choose, Reveal, Ready, Enter }
+        public Moment State { get; private set; }
+        public TrialDeck Deck { get; private set; }
+        public bool Healed { get; private set; }
+        readonly System.Random random = new();
+        GameplayInput input;
         StrideView stride;
-        Vector2 gaze=Vector2.up;
-        bool leaving;          // 계단에 올라 씬을 넘기는 중
+        GameObject hint, next;
+        CardTable table;
+        HallAtmosphere atmosphere;
+        VisionVeil veil;
+        SpeechBalloon speech;
+        bool advance;
+        StoryViewport viewport;
+        Vector2 lastPointer;
+        int navigation;
+        float repeatAt;
+        const float RepeatDelay=.35f, RepeatPeriod=.14f;
+        const float FloorY=-2.93f, TableY=-2.39f, Wide=5.625f;
 
-        bool Reading => panel.activeSelf;
-        Vector2 Feet => hero.transform.position;
-        Vector2 TabletBase => tablet.transform.position; // 석판 스프라이트의 피벗 = 아래 가운데
-        float HalfTabletWidth => tablet.sprite.bounds.extents.x * tablet.transform.localScale.x;
-        bool NearTablet => Vector2.Distance(Feet, TabletBase) < ReadDistance;
-
-        // 입력을 만들고(이동 WASD/왼쪽 스틱, 읽기 F·Enter/패드 A, 닫기 Esc/패드 B),
-        // 모든 Text에 한글 글꼴을 넣고, 석판 문구를 채우고, 패널을 닫아 둔 채 시작한다.
         void Awake()
         {
-            controls = new GameplayInput();
-            interact=controls["Interact"];
-            cancel=controls["Cancel"];
-
-            var font = KoreanFont.Get(bodyText.fontSize);
-            foreach (var t in FindObjectsByType<Text>(FindObjectsInactive.Include, FindObjectsSortMode.None)) t.font = font;
-            titleText.text = title;
-            bodyText.text = body;
-            closeButton.onClick.AddListener(() => panel.SetActive(false));
-            panel.SetActive(false);
+            // Keep the perspective and card positions under the same camera.
+            if(cam.TryGetComponent<PixelPerfectCamera>(out var pixelCamera)) pixelCamera.enabled=false;
+            viewport=new StoryViewport(fade.GetComponentInParent<Canvas>());
+            input=new GameplayInput();
             stride=new StrideView(hero);
-            hero.sprite = HeroWalk.Idle(walkN);
+            Deck=new TrialDeck(random,redHoodFirst);
+            atmosphere=new HallAtmosphere(room);
+            table=new CardTable(fade,Deck,endDemoAfterFirst);
+            fade.color=Color.black;
+            var previous=TrialJourney.Current;
+            var old=previous?.Outcome;
+            TrialJourney.Reset();
+            var start=entry;
+            ResetEntry();
+            if(start!=Entry.Return)
+            {
+                // The first line is interactive even while the corners of the room are still dark.
+                veil=VisionVeil.Create(fade);
+                hint=SkipHint.Create(fade);
+                next=SkipHint.Create(fade,true);
+                next.SetActive(false);
+                speech=SpeechBalloon.Create(fade);
+                StartCoroutine(start==Entry.Wounded ? Arrival() : Briefing());
+            }
+            else
+            {
+                Choose(old switch {
+                    TrialResult.Defeat=>"시련에 실패했다.   다시 세 장을 뽑아라.",
+                    TrialResult.DemoClear=>TrialDeck.Title(previous.Story)+"  ·  데모 완료     다시 도전하려면 세 장을 고르세요",
+                    TrialResult.DungeonClear=>"마지막 시련을 넘어섰다.     새로운 여정을 시작할 수 있다.",
+                    _=>null
+                });
+            }
         }
-
-        // 씬을 떠날 때 코드로 만든 입력을 해제한다.
         void OnDestroy()
         {
+            atmosphere?.Dispose();
             stride?.Dispose();
-            controls?.Dispose();
+            input?.Dispose();
         }
-
-        // 입구의 하얀 빛에서 이어지도록 하얀 화면에서 0.8초 동안 밝아진다.
-        void Start() => StartCoroutine(Fade(1, 0, 0.8f));
-
-        // 매 프레임: 패널이 열려 있으면 닫기 입력만 받는다. 석판 근처에서 읽기를 누르면 패널을 연다.
-        // 그 외에는 이동하고, 계단 끝(y ≥ 2.85)에 닿으면 첫 동화로 떠난다.
-        void Update()
-        {
-            if (leaving) return;
-
-            if (Reading)
-            {
-                if (interact.WasPressedThisFrame() || cancel.WasPressedThisFrame()) panel.SetActive(false);
-                Animate(Vector2.zero);
-                return;
-            }
-            if (NearTablet && interact.WasPressedThisFrame())
-            {
-                panel.SetActive(true);
-                return;
-            }
-
-            // 이번 프레임 이동량 = 입력(길이 최대 1) × 속도 × 프레임 시간.
-            var input = controls.Movement;
-            var step = input * (speed * Time.deltaTime);
-            // x와 y를 따로 검사해서, 한 축이 막혀도 다른 축으로는 움직인다(벽·석판을 따라 미끄러짐).
-            var p = Feet;
-            if (Walkable(new Vector2(p.x + step.x, p.y))) p.x += step.x;
-            if (Walkable(new Vector2(p.x, p.y + step.y))) p.y += step.y;
-            var displacement = p - Feet;
-            hero.transform.position = p;
-            Animate(displacement);
-
-            if (p.y >= EnterY) StartCoroutine(Leave());
-        }
-
         void LateUpdate()
         {
-            // 탑다운 깊이: 화면 아래(앞)에 있을수록 위에 그린다. 순서 = -(발밑 y × 100). 석판 앞뒤로 지나갈 수 있다.
-            hero.sortingOrder = -Mathf.RoundToInt(Feet.y * 100);
-            tablet.sortingOrder = -Mathf.RoundToInt(TabletBase.y * 100);
-
-            // "[F] 읽기"는 석판 꼭대기에서 0.15 위에 띄운다. 오버레이 캔버스라 화면 픽셀 좌표로 바꿔 넣는다.
-            bool showPrompt = !Reading && !leaving && NearTablet;
-            prompt.gameObject.SetActive(showPrompt);
-            if (showPrompt)
-                prompt.position = cam.WorldToScreenPoint(TabletBase + Vector2.up * (tablet.sprite.bounds.size.y + 0.15f));
+            atmosphere.Flicker(Time.time);
+            // Keep the felt and overlaid cards aligned on wide and tall displays.
+            viewport.Apply(cam);
         }
-
-        // 발밑 위치 p에 설 수 있는지: (바닥 안 또는 계단 통로 안) 이고 석판 받침 안이 아님.
-        // 석판 받침 = 석판 폭 × (석판 아래 0.1 ~ 위로 tabletDepth) 사각형.
-        bool Walkable(Vector2 p)
+        void Frame(float close)
         {
-            bool inFloor = Floor.Contains(p) || (Mathf.Abs(p.x) <= StairsHalfWidth && p.y >= Floor.yMin && p.y <= StairsTop);
-            bool inTablet = Mathf.Abs(p.x - TabletBase.x) < HalfTabletWidth && p.y >= TabletBase.y - 0.1f && p.y < TabletBase.y + tabletDepth;
-            return inFloor && !inTablet;
+            float y=-2.25f*close;
+            cam.transform.position=new Vector3(0,y,cam.transform.position.z);
+            cam.orthographicSize=Wide*(1-close*.5f);
+            table.Frame(Wide/cam.orthographicSize,y);
         }
-
-        void Animate(Vector2 displacement)
+        IEnumerator Arrival()
         {
-            gaze=controls.Facing(cam,hero.transform.position+Vector3.up*.6f,gaze);
-            stride.Draw(gaze,displacement,Time.deltaTime);
-        }
-
-        // 계단에 올랐을 때: 0.8초 동안 하얗게 덮은 뒤 다음 씬(Run)을 연다.
-        IEnumerator Leave()
-        {
-            leaving = true;
-            yield return Fade(0, 1, 0.8f);
-            SceneManager.LoadScene(nextScene);
-        }
-
-        // 하얀 덮개의 투명도를 from에서 to까지 seconds초 동안 직선으로 바꾼다(1 = 완전히 하얌).
-        IEnumerator Fade(float from, float to, float seconds)
-        {
-            var c = Color.white;
-            for (float t = 0; t < seconds; t += Time.deltaTime)
+            State = Moment.Collapse;
+            Frame(1);
+            hero.transform.position = new Vector2(0, FloorY);
+            // Carry the doorway's darkness through the cut. Her knees buckle,
+            // then the last light disappears as her shoulder meets the floor.
+            bool landed = false;
+            for (float t = 0; t < 1.12f; t += Time.deltaTime)
             {
-                c.a = Mathf.Lerp(from, to, t / seconds);
-                fade.color = c;
+                float u = Mathf.Clamp01(t / .85f);
+                float fall = u * (.62f + .38f * u);
+                stride.DrawCollapse(fall);
+                if (!landed && fall >= .74f)
+                {
+                    GameSound.Play("Fall", .7f);
+                    landed = true;
+                }
+                float dim = Mathf.SmoothStep(0, 1, (t - .57f) / .55f);
+                veil.Open(Mathf.Lerp(0, -44, fall), 350 - 55 * dim, 270 - 160 * dim, .5f);
+                fade.color = new Color(0, 0, 0, .28f + .16f * fall + .56f * dim);
                 yield return null;
             }
-            c.a = to;
-            fade.color = c;
+            stride.DrawCollapse(1);
+            fade.color = Color.black;
+            State = Moment.Blackout;
+            yield return new WaitForSeconds(3);
+
+            State = Moment.Wake;
+            Healed = true;
+            for (float t = 0; t < 2.1f; t += Time.deltaTime)
+            {
+                // A tentative slit, one reflex blink, then a sustained opening.
+                float blink = Mathf.SmoothStep(0, 1, t / .42f) * Mathf.SmoothStep(1, .14f, (t - .42f) / .2f);
+                float sight = Mathf.SmoothStep(0, 1, (t - .62f) / .84f);
+                float open = Mathf.Lerp(.21f * blink, 1, sight);
+                float rise = Mathf.SmoothStep(0, 1, (t - 1.13f) / .93f);
+                stride.DrawCollapse(1 - rise, true);
+                veil.Open(Mathf.Lerp(-44, 28, rise), 250 + open * 160, open * 248, Mathf.Lerp(.78f, .55f, open));
+                fade.color = new Color(0, 0, 0, 1 - Mathf.Lerp(.65f * blink, 1, sight));
+                yield return null;
+            }
+            stride.Reset(Vector2.up);
+            for (float t = 0; t < .25f; t += Time.deltaTime)
+            {
+                stride.Draw(Vector2.left + Vector2.down, Vector2.zero, Time.deltaTime * .55f);
+                yield return null;
+            }
+            yield return Line(true, "……내 팔.\n상처가 사라졌어.", 2.05f);
+            yield return Knock();
+            yield return Briefing();
+        }
+
+        IEnumerator Knock()
+        {
+            State = Moment.Call;
+            GameSound.Play("Call", 1f);
+            bool called = false, stepped = false;
+            for (float t = 0; t < 2.62f; t += Time.deltaTime)
+            {
+                // The first knock is heard in the dark. Follow the sound up
+                // to the lifting glove in time for the second impact.
+                float pull = 1 - Mathf.Clamp01(t / 1.08f);
+                Frame(pull * pull * pull);
+                if (t < 1.08f)
+                {
+                    float light = Mathf.SmoothStep(0, 1, t / 1.08f);
+                    float lookUp = Mathf.SmoothStep(0, 1, t / .32f);
+                    veil.Open((28 + 59 * lookUp) * (1 - light), 410 + 900 * light,
+                        248 + 204 * lookUp + 420 * light, .55f + .17f * light);
+                    table.Spread(0, atmosphere.Knock(t));
+                }
+                else veil.Hide();
+
+                var before = (Vector2)hero.transform.position;
+                float walk = Mathf.SmoothStep(0, 1, (t - .65f) / .46f);
+                hero.transform.position = new Vector2(0, Mathf.Lerp(FloorY, TableY, walk));
+                if (t >= .09f) stride.Draw(Vector2.up, (Vector2)hero.transform.position - before, Time.deltaTime * .56f);
+                if (!stepped && walk > .4f)
+                {
+                    stepped = true;
+                    GameSound.Play("Step", .17f, .95f);
+                }
+                if (t >= .57f)
+                {
+                    if (!called)
+                    {
+                        called = true;
+                        advance = false;
+                        speech.Say(false, "이봐. 정신이 드나?");
+                        next.SetActive(true);
+                    }
+                    speech.Reveal(Mathf.Min((t - .57f) / .16f, (2.62f - t) / .14f));
+                    if (advance && t >= 1.14f) break;
+                }
+                yield return null;
+            }
+        }
+
+        IEnumerator Line(bool girl, string words, float duration, bool lookBack = false)
+        {
+            advance = false;
+            speech.Say(girl, words, State == Moment.Wake);
+            next.SetActive(true);
+            for (float t = 0; t < duration; t += Time.deltaTime)
+            {
+                speech.Reveal(Mathf.Min(t / .16f, (duration - .06f - t) / .14f));
+                if (lookBack && t > .68f)
+                    stride.Draw(girl ? Vector2.left + Vector2.down : Vector2.up, Vector2.zero, Time.deltaTime * .48f);
+                if (advance && t > .16f) break;
+                yield return null;
+            }
+            if (lookBack && !girl) LookAtDealer();
+            speech.Hide();
+            next.SetActive(false);
+        }
+
+        void LookAtDealer()
+        {
+            stride.Reset(Vector2.up);
+            stride.Draw(Vector2.up, Vector2.zero, 0);
+        }
+
+        void Seated()
+        {
+            Healed = true;
+            hero.transform.position = new Vector2(0, TableY);
+            LookAtDealer();
+            Frame(0);
+            atmosphere.Rest();
+            if (veil) veil.Hide();
+            if (speech) speech.Hide();
+            fade.color = Color.clear;
+        }
+
+        IEnumerator Briefing()
+        {
+            State = Moment.Explain;
+            Seated();
+            SkipHint.AtTable(hint);
+            table.Spread(0);
+            yield return Line(true, "……당신이 제 팔을\n고쳐 주신 건가요?", 2.55f);
+            yield return Line(false, "그래. 여긴 시련의 던전.\n나는 이곳의 운영자라네.", 2.95f);
+            yield return Line(true, "잠깐 몸을 숨기려던 것뿐이에요.\n이만 돌아갈게요.", 2.9f, lookBack: true);
+            yield return Line(false, "그 문은 이쪽에선 안 열려.\n나가는 길은 여기 있네.", 3f, lookBack: true);
+            yield return Line(false, "카드 한 장에 동화 한 편.\n뽑는 순서대로 들어가게 될 걸세.", 3f);
+            yield return Line(false, "그 안에선 자네가\n이야기의 주인공과 하나가 되지.", 2.85f);
+            yield return Line(true, "……제가 그 아이들 대신\n시련을 겪는 건가요?", 2.75f);
+            yield return Line(false, "그래. 세 이야기를 마치고\n마지막 시련의 주인을 쓰러뜨리게.", 3.35f);
+
+            // A line advance can start the deal early, but never jumps to its last
+            // frame or selects a card. The hand opens as soon as the fan settles.
+            advance = false;
+            speech.Say(false, "그때 문이 열릴 걸세.\n자, 그 손으로 세 장을 뽑게.");
+            next.SetActive(true);
+            for (float t = 0; t < 1.65f; t += Time.deltaTime)
+            {
+                speech.Reveal(t / .16f);
+                if (advance && t >= .16f) break;
+                yield return null;
+            }
+            next.SetActive(false);
+            GameSound.Play("Deal", .55f);
+            for (float t = 0; t < .92f; t += Time.deltaTime)
+            {
+                table.Spread(t / .92f);
+                speech.Reveal((.92f - t) / .14f);
+                yield return null;
+            }
+            Choose(null);
+        }
+
+        void Choose(string result)
+        {
+            DongHwa.Zone.TitleFolio.SawTable();
+            if (hint) Destroy(hint);
+            if (next) Destroy(next);
+            Seated();
+            // The lower half of the view becomes the player's hand of cards.
+            hero.gameObject.SetActive(false);
+            table.Spread(1);
+            table.PickMode(result);
+            lastPointer = Mouse.current?.position.ReadValue() ?? Vector2.zero;
+            State = Moment.Choose;
+        }
+        IEnumerator Reveal(int place)
+        {
+            State=Moment.Reveal;
+            GameSound.Play("Draw", .57f, 1 + Deck.Order.Count * .025f);
+            for(float t=0;t<.48f;t+=Time.deltaTime)
+            {
+                table.Flip(place,t/.48f);
+                yield return null;
+            }
+            table.Flip(place,1);
+            if(Deck.Complete)
+            {
+                for(float t=0;t<.32f;t+=Time.deltaTime)
+                {
+                    table.Present(t/.32f);
+                    yield return null;
+                }
+                table.Present(1);
+            }
+            table.PickMode();
+            State=Deck.Complete ? Moment.Ready : Moment.Choose;
+            // Keep the auto-focus if the cursor stayed put. A cursor that moved
+            // during the flip should already point to the intended next card.
+            navigation=Direction();
+            repeatAt=Time.unscaledTime+RepeatDelay;
+            TrackPointer(false,false);
+        }
+        IEnumerator Enter()
+        {
+            State=Moment.Enter;
+            TrialJourney.Begin(Deck,endDemoAfterFirst,random.Next());
+            TrialJourney.Current.Gamepad=input["Interact"].activeControl?.device is Gamepad;
+            GameSound.Play("Draw", .26f, .91f);
+            yield return table.LiftFirst(fade);
+            SceneManager.LoadScene(nextScene);
+        }
+        int Direction()
+        {
+            var keys=Keyboard.current;
+            var pad=Gamepad.current;
+            bool left=keys?.leftArrowKey.isPressed==true || pad?.dpad.left.isPressed==true;
+            bool right=keys?.rightArrowKey.isPressed==true || pad?.dpad.right.isPressed==true;
+            float x=left!=right ? (left ? -1 : 1) : input.Movement.x;
+            if(x>.50f || (navigation==1 && x>.30f)) return 1;
+            if(x<-.50f || (navigation==-1 && x<-.30f)) return -1;
+            return 0;
+        }
+
+        bool Navigate()
+        {
+            int direction=Direction();
+            bool changed=direction!=navigation;
+            navigation=direction;
+            if(direction==0 || (!changed && Time.unscaledTime<repeatAt)) return false;
+            table.Move(direction);
+            repeatAt=Time.unscaledTime+(changed ? RepeatDelay : RepeatPeriod);
+            return true;
+        }
+
+        bool TrackPointer(bool click,bool usingKeys)
+        {
+            var mouse=Mouse.current;
+            if(mouse==null)return false;
+            Vector2 p=mouse.position.ReadValue();
+            // Ignore a one-pixel drift over a parked card after a pad move.
+            bool moved=(p-lastPointer).sqrMagnitude>=4;
+            if(!click && State!=Moment.Ready && !usingKeys && !moved)return false;
+            lastPointer=p;
+            if(!click && usingKeys && State==Moment.Choose)return false;
+            return table.Point(p) && click;
+        }
+
+        void Update()
+        {
+            if(State==Moment.Reveal||State==Moment.Enter)return;
+            bool confirm=input["Interact"].WasPressedThisFrame();
+            var mouse=Mouse.current;
+            bool click=mouse!=null&&mouse.leftButton.wasPressedThisFrame;
+            var pad=Gamepad.current;
+            if(click || Keyboard.current?.anyKey.wasPressedThisFrame==true)
+                table.Instructions(false);
+            else if(pad!=null && (pad.buttonSouth.wasPressedThisFrame || pad.dpad.left.isPressed ||
+                pad.dpad.right.isPressed || Mathf.Abs(pad.leftStick.x.ReadValue())>.5f))
+                table.Instructions(true);
+            if(State!=Moment.Choose&&State!=Moment.Ready)
+            {
+                if(input["Skip"].WasPressedThisFrame())
+                {
+                    StopAllCoroutines();
+                    if(State==Moment.Explain) Choose(null);
+                    else StartCoroutine(Briefing());
+                }
+                else if(confirm||click)advance=true;
+                return;
+            }
+            bool overReturn=mouse!=null && table.OverReturn(mouse.position.ReadValue());
+            if((click && overReturn) || Keyboard.current?.escapeKey.wasPressedThisFrame==true ||
+                pad?.buttonEast.wasPressedThisFrame==true)
+            {
+                State=Moment.Enter;
+                SceneManager.LoadScene("Title");
+                return;
+            }
+            bool moved=State==Moment.Choose && Navigate();
+            confirm |= TrackPointer(click,moved || confirm);
+            if(!confirm)return;
+            if(State==Moment.Ready) StartCoroutine(Enter());
+            else if(Deck.Draw(table.Focus)) StartCoroutine(Reveal(table.Focus));
         }
     }
 }

@@ -1,0 +1,2639 @@
+fileFormatVersion: 2
+guid: d9ecbdcbd34a465d9ec7985e4b8aa955
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: DH_RedHoodDown_Walk152_E_00
+  - first:
+      213: 21300002
+    second: DH_RedHoodDown_Walk152_E_01
+  - first:
+      213: 21300004
+    second: DH_RedHoodDown_Walk152_E_02
+  - first:
+      213: 21300006
+    second: DH_RedHoodDown_Walk152_E_03
+  - first:
+      213: 21300008
+    second: DH_RedHoodDown_Walk152_E_04
+  - first:
+      213: 21300010
+    second: DH_RedHoodDown_Walk152_E_05
+  - first:
+      213: 21300012
+    second: DH_RedHoodDown_Walk152_E_06
+  - first:
+      213: 21300014
+    second: DH_RedHoodDown_Walk152_E_07
+  - first:
+      213: 21300016
+    second: DH_RedHoodDown_Walk152_E_08
+  - first:
+      213: 21300018
+    second: DH_RedHoodDown_Walk152_E_09
+  - first:
+      213: 21300020
+    second: DH_RedHoodDown_Walk152_E_10
+  - first:
+      213: 21300022
+    second: DH_RedHoodDown_Walk152_E_11
+  - first:
+      213: 21300024
+    second: DH_RedHoodDown_Walk152_NE_00
+  - first:
+      213: 21300026
+    second: DH_RedHoodDown_Walk152_NE_01
+  - first:
+      213: 21300028
+    second: DH_RedHoodDown_Walk152_NE_02
+  - first:
+      213: 21300030
+    second: DH_RedHoodDown_Walk152_NE_03
+  - first:
+      213: 21300032
+    second: DH_RedHoodDown_Walk152_NE_04
+  - first:
+      213: 21300034
+    second: DH_RedHoodDown_Walk152_NE_05
+  - first:
+      213: 21300036
+    second: DH_RedHoodDown_Walk152_NE_06
+  - first:
+      213: 21300038
+    second: DH_RedHoodDown_Walk152_NE_07
+  - first:
+      213: 21300040
+    second: DH_RedHoodDown_Walk152_NE_08
+  - first:
+      213: 21300042
+    second: DH_RedHoodDown_Walk152_NE_09
+  - first:
+      213: 21300044
+    second: DH_RedHoodDown_Walk152_NE_10
+  - first:
+      213: 21300046
+    second: DH_RedHoodDown_Walk152_NE_11
+  - first:
+      213: 21300048
+    second: DH_RedHoodDown_Walk152_N_00
+  - first:
+      213: 21300050
+    second: DH_RedHoodDown_Walk152_N_01
+  - first:
+      213: 21300052
+    second: DH_RedHoodDown_Walk152_N_02
+  - first:
+      213: 21300054
+    second: DH_RedHoodDown_Walk152_N_03
+  - first:
+      213: 21300056
+    second: DH_RedHoodDown_Walk152_N_04
+  - first:
+      213: 21300058
+    second: DH_RedHoodDown_Walk152_N_05
+  - first:
+      213: 21300060
+    second: DH_RedHoodDown_Walk152_N_06
+  - first:
+      213: 21300062
+    second: DH_RedHoodDown_Walk152_N_07
+  - first:
+      213: 21300064
+    second: DH_RedHoodDown_Walk152_N_08
+  - first:
+      213: 21300066
+    second: DH_RedHoodDown_Walk152_N_09
+  - first:
+      213: 21300068
+    second: DH_RedHoodDown_Walk152_N_10
+  - first:
+      213: 21300070
+    second: DH_RedHoodDown_Walk152_N_11
+  - first:
+      213: 21300072
+    second: DH_RedHoodDown_Walk152_NW_00
+  - first:
+      213: 21300074
+    second: DH_RedHoodDown_Walk152_NW_01
+  - first:
+      213: 21300076
+    second: DH_RedHoodDown_Walk152_NW_02
+  - first:
+      213: 21300078
+    second: DH_RedHoodDown_Walk152_NW_03
+  - first:
+      213: 21300080
+    second: DH_RedHoodDown_Walk152_NW_04
+  - first:
+      213: 21300082
+    second: DH_RedHoodDown_Walk152_NW_05
+  - first:
+      213: 21300084
+    second: DH_RedHoodDown_Walk152_NW_06
+  - first:
+      213: 21300086
+    second: DH_RedHoodDown_Walk152_NW_07
+  - first:
+      213: 21300088
+    second: DH_RedHoodDown_Walk152_NW_08
+  - first:
+      213: 21300090
+    second: DH_RedHoodDown_Walk152_NW_09
+  - first:
+      213: 21300092
+    second: DH_RedHoodDown_Walk152_NW_10
+  - first:
+      213: 21300094
+    second: DH_RedHoodDown_Walk152_NW_11
+  - first:
+      213: 21300096
+    second: DH_RedHoodDown_Walk152_W_00
+  - first:
+      213: 21300098
+    second: DH_RedHoodDown_Walk152_W_01
+  - first:
+      213: 21300100
+    second: DH_RedHoodDown_Walk152_W_02
+  - first:
+      213: 21300102
+    second: DH_RedHoodDown_Walk152_W_03
+  - first:
+      213: 21300104
+    second: DH_RedHoodDown_Walk152_W_04
+  - first:
+      213: 21300106
+    second: DH_RedHoodDown_Walk152_W_05
+  - first:
+      213: 21300108
+    second: DH_RedHoodDown_Walk152_W_06
+  - first:
+      213: 21300110
+    second: DH_RedHoodDown_Walk152_W_07
+  - first:
+      213: 21300112
+    second: DH_RedHoodDown_Walk152_W_08
+  - first:
+      213: 21300114
+    second: DH_RedHoodDown_Walk152_W_09
+  - first:
+      213: 21300116
+    second: DH_RedHoodDown_Walk152_W_10
+  - first:
+      213: 21300118
+    second: DH_RedHoodDown_Walk152_W_11
+  - first:
+      213: 21300120
+    second: DH_RedHoodDown_Walk152_SW_00
+  - first:
+      213: 21300122
+    second: DH_RedHoodDown_Walk152_SW_01
+  - first:
+      213: 21300124
+    second: DH_RedHoodDown_Walk152_SW_02
+  - first:
+      213: 21300126
+    second: DH_RedHoodDown_Walk152_SW_03
+  - first:
+      213: 21300128
+    second: DH_RedHoodDown_Walk152_SW_04
+  - first:
+      213: 21300130
+    second: DH_RedHoodDown_Walk152_SW_05
+  - first:
+      213: 21300132
+    second: DH_RedHoodDown_Walk152_SW_06
+  - first:
+      213: 21300134
+    second: DH_RedHoodDown_Walk152_SW_07
+  - first:
+      213: 21300136
+    second: DH_RedHoodDown_Walk152_SW_08
+  - first:
+      213: 21300138
+    second: DH_RedHoodDown_Walk152_SW_09
+  - first:
+      213: 21300140
+    second: DH_RedHoodDown_Walk152_SW_10
+  - first:
+      213: 21300142
+    second: DH_RedHoodDown_Walk152_SW_11
+  - first:
+      213: 21300144
+    second: DH_RedHoodDown_Walk152_S_00
+  - first:
+      213: 21300146
+    second: DH_RedHoodDown_Walk152_S_01
+  - first:
+      213: 21300148
+    second: DH_RedHoodDown_Walk152_S_02
+  - first:
+      213: 21300150
+    second: DH_RedHoodDown_Walk152_S_03
+  - first:
+      213: 21300152
+    second: DH_RedHoodDown_Walk152_S_04
+  - first:
+      213: 21300154
+    second: DH_RedHoodDown_Walk152_S_05
+  - first:
+      213: 21300156
+    second: DH_RedHoodDown_Walk152_S_06
+  - first:
+      213: 21300158
+    second: DH_RedHoodDown_Walk152_S_07
+  - first:
+      213: 21300160
+    second: DH_RedHoodDown_Walk152_S_08
+  - first:
+      213: 21300162
+    second: DH_RedHoodDown_Walk152_S_09
+  - first:
+      213: 21300164
+    second: DH_RedHoodDown_Walk152_S_10
+  - first:
+      213: 21300166
+    second: DH_RedHoodDown_Walk152_S_11
+  - first:
+      213: 21300168
+    second: DH_RedHoodDown_Walk152_SE_00
+  - first:
+      213: 21300170
+    second: DH_RedHoodDown_Walk152_SE_01
+  - first:
+      213: 21300172
+    second: DH_RedHoodDown_Walk152_SE_02
+  - first:
+      213: 21300174
+    second: DH_RedHoodDown_Walk152_SE_03
+  - first:
+      213: 21300176
+    second: DH_RedHoodDown_Walk152_SE_04
+  - first:
+      213: 21300178
+    second: DH_RedHoodDown_Walk152_SE_05
+  - first:
+      213: 21300180
+    second: DH_RedHoodDown_Walk152_SE_06
+  - first:
+      213: 21300182
+    second: DH_RedHoodDown_Walk152_SE_07
+  - first:
+      213: 21300184
+    second: DH_RedHoodDown_Walk152_SE_08
+  - first:
+      213: 21300186
+    second: DH_RedHoodDown_Walk152_SE_09
+  - first:
+      213: 21300188
+    second: DH_RedHoodDown_Walk152_SE_10
+  - first:
+      213: 21300190
+    second: DH_RedHoodDown_Walk152_SE_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.10526316}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_E_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1064
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65b445a2586c487481c39cef1a37b17b
+      internalID: 21300000
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_E_01
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 1064
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4f0c233185d4caca4e0067f934d16be
+      internalID: 21300002
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_E_02
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 1064
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 671f3ce2982549bdaa55294d6efdc915
+      internalID: 21300004
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_E_03
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 1064
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d34f650cc09e475889362d4e9b4a3da0
+      internalID: 21300006
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_E_04
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 1064
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdcb6b8c802649bcad9baa31de7a7731
+      internalID: 21300008
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_E_05
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 1064
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c07682ee46e44d9e814475104318a866
+      internalID: 21300010
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_E_06
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 1064
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57c1528208b64d5e97957e09541a23a9
+      internalID: 21300012
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_E_07
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 1064
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72e9bf1c305c4baf82fd0aa55cdaa1f0
+      internalID: 21300014
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_E_08
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 1064
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53230f6283214d34847baab0f98a3756
+      internalID: 21300016
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_E_09
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 1064
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd777b90ac4a420ca447a4da69af62a1
+      internalID: 21300018
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_E_10
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 1064
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7643c8ac0734a8aacca6f2277d3a4c6
+      internalID: 21300020
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_E_11
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 1064
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02efbdaf1e1a4105982ab4071b372088
+      internalID: 21300022
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_NE_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 912
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c899e650573147f2afe2f9c082a20e3f
+      internalID: 21300024
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_NE_01
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 912
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2d86995d1494529ae8e4aa540f44cea
+      internalID: 21300026
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_NE_02
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 912
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff017920e4224c028757ee3519b95224
+      internalID: 21300028
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_NE_03
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 912
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32654833fe364d4292acbd8cf3dd74f1
+      internalID: 21300030
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_NE_04
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 912
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9227945711148e18bf5ba1e6d2aacb4
+      internalID: 21300032
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_NE_05
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 912
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8277c40aefdd4a3a8e329ed18a16cdf4
+      internalID: 21300034
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_NE_06
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 912
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de55aeb6f4bd44d0bbe17b1cbb9cf2a7
+      internalID: 21300036
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_NE_07
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 912
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f64ce3502514f3e8a8863e413bd0224
+      internalID: 21300038
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_NE_08
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 912
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eedab5508d534534b3e4a2ed6056e128
+      internalID: 21300040
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_NE_09
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 912
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b46c7b9086fe4529b427d113c14a8dc3
+      internalID: 21300042
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_NE_10
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 912
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aefbb8fc0eda4830882215dd64ab673f
+      internalID: 21300044
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_NE_11
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 912
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edd5535ac79748b2a48b37cc204bb991
+      internalID: 21300046
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_N_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 760
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd70dfa575c14f32a338703e4cebe07f
+      internalID: 21300048
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_N_01
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 760
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99b92c02af07481ca4b95ffe48d5b51d
+      internalID: 21300050
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_N_02
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 760
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8243b29af02b4c60bff36b524cc38d89
+      internalID: 21300052
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_N_03
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 760
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e09f60e96b3645b6b215e35426548c22
+      internalID: 21300054
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_N_04
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 760
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5930a0a14a6c4481ad439165e41081b9
+      internalID: 21300056
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_N_05
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 760
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24b7c8ce89944507b066a32b57509d93
+      internalID: 21300058
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_N_06
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 760
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91fee64e9abb4bcb94abc37a78c37d5b
+      internalID: 21300060
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_N_07
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 760
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f0a06139d1e45ad861eb3433dd714c3
+      internalID: 21300062
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_N_08
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 760
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d95d21ba3ba4a8e80cb449416efbab1
+      internalID: 21300064
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_N_09
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 760
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6232289b6d174187a47999b9dfb5152d
+      internalID: 21300066
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_N_10
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 760
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78b75531885141268b8c76076a80ffdf
+      internalID: 21300068
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_N_11
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 760
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61c822aa355944cda5d7a5a6c98ef4f3
+      internalID: 21300070
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_NW_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 608
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a1cb5b2e6fc471181be73446bfde128
+      internalID: 21300072
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_NW_01
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 608
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83dea7ae32444b4a968944a10b5fa03c
+      internalID: 21300074
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_NW_02
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 608
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51eb1d48f1f0474584a4bf3039a63b82
+      internalID: 21300076
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_NW_03
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 608
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8db6ffc90b248b5b73e8c8936cc073b
+      internalID: 21300078
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_NW_04
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 608
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9fd6000074f41eaaf39db64f83304d0
+      internalID: 21300080
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_NW_05
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 608
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b041d4fb6d74a7bac8890c3083d7ef1
+      internalID: 21300082
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_NW_06
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 608
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13b8dd767b7643f5a4903cad90e85400
+      internalID: 21300084
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_NW_07
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 608
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 466507862d784acebe75f04836fb9df8
+      internalID: 21300086
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_NW_08
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 608
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a6cd7a01cd54038aa85897690bff96c
+      internalID: 21300088
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_NW_09
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 608
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 292e25e8c1bd4799a3b422de54c9af27
+      internalID: 21300090
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_NW_10
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 608
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a980874e276b40d58bd8e4c68b824171
+      internalID: 21300092
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_NW_11
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 608
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc1093ab853f4318a385b7fc551f44b7
+      internalID: 21300094
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_W_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 456
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ceb955c1920c4ff99ea886358f07695b
+      internalID: 21300096
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_W_01
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 456
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8b0f2cee1de465d9861eae6ed10942f
+      internalID: 21300098
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_W_02
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 456
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a17bd4e0f004ad48ff44efe73c7055b
+      internalID: 21300100
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_W_03
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 456
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 697a99aa8eb1429d94f8ec0ee1ef339b
+      internalID: 21300102
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_W_04
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 456
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 474778b17bc14db588cb5913fdbb86e3
+      internalID: 21300104
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_W_05
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 456
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7585ef128a904eb0ade417be46806395
+      internalID: 21300106
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_W_06
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 456
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 765c2e7ce88d4ecaaeb9e10b236742f2
+      internalID: 21300108
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_W_07
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 456
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 517469a16ae245ef932aa0ba231536a1
+      internalID: 21300110
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_W_08
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 456
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 122e0f8569e54a909a37d692c7687ef9
+      internalID: 21300112
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_W_09
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 456
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c92567ce4b204235aaf4deef5c522d00
+      internalID: 21300114
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_W_10
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 456
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc318a04591549a3b91b23a072ce8423
+      internalID: 21300116
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_W_11
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 456
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be22c5c18add4428a44524e81ba15693
+      internalID: 21300118
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_SW_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 304
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f86cfb40827487cbc329737819d8387
+      internalID: 21300120
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_SW_01
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 304
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59bfd2c1b8af49ce80a9e068c14531b2
+      internalID: 21300122
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_SW_02
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 304
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f9905f37cd1470b9a4d5629bddd8952
+      internalID: 21300124
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_SW_03
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 304
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd0af43a8c3743a8b8bbde2394cac973
+      internalID: 21300126
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_SW_04
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 304
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b42d25abb49144d58e8c041b60c66d25
+      internalID: 21300128
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_SW_05
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 304
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dbbbbee20de4cb2b41c4bed0f7006c5
+      internalID: 21300130
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_SW_06
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 304
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe2c1c7eab5d4b8787058fddfa697dd3
+      internalID: 21300132
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_SW_07
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 304
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 192feaf91bbe4e68a6cd70a0f9f0f6a0
+      internalID: 21300134
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_SW_08
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 304
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b4553984003414aba2d8255c4cf07ac
+      internalID: 21300136
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_SW_09
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 304
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8675e0449edb4d2cac09864a475c3cbf
+      internalID: 21300138
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_SW_10
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 304
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02c29eb8ecdc479d95c06374a8477708
+      internalID: 21300140
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_SW_11
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 304
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82f1f772ab28461cb23e0982b4215040
+      internalID: 21300142
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_S_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 152
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f37fb5b9fc0b4999b4b26be477ff38ee
+      internalID: 21300144
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_S_01
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 152
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 497b8a8e83db4712b9bf82f2cf59e984
+      internalID: 21300146
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_S_02
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 152
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 853aeaac7f784e1cab8b4d5a0a5f4405
+      internalID: 21300148
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_S_03
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 152
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92f4e0067cfb472880657481dd5e42c0
+      internalID: 21300150
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_S_04
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 152
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee21f3b2ff674df7bc913ad1054ef06a
+      internalID: 21300152
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_S_05
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 152
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6addb9caa39c467bad5382eecd0b87d6
+      internalID: 21300154
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_S_06
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 152
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 309623f9843f46e3ada0804f3dc5d574
+      internalID: 21300156
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_S_07
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 152
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e195128e7604de58a82f68a59b49509
+      internalID: 21300158
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_S_08
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 152
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cabd099abe184ce6bdf2ea362f7aa79a
+      internalID: 21300160
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_S_09
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 152
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbd35b4fac6e458eb3d2f15fe7f30206
+      internalID: 21300162
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_S_10
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 152
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65d751134fe74bc1852881de76a015c5
+      internalID: 21300164
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_S_11
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 152
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2829d83a42b24a02a69742366bee2445
+      internalID: 21300166
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_SE_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a8896be365e4299884da2b616ccc535
+      internalID: 21300168
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_SE_01
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 0
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec89795dbef04d2cafad2ba100e60363
+      internalID: 21300170
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_SE_02
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 0
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e518019d8ad349eca034baf9e1d3a029
+      internalID: 21300172
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_SE_03
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 0
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d84f7cb9df234418af07820c9d126e88
+      internalID: 21300174
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_SE_04
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 0
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db3798601fba469886cb45777409b1d9
+      internalID: 21300176
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_SE_05
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 0
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49c29adaf7384614af2a18cbcb868191
+      internalID: 21300178
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_SE_06
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 0
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b548bde5b3024cb389d20aff958f3b7a
+      internalID: 21300180
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_SE_07
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 0
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a3de65595e741a5afeca80513964a4e
+      internalID: 21300182
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_SE_08
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 0
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d95bc0c9c04645dbaffc0a39cdccc5e1
+      internalID: 21300184
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_SE_09
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 0
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f80f979c446b442a80afc57584efd082
+      internalID: 21300186
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_SE_10
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 0
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f81446e710d4e7684fcc79e23c6b558
+      internalID: 21300188
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodDown_Walk152_SE_11
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 0
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29147ef3f914455da3ababd49ef0241a
+      internalID: 21300190
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 8d74a3b902984ebca80c92940924656a
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      DH_RedHoodDown_Walk152_E_00: 21300000
+      DH_RedHoodDown_Walk152_E_01: 21300002
+      DH_RedHoodDown_Walk152_E_02: 21300004
+      DH_RedHoodDown_Walk152_E_03: 21300006
+      DH_RedHoodDown_Walk152_E_04: 21300008
+      DH_RedHoodDown_Walk152_E_05: 21300010
+      DH_RedHoodDown_Walk152_E_06: 21300012
+      DH_RedHoodDown_Walk152_E_07: 21300014
+      DH_RedHoodDown_Walk152_E_08: 21300016
+      DH_RedHoodDown_Walk152_E_09: 21300018
+      DH_RedHoodDown_Walk152_E_10: 21300020
+      DH_RedHoodDown_Walk152_E_11: 21300022
+      DH_RedHoodDown_Walk152_NE_00: 21300024
+      DH_RedHoodDown_Walk152_NE_01: 21300026
+      DH_RedHoodDown_Walk152_NE_02: 21300028
+      DH_RedHoodDown_Walk152_NE_03: 21300030
+      DH_RedHoodDown_Walk152_NE_04: 21300032
+      DH_RedHoodDown_Walk152_NE_05: 21300034
+      DH_RedHoodDown_Walk152_NE_06: 21300036
+      DH_RedHoodDown_Walk152_NE_07: 21300038
+      DH_RedHoodDown_Walk152_NE_08: 21300040
+      DH_RedHoodDown_Walk152_NE_09: 21300042
+      DH_RedHoodDown_Walk152_NE_10: 21300044
+      DH_RedHoodDown_Walk152_NE_11: 21300046
+      DH_RedHoodDown_Walk152_N_00: 21300048
+      DH_RedHoodDown_Walk152_N_01: 21300050
+      DH_RedHoodDown_Walk152_N_02: 21300052
+      DH_RedHoodDown_Walk152_N_03: 21300054
+      DH_RedHoodDown_Walk152_N_04: 21300056
+      DH_RedHoodDown_Walk152_N_05: 21300058
+      DH_RedHoodDown_Walk152_N_06: 21300060
+      DH_RedHoodDown_Walk152_N_07: 21300062
+      DH_RedHoodDown_Walk152_N_08: 21300064
+      DH_RedHoodDown_Walk152_N_09: 21300066
+      DH_RedHoodDown_Walk152_N_10: 21300068
+      DH_RedHoodDown_Walk152_N_11: 21300070
+      DH_RedHoodDown_Walk152_NW_00: 21300072
+      DH_RedHoodDown_Walk152_NW_01: 21300074
+      DH_RedHoodDown_Walk152_NW_02: 21300076
+      DH_RedHoodDown_Walk152_NW_03: 21300078
+      DH_RedHoodDown_Walk152_NW_04: 21300080
+      DH_RedHoodDown_Walk152_NW_05: 21300082
+      DH_RedHoodDown_Walk152_NW_06: 21300084
+      DH_RedHoodDown_Walk152_NW_07: 21300086
+      DH_RedHoodDown_Walk152_NW_08: 21300088
+      DH_RedHoodDown_Walk152_NW_09: 21300090
+      DH_RedHoodDown_Walk152_NW_10: 21300092
+      DH_RedHoodDown_Walk152_NW_11: 21300094
+      DH_RedHoodDown_Walk152_W_00: 21300096
+      DH_RedHoodDown_Walk152_W_01: 21300098
+      DH_RedHoodDown_Walk152_W_02: 21300100
+      DH_RedHoodDown_Walk152_W_03: 21300102
+      DH_RedHoodDown_Walk152_W_04: 21300104
+      DH_RedHoodDown_Walk152_W_05: 21300106
+      DH_RedHoodDown_Walk152_W_06: 21300108
+      DH_RedHoodDown_Walk152_W_07: 21300110
+      DH_RedHoodDown_Walk152_W_08: 21300112
+      DH_RedHoodDown_Walk152_W_09: 21300114
+      DH_RedHoodDown_Walk152_W_10: 21300116
+      DH_RedHoodDown_Walk152_W_11: 21300118
+      DH_RedHoodDown_Walk152_SW_00: 21300120
+      DH_RedHoodDown_Walk152_SW_01: 21300122
+      DH_RedHoodDown_Walk152_SW_02: 21300124
+      DH_RedHoodDown_Walk152_SW_03: 21300126
+      DH_RedHoodDown_Walk152_SW_04: 21300128
+      DH_RedHoodDown_Walk152_SW_05: 21300130
+      DH_RedHoodDown_Walk152_SW_06: 21300132
+      DH_RedHoodDown_Walk152_SW_07: 21300134
+      DH_RedHoodDown_Walk152_SW_08: 21300136
+      DH_RedHoodDown_Walk152_SW_09: 21300138
+      DH_RedHoodDown_Walk152_SW_10: 21300140
+      DH_RedHoodDown_Walk152_SW_11: 21300142
+      DH_RedHoodDown_Walk152_S_00: 21300144
+      DH_RedHoodDown_Walk152_S_01: 21300146
+      DH_RedHoodDown_Walk152_S_02: 21300148
+      DH_RedHoodDown_Walk152_S_03: 21300150
+      DH_RedHoodDown_Walk152_S_04: 21300152
+      DH_RedHoodDown_Walk152_S_05: 21300154
+      DH_RedHoodDown_Walk152_S_06: 21300156
+      DH_RedHoodDown_Walk152_S_07: 21300158
+      DH_RedHoodDown_Walk152_S_08: 21300160
+      DH_RedHoodDown_Walk152_S_09: 21300162
+      DH_RedHoodDown_Walk152_S_10: 21300164
+      DH_RedHoodDown_Walk152_S_11: 21300166
+      DH_RedHoodDown_Walk152_SE_00: 21300168
+      DH_RedHoodDown_Walk152_SE_01: 21300170
+      DH_RedHoodDown_Walk152_SE_02: 21300172
+      DH_RedHoodDown_Walk152_SE_03: 21300174
+      DH_RedHoodDown_Walk152_SE_04: 21300176
+      DH_RedHoodDown_Walk152_SE_05: 21300178
+      DH_RedHoodDown_Walk152_SE_06: 21300180
+      DH_RedHoodDown_Walk152_SE_07: 21300182
+      DH_RedHoodDown_Walk152_SE_08: 21300184
+      DH_RedHoodDown_Walk152_SE_09: 21300186
+      DH_RedHoodDown_Walk152_SE_10: 21300188
+      DH_RedHoodDown_Walk152_SE_11: 21300190
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

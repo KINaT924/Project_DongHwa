@@ -1,0 +1,2639 @@
+fileFormatVersion: 2
+guid: 98ce4da7292f4a0b9151bd86ad7f6618
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: DH_RedHoodUp_Walk152_E_00
+  - first:
+      213: 21300002
+    second: DH_RedHoodUp_Walk152_E_01
+  - first:
+      213: 21300004
+    second: DH_RedHoodUp_Walk152_E_02
+  - first:
+      213: 21300006
+    second: DH_RedHoodUp_Walk152_E_03
+  - first:
+      213: 21300008
+    second: DH_RedHoodUp_Walk152_E_04
+  - first:
+      213: 21300010
+    second: DH_RedHoodUp_Walk152_E_05
+  - first:
+      213: 21300012
+    second: DH_RedHoodUp_Walk152_E_06
+  - first:
+      213: 21300014
+    second: DH_RedHoodUp_Walk152_E_07
+  - first:
+      213: 21300016
+    second: DH_RedHoodUp_Walk152_E_08
+  - first:
+      213: 21300018
+    second: DH_RedHoodUp_Walk152_E_09
+  - first:
+      213: 21300020
+    second: DH_RedHoodUp_Walk152_E_10
+  - first:
+      213: 21300022
+    second: DH_RedHoodUp_Walk152_E_11
+  - first:
+      213: 21300024
+    second: DH_RedHoodUp_Walk152_NE_00
+  - first:
+      213: 21300026
+    second: DH_RedHoodUp_Walk152_NE_01
+  - first:
+      213: 21300028
+    second: DH_RedHoodUp_Walk152_NE_02
+  - first:
+      213: 21300030
+    second: DH_RedHoodUp_Walk152_NE_03
+  - first:
+      213: 21300032
+    second: DH_RedHoodUp_Walk152_NE_04
+  - first:
+      213: 21300034
+    second: DH_RedHoodUp_Walk152_NE_05
+  - first:
+      213: 21300036
+    second: DH_RedHoodUp_Walk152_NE_06
+  - first:
+      213: 21300038
+    second: DH_RedHoodUp_Walk152_NE_07
+  - first:
+      213: 21300040
+    second: DH_RedHoodUp_Walk152_NE_08
+  - first:
+      213: 21300042
+    second: DH_RedHoodUp_Walk152_NE_09
+  - first:
+      213: 21300044
+    second: DH_RedHoodUp_Walk152_NE_10
+  - first:
+      213: 21300046
+    second: DH_RedHoodUp_Walk152_NE_11
+  - first:
+      213: 21300048
+    second: DH_RedHoodUp_Walk152_N_00
+  - first:
+      213: 21300050
+    second: DH_RedHoodUp_Walk152_N_01
+  - first:
+      213: 21300052
+    second: DH_RedHoodUp_Walk152_N_02
+  - first:
+      213: 21300054
+    second: DH_RedHoodUp_Walk152_N_03
+  - first:
+      213: 21300056
+    second: DH_RedHoodUp_Walk152_N_04
+  - first:
+      213: 21300058
+    second: DH_RedHoodUp_Walk152_N_05
+  - first:
+      213: 21300060
+    second: DH_RedHoodUp_Walk152_N_06
+  - first:
+      213: 21300062
+    second: DH_RedHoodUp_Walk152_N_07
+  - first:
+      213: 21300064
+    second: DH_RedHoodUp_Walk152_N_08
+  - first:
+      213: 21300066
+    second: DH_RedHoodUp_Walk152_N_09
+  - first:
+      213: 21300068
+    second: DH_RedHoodUp_Walk152_N_10
+  - first:
+      213: 21300070
+    second: DH_RedHoodUp_Walk152_N_11
+  - first:
+      213: 21300072
+    second: DH_RedHoodUp_Walk152_NW_00
+  - first:
+      213: 21300074
+    second: DH_RedHoodUp_Walk152_NW_01
+  - first:
+      213: 21300076
+    second: DH_RedHoodUp_Walk152_NW_02
+  - first:
+      213: 21300078
+    second: DH_RedHoodUp_Walk152_NW_03
+  - first:
+      213: 21300080
+    second: DH_RedHoodUp_Walk152_NW_04
+  - first:
+      213: 21300082
+    second: DH_RedHoodUp_Walk152_NW_05
+  - first:
+      213: 21300084
+    second: DH_RedHoodUp_Walk152_NW_06
+  - first:
+      213: 21300086
+    second: DH_RedHoodUp_Walk152_NW_07
+  - first:
+      213: 21300088
+    second: DH_RedHoodUp_Walk152_NW_08
+  - first:
+      213: 21300090
+    second: DH_RedHoodUp_Walk152_NW_09
+  - first:
+      213: 21300092
+    second: DH_RedHoodUp_Walk152_NW_10
+  - first:
+      213: 21300094
+    second: DH_RedHoodUp_Walk152_NW_11
+  - first:
+      213: 21300096
+    second: DH_RedHoodUp_Walk152_W_00
+  - first:
+      213: 21300098
+    second: DH_RedHoodUp_Walk152_W_01
+  - first:
+      213: 21300100
+    second: DH_RedHoodUp_Walk152_W_02
+  - first:
+      213: 21300102
+    second: DH_RedHoodUp_Walk152_W_03
+  - first:
+      213: 21300104
+    second: DH_RedHoodUp_Walk152_W_04
+  - first:
+      213: 21300106
+    second: DH_RedHoodUp_Walk152_W_05
+  - first:
+      213: 21300108
+    second: DH_RedHoodUp_Walk152_W_06
+  - first:
+      213: 21300110
+    second: DH_RedHoodUp_Walk152_W_07
+  - first:
+      213: 21300112
+    second: DH_RedHoodUp_Walk152_W_08
+  - first:
+      213: 21300114
+    second: DH_RedHoodUp_Walk152_W_09
+  - first:
+      213: 21300116
+    second: DH_RedHoodUp_Walk152_W_10
+  - first:
+      213: 21300118
+    second: DH_RedHoodUp_Walk152_W_11
+  - first:
+      213: 21300120
+    second: DH_RedHoodUp_Walk152_SW_00
+  - first:
+      213: 21300122
+    second: DH_RedHoodUp_Walk152_SW_01
+  - first:
+      213: 21300124
+    second: DH_RedHoodUp_Walk152_SW_02
+  - first:
+      213: 21300126
+    second: DH_RedHoodUp_Walk152_SW_03
+  - first:
+      213: 21300128
+    second: DH_RedHoodUp_Walk152_SW_04
+  - first:
+      213: 21300130
+    second: DH_RedHoodUp_Walk152_SW_05
+  - first:
+      213: 21300132
+    second: DH_RedHoodUp_Walk152_SW_06
+  - first:
+      213: 21300134
+    second: DH_RedHoodUp_Walk152_SW_07
+  - first:
+      213: 21300136
+    second: DH_RedHoodUp_Walk152_SW_08
+  - first:
+      213: 21300138
+    second: DH_RedHoodUp_Walk152_SW_09
+  - first:
+      213: 21300140
+    second: DH_RedHoodUp_Walk152_SW_10
+  - first:
+      213: 21300142
+    second: DH_RedHoodUp_Walk152_SW_11
+  - first:
+      213: 21300144
+    second: DH_RedHoodUp_Walk152_S_00
+  - first:
+      213: 21300146
+    second: DH_RedHoodUp_Walk152_S_01
+  - first:
+      213: 21300148
+    second: DH_RedHoodUp_Walk152_S_02
+  - first:
+      213: 21300150
+    second: DH_RedHoodUp_Walk152_S_03
+  - first:
+      213: 21300152
+    second: DH_RedHoodUp_Walk152_S_04
+  - first:
+      213: 21300154
+    second: DH_RedHoodUp_Walk152_S_05
+  - first:
+      213: 21300156
+    second: DH_RedHoodUp_Walk152_S_06
+  - first:
+      213: 21300158
+    second: DH_RedHoodUp_Walk152_S_07
+  - first:
+      213: 21300160
+    second: DH_RedHoodUp_Walk152_S_08
+  - first:
+      213: 21300162
+    second: DH_RedHoodUp_Walk152_S_09
+  - first:
+      213: 21300164
+    second: DH_RedHoodUp_Walk152_S_10
+  - first:
+      213: 21300166
+    second: DH_RedHoodUp_Walk152_S_11
+  - first:
+      213: 21300168
+    second: DH_RedHoodUp_Walk152_SE_00
+  - first:
+      213: 21300170
+    second: DH_RedHoodUp_Walk152_SE_01
+  - first:
+      213: 21300172
+    second: DH_RedHoodUp_Walk152_SE_02
+  - first:
+      213: 21300174
+    second: DH_RedHoodUp_Walk152_SE_03
+  - first:
+      213: 21300176
+    second: DH_RedHoodUp_Walk152_SE_04
+  - first:
+      213: 21300178
+    second: DH_RedHoodUp_Walk152_SE_05
+  - first:
+      213: 21300180
+    second: DH_RedHoodUp_Walk152_SE_06
+  - first:
+      213: 21300182
+    second: DH_RedHoodUp_Walk152_SE_07
+  - first:
+      213: 21300184
+    second: DH_RedHoodUp_Walk152_SE_08
+  - first:
+      213: 21300186
+    second: DH_RedHoodUp_Walk152_SE_09
+  - first:
+      213: 21300188
+    second: DH_RedHoodUp_Walk152_SE_10
+  - first:
+      213: 21300190
+    second: DH_RedHoodUp_Walk152_SE_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.10526316}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_E_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1064
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cd19952b6b8408a833e7f1e0275f7c5
+      internalID: 21300000
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_E_01
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 1064
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fd744ad6f0646e8a2854647a6d427a6
+      internalID: 21300002
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_E_02
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 1064
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d78ad36aa3d94b4bb6fb413d357a32e4
+      internalID: 21300004
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_E_03
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 1064
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 812d4514a99948178f4a7cd1359475f6
+      internalID: 21300006
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_E_04
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 1064
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c38eb0a9aa04edf8b95096002e6c100
+      internalID: 21300008
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_E_05
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 1064
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7d8f8e53d4a4c5b824e6b2a682f3221
+      internalID: 21300010
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_E_06
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 1064
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 098b2bb5a1cb43c7a50101957234e80c
+      internalID: 21300012
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_E_07
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 1064
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9130c4f80ad4f5ab3cef68177b22a5c
+      internalID: 21300014
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_E_08
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 1064
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a8a9910784e4338a726636bb27d69dc
+      internalID: 21300016
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_E_09
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 1064
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6000e21f9a640359167699be458b44d
+      internalID: 21300018
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_E_10
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 1064
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ede84cd251049e6bd6850071e4d8ddc
+      internalID: 21300020
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_E_11
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 1064
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2ac52fb94134335a0e26dda52e9957c
+      internalID: 21300022
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_NE_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 912
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee76f0d3c1c24190acf4314bb2b3d665
+      internalID: 21300024
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_NE_01
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 912
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30f77aa6b16f407bae440a8435b61484
+      internalID: 21300026
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_NE_02
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 912
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 129751ec85514b77b68d1e233e2fb658
+      internalID: 21300028
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_NE_03
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 912
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41df597ec898423bb63e88cc80b9feb8
+      internalID: 21300030
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_NE_04
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 912
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b61bb9df8a449cbb6738c91e4e5238e
+      internalID: 21300032
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_NE_05
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 912
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5be50632f5b64d679da2e6edf2f805d1
+      internalID: 21300034
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_NE_06
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 912
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db219daf69984d12bbd97a7cc9c812f6
+      internalID: 21300036
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_NE_07
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 912
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc9c863a9eb64f0b88ded55fb2916c19
+      internalID: 21300038
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_NE_08
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 912
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f1b65f8f5a847b98ddd39da135d89cf
+      internalID: 21300040
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_NE_09
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 912
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a65e7bafe68640ffa01827d344eada1f
+      internalID: 21300042
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_NE_10
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 912
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71197c8621fd44c599f93be21ab7b02a
+      internalID: 21300044
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_NE_11
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 912
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1d8c259b3f34d0ebb84494d583c4f74
+      internalID: 21300046
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_N_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 760
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31cecbc568834036adef1c79e87dcb59
+      internalID: 21300048
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_N_01
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 760
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e79520317e9d4fed994b2a94b61bb07b
+      internalID: 21300050
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_N_02
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 760
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa5ec893b79541eba75b6b1537bb6381
+      internalID: 21300052
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_N_03
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 760
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55c8cc47a8994afea81c0a0026a858b6
+      internalID: 21300054
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_N_04
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 760
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49e6980c904c4656a540ba9c8ec1758c
+      internalID: 21300056
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_N_05
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 760
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b26b0b831baa4d3fb87895f5a9636378
+      internalID: 21300058
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_N_06
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 760
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e413499db4ca497389f54d0c4c5f5421
+      internalID: 21300060
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_N_07
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 760
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 531b35c6ab6144c5afa11fe745a308d4
+      internalID: 21300062
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_N_08
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 760
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77b599c6cf2b4e49a3f1ac0eb556f50e
+      internalID: 21300064
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_N_09
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 760
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49cab72f63604902a0eb653b4c0815c5
+      internalID: 21300066
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_N_10
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 760
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93b3f468f03b41e5bc438ec225afd78c
+      internalID: 21300068
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_N_11
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 760
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68dc434465f4456688f1fa4fc2610155
+      internalID: 21300070
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_NW_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 608
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a89eb147a3d4cc18bb28900226c1d9f
+      internalID: 21300072
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_NW_01
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 608
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ca42147a89d4903a04bb9b0aabc3743
+      internalID: 21300074
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_NW_02
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 608
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cacdc22c3f64fff96382976ea12362e
+      internalID: 21300076
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_NW_03
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 608
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5556820027f648799d711ab8c62919aa
+      internalID: 21300078
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_NW_04
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 608
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a156446a0aba490f920bf677accdfe89
+      internalID: 21300080
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_NW_05
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 608
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aae6966103d24ac08d537350cd736938
+      internalID: 21300082
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_NW_06
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 608
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1230cc1ec0ee42c788f760cd5d795ded
+      internalID: 21300084
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_NW_07
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 608
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 309766f6f2c144bbad0c5f141cb209a7
+      internalID: 21300086
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_NW_08
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 608
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d69575f0153e4aeb8057d02fe6192163
+      internalID: 21300088
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_NW_09
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 608
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a9c70353b3644799a3d1ef1a5ac8aec
+      internalID: 21300090
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_NW_10
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 608
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25d5016b87274ad6bce1bb4172b35642
+      internalID: 21300092
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_NW_11
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 608
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7abd211ac23a4d1f9de15c633de1296e
+      internalID: 21300094
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_W_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 456
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7de67b36aaa34ccab08f3827cd86fe47
+      internalID: 21300096
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_W_01
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 456
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c13e998ba78c49c5bfd2fc36ef423d4a
+      internalID: 21300098
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_W_02
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 456
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: deabf855aa4b4dfcaebef7c14211f5c8
+      internalID: 21300100
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_W_03
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 456
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d445c7a7df040fa9023ed0e34a5a95c
+      internalID: 21300102
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_W_04
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 456
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9211aaf7ad743d49098fbe771a27599
+      internalID: 21300104
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_W_05
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 456
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abe3ad5ee8d749499968b5f5b3c5db5d
+      internalID: 21300106
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_W_06
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 456
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4b223a13f6e46728767ab4c579615ac
+      internalID: 21300108
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_W_07
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 456
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdd15e4851764bafb841aa4c614c094a
+      internalID: 21300110
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_W_08
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 456
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a632445280a54c50b6eb2ee5698124db
+      internalID: 21300112
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_W_09
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 456
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9715862da604fab90f89b285cfc5492
+      internalID: 21300114
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_W_10
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 456
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72a92277ee3d4d10a2a4326fa30fa93c
+      internalID: 21300116
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_W_11
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 456
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f658dfdcad3944b7bea0dbf03a501184
+      internalID: 21300118
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_SW_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 304
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fab500ada26f402ebe630b167434d26a
+      internalID: 21300120
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_SW_01
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 304
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6efb2e38d464907a59b4b08d7f8861b
+      internalID: 21300122
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_SW_02
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 304
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 524df67a64354111b00e4d38e43b5ea4
+      internalID: 21300124
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_SW_03
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 304
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cd3a058c0714466b67f5872a96e26d3
+      internalID: 21300126
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_SW_04
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 304
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ae07b6c9a1047f9ab38f3a2f57573a8
+      internalID: 21300128
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_SW_05
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 304
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a7c2331c1ac438a88d90870087dfb20
+      internalID: 21300130
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_SW_06
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 304
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72d63d67b6624173b02d23dba54e82bc
+      internalID: 21300132
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_SW_07
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 304
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44dbeb43a4284e61b2146607d1d56a5d
+      internalID: 21300134
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_SW_08
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 304
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bac3547f8fe4674bc95dbbbbeb6f824
+      internalID: 21300136
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_SW_09
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 304
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6555ed4e0734547b6626cdfac15637a
+      internalID: 21300138
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_SW_10
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 304
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9297a3ec7ad14028ba403d0c21d43aff
+      internalID: 21300140
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_SW_11
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 304
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80b9af7416594f0eb0ba9765fb7ea5ea
+      internalID: 21300142
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_S_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 152
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5ecc45231e04557a15b1eb446753506
+      internalID: 21300144
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_S_01
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 152
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f72ec3c3ef9a448880212c6683e29c7b
+      internalID: 21300146
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_S_02
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 152
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0999f2d75fe0498587356b7ce9a7ec7e
+      internalID: 21300148
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_S_03
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 152
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b26affbfb1f400da2664cd4e7471c2b
+      internalID: 21300150
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_S_04
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 152
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b1a164adf1843df9946d6083c7b87c1
+      internalID: 21300152
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_S_05
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 152
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b42ffa2ae354ece91a2f5106afcb009
+      internalID: 21300154
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_S_06
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 152
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e89d48672664b89b910806bb652cb79
+      internalID: 21300156
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_S_07
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 152
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 452b87f6a9b84ad2a6dbbdd9ac9b1c65
+      internalID: 21300158
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_S_08
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 152
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0091635e8574c73b5ef735b52b8f73f
+      internalID: 21300160
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_S_09
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 152
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a55196346814fdf90e54f063275d4b6
+      internalID: 21300162
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_S_10
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 152
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 449616a8f992471e977b47d55dced528
+      internalID: 21300164
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_S_11
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 152
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca924d2fda3e41b89682a6fe43f5869d
+      internalID: 21300166
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_SE_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1570f3e6539f4446b2ba0da638729234
+      internalID: 21300168
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_SE_01
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 0
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 442b0f250ace4f99af2bc2aa3e5c8401
+      internalID: 21300170
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_SE_02
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 0
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28cb8ba92f614b1e8e06a30c8bb2ba34
+      internalID: 21300172
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_SE_03
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 0
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 169bdd0fc3da4ecda18589a59234118b
+      internalID: 21300174
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_SE_04
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 0
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9b0fe11db514de5b13afb6168ceac0a
+      internalID: 21300176
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_SE_05
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 0
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 113c85c00a4149429a412a1d6c6618c2
+      internalID: 21300178
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_SE_06
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 0
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68b04dc99b364918b93be3acad1a7741
+      internalID: 21300180
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_SE_07
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 0
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90910484bce344dda6f4d590d2a1d951
+      internalID: 21300182
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_SE_08
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 0
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cf2b14c9cfd4a919f9e17bf4bfb7fc1
+      internalID: 21300184
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_SE_09
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 0
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f02a27e0ddbf45819aa69d8288a97a1f
+      internalID: 21300186
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_SE_10
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 0
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ed6d2e5668c48b798d6ff650bbc3732
+      internalID: 21300188
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DH_RedHoodUp_Walk152_SE_11
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 0
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6fa5e79b9344370931b76566c6e1b9e
+      internalID: 21300190
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 4dd2332b1ea54a8383cecbd714463a3f
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      DH_RedHoodUp_Walk152_E_00: 21300000
+      DH_RedHoodUp_Walk152_E_01: 21300002
+      DH_RedHoodUp_Walk152_E_02: 21300004
+      DH_RedHoodUp_Walk152_E_03: 21300006
+      DH_RedHoodUp_Walk152_E_04: 21300008
+      DH_RedHoodUp_Walk152_E_05: 21300010
+      DH_RedHoodUp_Walk152_E_06: 21300012
+      DH_RedHoodUp_Walk152_E_07: 21300014
+      DH_RedHoodUp_Walk152_E_08: 21300016
+      DH_RedHoodUp_Walk152_E_09: 21300018
+      DH_RedHoodUp_Walk152_E_10: 21300020
+      DH_RedHoodUp_Walk152_E_11: 21300022
+      DH_RedHoodUp_Walk152_NE_00: 21300024
+      DH_RedHoodUp_Walk152_NE_01: 21300026
+      DH_RedHoodUp_Walk152_NE_02: 21300028
+      DH_RedHoodUp_Walk152_NE_03: 21300030
+      DH_RedHoodUp_Walk152_NE_04: 21300032
+      DH_RedHoodUp_Walk152_NE_05: 21300034
+      DH_RedHoodUp_Walk152_NE_06: 21300036
+      DH_RedHoodUp_Walk152_NE_07: 21300038
+      DH_RedHoodUp_Walk152_NE_08: 21300040
+      DH_RedHoodUp_Walk152_NE_09: 21300042
+      DH_RedHoodUp_Walk152_NE_10: 21300044
+      DH_RedHoodUp_Walk152_NE_11: 21300046
+      DH_RedHoodUp_Walk152_N_00: 21300048
+      DH_RedHoodUp_Walk152_N_01: 21300050
+      DH_RedHoodUp_Walk152_N_02: 21300052
+      DH_RedHoodUp_Walk152_N_03: 21300054
+      DH_RedHoodUp_Walk152_N_04: 21300056
+      DH_RedHoodUp_Walk152_N_05: 21300058
+      DH_RedHoodUp_Walk152_N_06: 21300060
+      DH_RedHoodUp_Walk152_N_07: 21300062
+      DH_RedHoodUp_Walk152_N_08: 21300064
+      DH_RedHoodUp_Walk152_N_09: 21300066
+      DH_RedHoodUp_Walk152_N_10: 21300068
+      DH_RedHoodUp_Walk152_N_11: 21300070
+      DH_RedHoodUp_Walk152_NW_00: 21300072
+      DH_RedHoodUp_Walk152_NW_01: 21300074
+      DH_RedHoodUp_Walk152_NW_02: 21300076
+      DH_RedHoodUp_Walk152_NW_03: 21300078
+      DH_RedHoodUp_Walk152_NW_04: 21300080
+      DH_RedHoodUp_Walk152_NW_05: 21300082
+      DH_RedHoodUp_Walk152_NW_06: 21300084
+      DH_RedHoodUp_Walk152_NW_07: 21300086
+      DH_RedHoodUp_Walk152_NW_08: 21300088
+      DH_RedHoodUp_Walk152_NW_09: 21300090
+      DH_RedHoodUp_Walk152_NW_10: 21300092
+      DH_RedHoodUp_Walk152_NW_11: 21300094
+      DH_RedHoodUp_Walk152_W_00: 21300096
+      DH_RedHoodUp_Walk152_W_01: 21300098
+      DH_RedHoodUp_Walk152_W_02: 21300100
+      DH_RedHoodUp_Walk152_W_03: 21300102
+      DH_RedHoodUp_Walk152_W_04: 21300104
+      DH_RedHoodUp_Walk152_W_05: 21300106
+      DH_RedHoodUp_Walk152_W_06: 21300108
+      DH_RedHoodUp_Walk152_W_07: 21300110
+      DH_RedHoodUp_Walk152_W_08: 21300112
+      DH_RedHoodUp_Walk152_W_09: 21300114
+      DH_RedHoodUp_Walk152_W_10: 21300116
+      DH_RedHoodUp_Walk152_W_11: 21300118
+      DH_RedHoodUp_Walk152_SW_00: 21300120
+      DH_RedHoodUp_Walk152_SW_01: 21300122
+      DH_RedHoodUp_Walk152_SW_02: 21300124
+      DH_RedHoodUp_Walk152_SW_03: 21300126
+      DH_RedHoodUp_Walk152_SW_04: 21300128
+      DH_RedHoodUp_Walk152_SW_05: 21300130
+      DH_RedHoodUp_Walk152_SW_06: 21300132
+      DH_RedHoodUp_Walk152_SW_07: 21300134
+      DH_RedHoodUp_Walk152_SW_08: 21300136
+      DH_RedHoodUp_Walk152_SW_09: 21300138
+      DH_RedHoodUp_Walk152_SW_10: 21300140
+      DH_RedHoodUp_Walk152_SW_11: 21300142
+      DH_RedHoodUp_Walk152_S_00: 21300144
+      DH_RedHoodUp_Walk152_S_01: 21300146
+      DH_RedHoodUp_Walk152_S_02: 21300148
+      DH_RedHoodUp_Walk152_S_03: 21300150
+      DH_RedHoodUp_Walk152_S_04: 21300152
+      DH_RedHoodUp_Walk152_S_05: 21300154
+      DH_RedHoodUp_Walk152_S_06: 21300156
+      DH_RedHoodUp_Walk152_S_07: 21300158
+      DH_RedHoodUp_Walk152_S_08: 21300160
+      DH_RedHoodUp_Walk152_S_09: 21300162
+      DH_RedHoodUp_Walk152_S_10: 21300164
+      DH_RedHoodUp_Walk152_S_11: 21300166
+      DH_RedHoodUp_Walk152_SE_00: 21300168
+      DH_RedHoodUp_Walk152_SE_01: 21300170
+      DH_RedHoodUp_Walk152_SE_02: 21300172
+      DH_RedHoodUp_Walk152_SE_03: 21300174
+      DH_RedHoodUp_Walk152_SE_04: 21300176
+      DH_RedHoodUp_Walk152_SE_05: 21300178
+      DH_RedHoodUp_Walk152_SE_06: 21300180
+      DH_RedHoodUp_Walk152_SE_07: 21300182
+      DH_RedHoodUp_Walk152_SE_08: 21300184
+      DH_RedHoodUp_Walk152_SE_09: 21300186
+      DH_RedHoodUp_Walk152_SE_10: 21300188
+      DH_RedHoodUp_Walk152_SE_11: 21300190
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

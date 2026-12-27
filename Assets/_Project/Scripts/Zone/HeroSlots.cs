@@ -43,17 +43,22 @@ namespace DongHwa.Zone
         // 성공하면 true, next에 바뀔 주인공(null = 기본 캐릭터로 돌아감)을 넣고,
         // 지금 주인공(current)에게는 "now + 20초"까지 다시 못 고르는 쿨타임을 건다.
         // 실패(빈 슬롯, 고른 주인공이 아직 쿨타임 중)하면 false이고 아무것도 바뀌지 않는다.
-        public bool TrySelect(int slot, CharacterData current, float now, out CharacterData next)
+        public bool TrySelect(int slot, CharacterData current, float now, out CharacterData next, bool freeSwap=false)
         {
             next = null;
             if (slot < 0 || slot >= heroes.Count) return false;
             var hero = heroes[slot];
             if (hero != current)
             {
-                if (Remaining(hero, now) > 0) return false;
+                if (!freeSwap && Remaining(hero, now) > 0) return false;
                 next = hero;
             }
-            if (current) readyAt[current] = now + RepickCooldown;
+            if (freeSwap)
+            {
+                readyAt.Remove(hero);
+                if (current) readyAt.Remove(current);
+            }
+            else if (current) readyAt[current] = now + RepickCooldown;
             return true;
         }
     }

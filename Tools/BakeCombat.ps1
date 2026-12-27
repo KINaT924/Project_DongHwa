@@ -1,9 +1,81 @@
-# Rebuild the articulated game animation from the project's idle sprites.
+# Bake the directional art and frame table as one set. Use PowerShell 7.
+# Optional staging folder lets artists preview the same export before Unity imports it.
+param(
+    [string]$ArtRoot = "$PSScriptRoot/../Assets/_Project/Art",
+    [string]$OutputDirectory = "$ArtRoot/Flash",
+    [string]$TraceDirectory = "",
+    [ValidateRange(0,2)][int]$Style=0,
+    [switch]$Awakened,
+    [switch]$Gilded
+)
+$ErrorActionPreference='Stop'
+if($Gilded -and !$PSBoundParameters.ContainsKey('OutputDirectory')){
+    $OutputDirectory="$ArtRoot/../Resources/BrambleSteel"
+}
+elseif($Awakened -and !$PSBoundParameters.ContainsKey('OutputDirectory')){
+    $OutputDirectory="$ArtRoot/../Resources/Gloam"
+}
+elseif($Style -gt 0 -and !$PSBoundParameters.ContainsKey("OutputDirectory")){
+    $OutputDirectory="$ArtRoot/../Resources/"+@("","Rapier","Twins")[$Style]
+}
 Add-Type -AssemblyName System.Drawing
 $source=@'
 using System;
+using System.IO;
 using System.Drawing;
+using System.Drawing.Imaging;
+using System.Runtime.InteropServices;
 using static System.Math;
+<<<<<<< HEAD
+namespace DongHwa.Tools.Combat
+{
+public static partial class CombatRig
+{
+    // Frame records are eight bytes: x, y (16 bits each), then width, height
+    // and the pivot measured from the bottom-left. Keep transparent gutters.
+    sealed class Frame
+    {
+        public int x,y,w,h,px,py;
+        readonly int[] pixels;
+        public Frame(){
+            if(finish!=0)CropSteel();
+            w=right-left+1; h=bottom-top+1;
+            px=Origin-left; py=bottom-Origin+1;
+            if(w>255 || h>255 || px>255 || py>255)
+                throw new InvalidOperationException($"Frame {w}x{h} at pivot ({px},{py})");
+            pixels=new int[w*h];
+            for(int row=0;row<h;row++)
+                Array.Copy(tile,(top+row)*Stride+left,pixels,row*w,w);
+        }
+        public void Write(BitmapData page,BinaryWriter writer){
+            writer.Write((ushort)x); writer.Write((ushort)y);
+            writer.Write((byte)w); writer.Write((byte)h);
+            if(finish!=0){writer.Write((short)px);writer.Write((short)py);}
+            else {writer.Write((byte)px); writer.Write((byte)py);}
+            for(int j=0;j<h;j++)
+                Marshal.Copy(pixels,j*w,page.Scan0+(j+y)*page.Stride+x*4,w);
+        }
+    }
+
+    // Sort *only* the packing order. The binary lookup keeps the gameplay
+    // order and permits a tall backswing and a low strike on the same page.
+    static void SavePage(Frame[] frames,int width,string path,BinaryWriter writer){
+        int[] order=new int[frames.Length];
+        for(int i=0;i<order.Length;i++)order[i]=i;
+        Array.Sort(order,(a,b)=> {
+            int d=frames[b].h-frames[a].h;
+            return d!=0 ? d : a-b;
+        });
+        int[] lineY=new int[frames.Length],lineWidth=new int[frames.Length];
+        int lines=0,height=0;
+        foreach(int index in order){
+            var f=frames[index];
+            int j=0;
+            while(j<lines && lineWidth[j]+f.w+2>width)j++;
+            if(j==lines){
+                lineY[lines++]=height;
+                height+=f.h+2;
+=======
 public class CombatRig {
     struct V {
         public double x,y;
@@ -188,21 +260,28 @@ public class CombatRig {
                 boot=right*(k*4*side)+walk*(k*spread)+up*(k==1?1:2);
                 boot+=up*(liftOff*(k>0?13:8)+(k<0?strike*3:load*3));
                 if(step==4)boot+=right*(k*Sin(twist)*4);
+>>>>>>> 619de1137a812a3782045e65a7f54af7f3d93b36
             }
-            if(cut && step==1 && k<0)boot+=up*(snap*4)-walk*(drive*5);
-            if(cut && k>0)boot+=walk*(finish*3)+up*(Sin(PI*snap)*3);
-            if(dodge){
-                boot+=up*(k>0?flight*6:flight*4+drive*4);
-                boot+=walk*(k>0?plant*5-drive*3:-drive*3-plant*2);
-            }
-            V joint=knee+right*(k*3*side)+walk*(3+Max(0,k*span*.68));
-            Line(hip,joint,3,ink);Line(joint,boot+up*3,2.7,ink);
-            Line(joint,boot+up*4,1.6,red?C(0x62404a):skin);
-            Line(boot+up*6,boot,2.5,ink); Line(boot,boot+walk*3,1.8,ink);
-            Line(boot+up*6,boot,1.4,C(0x754937));
-            Line(boot+up*5-right,boot+up*5+right,.8,gold);
-            Line(boot,boot+walk*3,.85,C(0xa36c4a));
+            f.x=lineWidth[j]+1;
+            f.y=lineY[j]+1;
+            lineWidth[j]+=f.w+2;
         }
+<<<<<<< HEAD
+        height=(height+3)/4*4;
+        if(height>4096)throw new InvalidOperationException($"{path} too tall ({height})");
+        using var sheet=new Bitmap(width,height,PixelFormat.Format32bppArgb);
+        var locked=sheet.LockBits(new Rectangle(0,0,width,height),ImageLockMode.WriteOnly,sheet.PixelFormat);
+        try { foreach(var f in frames)f.Write(locked,writer); }
+        finally { sheet.UnlockBits(locked); }
+        sheet.Save(path,ImageFormat.Png);
+    }
+
+    static void BakeClip(Frame[] dst,int start,int row,Clip clip,int count){
+        for(int i=0;i<count;i++){
+            Clear();
+            Pose(row,clip,i);
+            dst[start+i]=new Frame();
+=======
         V rest=shoulder+right*(-side*(2+5*Abs(front.y)))-up*13;
         if(red)rest=shoulder+right*(-side*(4+1.65*Abs(front.y)))-up*10;
         V hand=rest*(1-ready)+(shoulder+front*(guard?10:8+drive*10-coil*4)+blade*(red?6:4)-up*2)*ready;
@@ -324,10 +403,33 @@ public class CombatRig {
                     last=q;
                 }
             }
+>>>>>>> 619de1137a812a3782045e65a7f54af7f3d93b36
         }
     }
-    public static void Bake(string root){
+
+    static int style;
+    public static void Bake(string art,string output,string traceDirectory,int weapon){
+        style=weapon;
         string[] names={"E","NE","N","NW","W","SW","S","SE"};
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+        using var bytes=new MemoryStream();
+        using var writer=new BinaryWriter(bytes);
+        parts=new Pixel152Parts(art);
+        if(style==0) for(int i=0;i<8;i++){
+            var f=new Frame[117];
+            BakeClip(f, 0,i,Clip.Lunge,20);
+            BakeClip(f,20,i,Clip.Kick,26);
+            BakeClip(f,46,i,Clip.Stab,22);
+            BakeClip(f,68,i,Clip.Crescent,28);
+            BakeClip(f,96,i,Clip.Dodge,12);
+            BakeClip(f,108,i,Clip.Landing,3);
+            // These six cells in the original effect sheet contain only the
+            // impact sparks. Their display density stays at the original PPU.
+            using(var old=new Bitmap(Path.Combine(art,"HeroCombat","Dagger_"+names[i]+".png"))){
+=======
+>>>>>>> Stashed changes
         using var writer=new System.IO.BinaryWriter(System.IO.File.Create(root+"/Flash/CombatFrames.bytes"));
         layout=writer;
         stride=new Bitmap(root+"/../Resources/HeroStride.png");
@@ -351,28 +453,73 @@ public class CombatRig {
             }
             // Impact sprites are shared per page.
             using(var old=new Bitmap(root+"/HeroCombat/Dagger_"+names[i]+".png"))
+>>>>>>> 619de1137a812a3782045e65a7f54af7f3d93b36
                 for(int k=104;k<110;k++){
                     Clear();
-                    for(int y=0;y<160;y++)for(int x=0;x<160;x++)
-                        Put(new V(x-80,y-80),old.GetPixel(k%10*160+x,k/10*160+y));
-                    Pack();
+                    for(int y=0;y<160;y++)for(int x=0;x<160;x++){
+                        var c=old.GetPixel(k%10*160+x,k/10*160+y);
+                        if(c.A>0)Put(R((x-80)*.75),R((y-80)*.75),c.ToArgb());
+                    }
+                    f[111+k-104]=new Frame();
                 }
-            SavePage(root+"/Flash/Dagger_"+names[i]+".png");
+            }
+            SavePage(f,1600,Path.Combine(output,"Dagger_"+names[i]+".png"),writer);
         }
-        stride.Dispose();
-        stride=new Bitmap(root+"/../Resources/HoodStride.png");
-        sheet=new Bitmap(1920,4096);
-        for(int i=0;i<32;i++)for(int k=0;k<24;k++){
-            Clear();
-            Pose(i,k<16?2:6,k,16,8,true);
-            Pack();
+        for(int hood=0;hood<2;hood++){
+            if(hood==1)parts=new Pixel152Parts(art,true);
+            var f=new Frame[8*96];
+            for(int i=0;i<8;i++){
+                int first=i*96;
+                BakeClip(f,first,   i,Clip.Cleave,20);
+                BakeClip(f,first+20,i,Clip.Rise,22);
+                BakeClip(f,first+42,i,Clip.Breaker,28);
+                BakeClip(f,first+70,i,Clip.Parry,8);
+                BakeClip(f,first+78,i,Clip.Charge,18);
+            }
+            SavePage(f,4096,Path.Combine(output,hood==0?"Crimson.png":"CrimsonDown.png"),writer);
         }
+<<<<<<< Updated upstream
         SavePage(root+"/Flash/Crimson.png");
         stride.Dispose();
     }
 }
 '@
+=======
+<<<<<<< HEAD
+        writer.Flush();
+        File.WriteAllBytes(Path.Combine(output,"CombatFrames.bytes"),bytes.ToArray());
+        using var trail=new BinaryWriter(File.Create(Path.Combine(traceDirectory,"CrimsonTips.bytes")));
+        foreach(short value in swordTrace)trail.Write(value);
+    }
+}
+'@
+foreach($file in 'Pixel152Parts.cs','CombatPoses.cs','CombatInk.cs','ForgePoses.cs','GildedSteel.cs'){
+    $source += "`n" + [IO.File]::ReadAllText("$PSScriptRoot/$file")
+}
+Add-Type -ReferencedAssemblies 'System.Collections','System.Drawing.Common','System.Drawing.Primitives','System.Private.Windows.Core','System.Private.Windows.GdiPlus' -TypeDefinition ($source + "`n}")
+[void][IO.Directory]::CreateDirectory([IO.Path]::GetFullPath($OutputDirectory))
+if($Gilded){
+    [DongHwa.Tools.Combat.CombatRig]::BakeBlades([IO.Path]::GetFullPath($ArtRoot),[IO.Path]::GetFullPath($OutputDirectory))
+    return
+}
+if($Awakened){
+    [DongHwa.Tools.Combat.CombatRig]::BakeSeals([IO.Path]::GetFullPath($ArtRoot),[IO.Path]::GetFullPath($OutputDirectory))
+    return
+}
+if (-not $TraceDirectory) {
+    $TraceDirectory=if([IO.Path]::GetFullPath($OutputDirectory) -eq [IO.Path]::GetFullPath("$ArtRoot/Flash")){"$ArtRoot/../Resources"}else{$OutputDirectory}
+}
+[void][IO.Directory]::CreateDirectory([IO.Path]::GetFullPath($TraceDirectory))
+[DongHwa.Tools.Combat.CombatRig]::Bake([IO.Path]::GetFullPath($ArtRoot),[IO.Path]::GetFullPath($OutputDirectory),[IO.Path]::GetFullPath($TraceDirectory),$Style)
+=======
+        SavePage(root+"/Flash/Crimson.png");
+        stride.Dispose();
+    }
+}
+'@
+>>>>>>> Stashed changes
 Add-Type -ReferencedAssemblies 'System.Drawing.Common','System.Drawing.Primitives','System.Private.Windows.Core','System.Private.Windows.GdiPlus' -TypeDefinition ($source + [IO.File]::ReadAllText("$PSScriptRoot/Costume.cs"))
 $root=(Resolve-Path "$PSScriptRoot/../Assets/_Project/Art").Path
 New-Item -ItemType Directory -Force "$root/Flash" | Out-Null
 [CombatRig]::Bake($root)
+>>>>>>> 619de1137a812a3782045e65a7f54af7f3d93b36

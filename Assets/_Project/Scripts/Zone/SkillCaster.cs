@@ -11,11 +11,15 @@ namespace DongHwa.Zone
         // 스킬 s를 발동한다.
         // origin: 시전자 발밑 위치, facing: 바라보는 방향(길이 1), power: 플레이어 기본 공격력.
         // 피해 = power × s.damageMultiplier.
-        public void Cast(SkillData s, Vector2 origin, Vector2 facing, float power, bool forest)
+        public void Cast(SkillData s, Vector2 origin, Vector2 facing, float power, bool forest, int tier = 1)
         {
-            float damage = power * s.damageMultiplier;
+            float damage = power * (s.shape == SkillData.Shape.Greatsword ? s.MultiplierAt(tier) : s.damageMultiplier);
             switch (s.shape)
             {
+                case SkillData.Shape.Greatsword:
+                    StrikeLane(s, origin, facing, power, forest, tier);
+                    break;
+
                 case SkillData.Shape.Cone:
                     // 부채꼴 판정: 거리 ≤ range 이고, 몬스터 방향과 facing 사이 각도 ≤ arc / 2.
                     // 각도 비교는 내적으로 한다: cos(사잇각) = dot(몬스터 방향, facing) ≥ cos(arc / 2).
@@ -62,6 +66,71 @@ namespace DongHwa.Zone
             }
         }
 
+        // The telegraph, impact art and the physical area share the same tier dimensions.
+        internal static (float length,float halfWidth) ChargeSize(SkillData skill,int tier,CampField field)
+        {
+            if(field?.Woods!=true) return (skill.RangeAt(tier),skill.RadiusAt(tier));
+            return (skill.RangeAt(tier)+.4f+.2f*tier,skill.RadiusAt(tier)+.25f+.10f*tier);
+        }
+
+        // The camp shows which feet are inside the visible strip at this moment.
+        public static bool InStrikeLane(Vector2 origin, Vector2 facing, float length, float halfWidth,
+            Vector2 point, CampField field)
+        {
+            Vector2 offset = point - origin;
+            float along = Vector2.Dot(offset, facing);
+            return along >= 0 && along <= length && Mathf.Abs(Vector2.Dot(offset, Vector2.Perpendicular(facing))) <= halfWidth &&
+                   (field == null || field.Clear(origin, point));
+        }
+
+        public int StrikeLane(SkillData s, Vector2 origin, Vector2 facing, float power, bool forest,
+            int tier, bool thorn = false, CampField field = null) =>
+            Strike(new ChargePattern(s,origin,facing,tier,field),s,power,forest,thorn,field);
+
+        internal int Strike(ChargePattern cut,SkillData s,float power,bool forest,bool thorn,CampField field,
+            System.Collections.Generic.HashSet<Enemy> alreadyHit=null,bool breakProps=true)
+        {
+            int count = 0;
+            int tier=cut.Tier;
+            bool InRange(Vector2 point) => cut.Contains(point,field) &&
+                (!forest || ForestRoutes.Clear(cut.Origin,point));
+
+            float damage = power * cut.Damage;
+            if (thorn && tier == 2)
+            {
+                // Check before the first contact removes a target from Enemy.Alive.
+                int caught = 0;
+                foreach (var target in Enemy.Alive)
+                    if (InRange(target.transform.position) && ++caught == 2)
+                    {
+                        damage += 8;
+                        break;
+                    }
+            }
+            for (int i = Enemy.Alive.Count - 1; i >= 0; --i)
+            {
+                var enemy = Enemy.Alive[i];
+                Vector2 point = enemy.transform.position;
+                if (!InRange(point) || alreadyHit!=null && !alreadyHit.Add(enemy)) continue;
+                var facing=cut.Push(point);
+                if (field?.Woods==true) feedback?.WoodsContact(point,facing,facing,0,3,count);
+                else feedback?.SlamImpact(point, facing, tier);
+                if(count==0 && Source) Source.RecordContact(point);
+                float signature=Source ? Source.BladeContact(enemy,facing,true,tier>=2?3:2) : 1;
+                Hit(enemy, damage*(Source?Source.TargetFactor(enemy):1)*signature, facing, s.stun);
+                enemy.Recoil(facing, 5f + tier * 2, .16f + .06f * tier);
+                if (field != null && !enemy.King) enemy.CampImpact(facing, 3, Player.CampSlamPause(tier,field));
+                count++;
+            }
+            if (breakProps && field!=null)
+            {
+                bool ring=cut.Kind==RSkillKind.Ring;
+                field.Strike(cut.Origin,cut.First,cut.Length,ring ? 360 : cut.HalfWidth*2,!ring,
+                    power*cut.Damage,3,byPlayer:true,secondary:cut.Second);
+            }
+            return count;
+        }
+
         // 몬스터 e에게 피해를 주고(dir 방향으로 넉백), 살아남았으면 stun초 기절시킨다.
         public static void Hit(Enemy e, float damage, Vector2 dir, float stun)
         {
@@ -76,8 +145,14 @@ namespace DongHwa.Zone
         readonly UnityEngine.Pool.ObjectPool<SkillEffect> pool;
         readonly Transform root;
 
-        public SkillCaster()
+        readonly CombatFx feedback;
+
+        internal Player Source;
+        public SkillCaster() : this(null) { }
+
+        internal SkillCaster(CombatFx feedback)
         {
+            this.feedback = feedback;
             root=new GameObject("Skill Pool").transform;
             pool=new UnityEngine.Pool.ObjectPool<SkillEffect>(Create, null,
                 fx=>fx.gameObject.SetActive(false), fx=>Object.Destroy(fx.gameObject), true, 8, 32);

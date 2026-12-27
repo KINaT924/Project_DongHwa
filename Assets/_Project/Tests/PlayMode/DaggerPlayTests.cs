@@ -9,6 +9,59 @@ using UnityEngine.TestTools;
 
 public class DaggerPlayTests
 {
+    [TestCase(false, false, "Heroine")]
+    [TestCase(true, true, "RedHoodDown")]
+    [TestCase(true, false, "RedHoodUp")]
+    public void Stride_JitterAtBoundaryKeepsEyesStable(bool hood, bool lowered, string form)
+    {
+        var body=new GameObject("Stride check").AddComponent<SpriteRenderer>();
+        var view=new DongHwa.Common.StrideView(body,hood) { HoodDown = lowered };
+        int Look(float degrees)
+        {
+            float a=degrees*Mathf.Deg2Rad;
+            view.Draw(new Vector2(Mathf.Cos(a),Mathf.Sin(a)),Vector2.zero,.1f);
+            return view.Row;
+        }
+        try
+        {
+            Assert.AreEqual(0,Look(0));
+            Assert.AreEqual(0,Look(24));
+            Assert.AreEqual(1,Look(26));
+            Assert.AreEqual(1,Look(21));
+            Assert.AreEqual(0,Look(19));
+            Assert.AreEqual(0,Look(-24));
+            Assert.AreEqual(7,Look(-26));
+            Assert.AreEqual(7,Look(-21));
+            Assert.AreEqual(0,Look(-19));
+            Assert.AreEqual(64,body.sprite.pixelsPerUnit/(hood?1f:1.3f),.001f);
+            Assert.AreEqual(0, body.transform.childCount, "boots are integrated into the pose");
+            view.ActionPose(Vector2.up,1);
+            Assert.AreEqual(2, view.Row);
+
+            string[] directions = { "E", "NE", "N", "NW", "W", "SW", "S", "SE" };
+            for (int row = 0; row < directions.Length; row++)
+            {
+                float angle = row * Mathf.PI / 4;
+                var look = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+                view.Reset(look);
+                for (int step = 0; step < 12; step++)
+                {
+                    float distance = 1.3f / 12 * (step == 0 ? .5f : 1f);
+                    view.Draw(look, look * distance, 1f / 60);
+                    Assert.AreEqual($"DH_{form}_Walk152_{directions[row]}_{step:00}", body.sprite.name);
+                    Assert.IsFalse(body.flipX);
+                }
+                view.Draw(look, Vector2.zero, 1f / 60);
+                Assert.AreEqual($"{form}_Idle152_{directions[row]}", body.sprite.name);
+            }
+        }
+        finally
+        {
+            view.Dispose();
+            Object.Destroy(body.gameObject);
+        }
+    }
+
     [UnityTest]
     public IEnumerator Run_AimIsIndependentOfStrafeAttackAndDodge()
     {
@@ -29,6 +82,7 @@ public class DaggerPlayTests
             yield return SceneManager.LoadSceneAsync("Run");
             yield return new WaitForSeconds(.8f);
             var player = Object.FindFirstObjectByType<Player>();
+            Assert.IsTrue(player.SelectSlot(0,true));
             var start = player.transform.position;
             Vector2 Center() => Camera.main.WorldToScreenPoint(player.transform.position + Vector3.up*.6f);
             var aim = Center()+Vector2.left*120;
@@ -65,35 +119,37 @@ public class DaggerPlayTests
             yield return null;
             yield return null;
             Assert.Greater(player.Facing.x,.99f,"cursor crossing the pivot");
-            // A diagonal halfway between the old E and NE frames must stay at 22.5°.
-            float yaw=Mathf.PI/8;
+            // The actual aim stays at 15° even though the pose still looks east.
+            float yaw=Mathf.PI/12;
             var diagonal=new GamepadState {rightStick=new Vector2(Mathf.Cos(yaw),Mathf.Sin(yaw))};
             InputSystem.QueueStateEvent(pad,diagonal);
             yield return new WaitForSeconds(.16f);
-            Assert.AreEqual(2,player.VisualHeading);
+            Assert.AreEqual(Mathf.Sin(yaw),player.Facing.y,.01f);
+            Assert.AreEqual(0,player.VisualHeading);
             InputSystem.QueueStateEvent(pad,diagonal.WithButton(GamepadButton.West));
             yield return null;
             InputSystem.QueueStateEvent(pad,new GamepadState());
             yield return new WaitForSeconds(.09f);
             Assert.AreEqual(Player.ActionState.Combo,player.State);
-            Assert.AreEqual(2,player.VisualHeading);
+            Assert.AreEqual(0,player.VisualHeading);
             var sprite=player.transform.Find("Body").GetComponent<SpriteRenderer>().sprite;
             Assert.AreEqual("Dagger_E",sprite.texture.name);
-            Assert.That(int.Parse(sprite.name.Split('_')[2]),Is.InRange(2*96,3*96-1));
+            Assert.AreEqual(83.2f,sprite.pixelsPerUnit,.001f);
+            Assert.That(int.Parse(sprite.name.Split('_')[2]),Is.InRange(0,19));
             yield return new WaitForSeconds(.25f);
-            Assert.AreEqual(2,player.VisualHeading);
+            Assert.AreEqual(0,player.VisualHeading);
 
-            // Dodge at 157.5°, tap attack once, then aim right before landing.
+            // Face northwest and retreat southeast, tap attack once, then aim right before landing.
             player.CancelActions();
-            var evade=new GamepadState {leftStick=new Vector2(-Mathf.Cos(yaw),Mathf.Sin(yaw)),rightStick=Vector2.down};
+            var evade=new GamepadState {leftStick=Vector2.up,rightStick=new Vector2(-1,1).normalized};
             InputSystem.QueueStateEvent(pad,evade.WithButton(GamepadButton.East));
             for(int i=0;i<7;i++) yield return null;
             Assert.AreEqual(Player.ActionState.Dodge,player.State);
-            Assert.AreEqual(14,player.VisualHeading);
+            Assert.AreEqual(3,player.VisualHeading);
             var dodgePose=player.transform.Find("Body").GetComponent<SpriteRenderer>().sprite;
             Assert.AreEqual("Dagger_NW",dodgePose.texture.name);
-            int localIndex=int.Parse(dodgePose.name.Split('_')[2])-3*(4*111+6);
-            Assert.That(localIndex,Is.InRange(384+2*12,384+3*12-1));
+            int localIndex=int.Parse(dodgePose.name.Split('_')[2])-3*117;
+            Assert.That(localIndex,Is.InRange(96,107));
             InputSystem.QueueStateEvent(pad,new GamepadState {rightStick=Vector2.down}.WithButton(GamepadButton.West));
             yield return null;
             InputSystem.QueueStateEvent(pad,new GamepadState {rightStick=Vector2.right});
@@ -101,7 +157,7 @@ public class DaggerPlayTests
             Assert.AreEqual(Player.ActionState.Combo,player.State,"no idle frame on landing");
             for(int i=0;i<6;i++) yield return null;
             Assert.AreEqual(0,player.VisualHeading,"use the latest aim");
-            yield return new WaitForSeconds(.18f);
+            yield return new WaitForSeconds(.23f);
             Assert.AreEqual(Player.ActionState.Free,player.State,"one tap must not queue another strike");
         }
         finally
@@ -136,8 +192,6 @@ public class DaggerPlayTests
             var player = Object.FindFirstObjectByType<Player>();
             Assert.IsNotNull(player);
             var body = player.transform.Find("Body").GetComponent<SpriteRenderer>();
-            yield return new WaitForSeconds(1);
-            Assert.IsNotEmpty(Enemy.Alive);
             void Point(Vector2 dir, int button=-1)
             {
                 var center=(Vector2)Camera.main.WorldToScreenPoint(player.transform.position+Vector3.up*.6f);
@@ -146,37 +200,71 @@ public class DaggerPlayTests
                 InputSystem.QueueStateEvent(mouse,m);
             }
 
+            IEnumerator CheckHoodAttack(bool lowered)
+            {
+                Assert.IsTrue(player.Transformed);
+                Assert.AreEqual(lowered, player.HoodDown);
+                Assert.AreEqual(lowered ? "DH_RedHoodDown_Idle152" : "DH_RedHoodUp_Idle152", body.sprite.texture.name);
+                Assert.AreEqual(Vector3.one, body.transform.localScale);
+                Point(Vector2.right, 0);
+                yield return null;
+                yield return null;
+                Assert.AreEqual(Player.ActionState.Windup, player.State);
+                Assert.AreEqual(lowered ? "CrimsonDown" : "Crimson", body.sprite.texture.name);
+                Assert.AreEqual(64f, body.sprite.pixelsPerUnit);
+                int first = 8 * 117 + (lowered ? 8 * 96 : 0) + player.VisualHeading * 96;
+                Assert.That(int.Parse(body.sprite.name.Split('_')[1]), Is.InRange(first, first + 8));
+                Point(Vector2.right);
+                yield return null;
+            }
+
+            yield return CheckHoodAttack(true);
+            player.transform.position = ZoneRun.CottageExit;
+            yield return null;
+            yield return null;
+            yield return CheckHoodAttack(false);
+            player.ResetRun();
+            yield return new WaitForSeconds(1);
+            Assert.IsNotEmpty(Enemy.Alive);
+
             // 고정 표적 하나로 각 타격이 한 번씩만 적용되는지 확인한다.
+            Enemy.Alive[0].enabled=false;
+            Enemy.Alive[0].transform.position=new Vector2(-7,3);
             var target = Object.Instantiate(Enemy.Alive[0]);
             target.enabled = false;
             target.Init(player, 100, 0);
             var start = player.transform.position;
             target.transform.position = start + Vector3.right * 1.55f;
             Point(Vector2.right,0);
+            const int slash = 13; // The forest scales only the heroine's three basic hits.
             int hits = 0;
-            for (int frame = 0; frame < 150 && hits < 5; frame++)
+            for (int frame = 0; frame < 150 && hits < 3; frame++)
             {
                 yield return null;
-                if (target.Hp >= 100 - 10 * hits) continue;
+                if (target.Hp >= 100 - slash * hits) continue;
                 hits++;
-                Assert.AreEqual(100 - 10 * hits, target.Hp);
-                Assert.AreEqual(hits==1 ? "Dagger_E" : "Dagger_W", body.sprite.texture.name);
-                Assert.AreEqual(2.75f,player.transform.position.x-start.x,.001f);
-                if(hits<5) Point(Vector2.right,0); // keep aiming away from the enemy
+                Assert.AreEqual(100 - slash * hits, target.Hp);
+                Assert.AreEqual("Dagger_E", body.sprite.texture.name);
+                Assert.AreEqual(.77f,player.transform.position.x-start.x,.001f);
+                if(hits<3) Point(Vector2.right,0);
             }
-            Assert.AreEqual(5, hits, $"pos={player.transform.position} frame={body.sprite.texture.name} target={target.transform.position} pressed={mouse.leftButton.isPressed}");
-            Assert.AreEqual(2.75f, player.transform.position.x - start.x, 0.001f);
+            Assert.AreEqual(3, hits, $"pos={player.transform.position} frame={body.sprite.texture.name} target={target.transform.position} pressed={mouse.leftButton.isPressed}");
+            Assert.AreEqual(.77f, player.transform.position.x - start.x, 0.001f);
 
-            Point(Vector2.left,1);
+            Point(Vector2.right,1);
             yield return null;
             yield return null;
             Assert.Less(body.color.a, 1);
-            Point(new Vector2(-1,1));
-            yield return new WaitForSeconds(0.3f);
-            Assert.AreEqual(-.25f, player.transform.position.x - start.x, 0.001f);
-            Assert.AreEqual("HeroStride",body.sprite.texture.name);
-            Assert.AreEqual(12,player.VisualHeading);
-            Assert.AreEqual(50, target.Hp);
+            // Track the moving pivot through the retreat.
+            for(int i=0;i<18;i++)
+            {
+                Point(new Vector2(-1,1));
+                yield return null;
+            }
+            Assert.AreEqual(-2.23f, player.transform.position.x - start.x, 0.001f);
+            Assert.AreEqual("Heroine_Idle152_NW",body.sprite.name);
+            Assert.AreEqual(3,player.VisualHeading);
+            Assert.AreEqual(100 - 3 * slash, target.Hp);
 
             // 대각선으로 한 번만 입력한 뒤 도중에 변신하면 예약이나 단검 그림이 남지 않는다.
             Point(new Vector2(-1,1),0);
@@ -196,23 +284,25 @@ public class DaggerPlayTests
             yield return null;
             yield return null;
             Point(new Vector2(-1,1));
-            Assert.AreEqual(40, target.Hp);
+            Assert.AreEqual(100 - 3 * slash - 10, target.Hp);
             Assert.IsTrue(player.SelectSlot(0));
             yield return new WaitForSeconds(1.1f);
             Assert.IsFalse(player.Transformed);
-            Assert.AreEqual("HeroStride",body.sprite.texture.name);
-            Assert.AreEqual(12,player.VisualHeading);
+            Assert.AreEqual("Heroine_Idle152_NW",body.sprite.name);
+            Assert.AreEqual(3,player.VisualHeading);
             Object.Destroy(taleHero);
-            // 뒤로 걸으면서 마우스로 오른쪽을 겨냥하고 R로 스킬을 쓴다.
+            // 회수 베기는 먼저 베고, 칼을 거두면서 겨눈 방향의 반대로 물러난다.
             var before=player.transform.position;
             Point(Vector2.right);
             InputSystem.QueueStateEvent(keyboard,new KeyboardState(Key.A,Key.R));
             yield return null;
             yield return null;
-            Assert.Less(player.transform.position.x,before.x);
+            Assert.AreEqual(Player.ActionState.Reap,player.State);
             Assert.Greater(player.Facing.x,.95f);
-            Assert.AreEqual("HeroStride",body.sprite.texture.name);
-            yield return new WaitForSeconds(.22f);
+            yield return new WaitForSeconds(.1f); // allow the three intermediate turning poses
+            Assert.AreEqual("Dagger_E",body.sprite.texture.name);
+            yield return new WaitForSeconds(.45f);
+            Assert.Less(player.transform.position.x,before.x-.74f);
             Assert.AreEqual(0,player.VisualHeading);
             Assert.Greater(player.SkillCooldown01(0),0);
             Assert.AreEqual(Player.ActionState.Free,player.State);
@@ -227,11 +317,11 @@ public class DaggerPlayTests
                 Point(new Vector2(Mathf.Cos(angle),Mathf.Sin(angle)));
                 yield return null;
                 int row=player.VisualHeading;
-                Assert.LessOrEqual((row-previous+32)%32,1,"turn skipped a pose");
+                Assert.LessOrEqual((row-previous+8)%8,1,"turn skipped a pose");
                 headings|=1<<row;
                 previous=row;
             }
-            Assert.AreEqual(-1,headings,"expected all 32 poses");
+            Assert.AreEqual(255,headings,"expected all 8 poses");
         }
         finally
         {
@@ -242,127 +332,31 @@ public class DaggerPlayTests
             Object.Destroy(settings);
         }
     }
-    [Test]
-    public void ClearingsConnectWithoutCrossingTrunks()
-    {
-        foreach (var trail in WoodlandMask.Trails)
-        {
-            var p = WoodlandMask.World(trail[0]);
-            foreach (var waypoint in trail)
-            {
-                var end = WoodlandMask.World(waypoint);
-                p = ForestMap.Move(p,end-p);
-                Assert.Less(Vector2.Distance(p,end),.01f,waypoint.ToString());
-            }
-        }
-    }
-
-    [Test]
-    public void TrailAndObstacles()
-    {
-        var points = new Vector2[] {
-            ForestMap.World(306,919),
-            ForestMap.World(312,893),
-            ForestMap.World(332,864),
-            ForestMap.World(381,832),
-            ForestMap.World(391,813),
-            ForestMap.World(383,796),
-            ForestMap.World(346,762),
-            ForestMap.World(345,743),
-            ForestMap.World(357,720),
-            ForestMap.World(392,701),
-            ForestMap.World(437,690),
-            ForestMap.World(509,680),
-            ForestMap.World(567,665),
-            ForestMap.World(593,647),
-            ForestMap.World(588,624),
-            ForestMap.World(548,585),
-            ForestMap.World(548,564),
-            ForestMap.World(561,546),
-            ForestMap.World(590,526),
-            ForestMap.World(648,506),
-            ForestMap.World(720,485),
-            ForestMap.World(820,473),
-            ForestMap.World(859,465),
-            ForestMap.World(881,451),
-            ForestMap.World(879,438),
-            ForestMap.World(858,413),
-            ForestMap.World(865,402),
-            ForestMap.World(895,387),
-            ForestMap.World(959,372),
-            ForestMap.World(1023,368),
-            ForestMap.World(1119,373),
-            ForestMap.World(1162,367),
-            ForestMap.World(1194,353),
-            ForestMap.World(1193,341),
-            ForestMap.World(1184,320),
-            ForestMap.World(1198,305),
-            ForestMap.World(1233,294),
-            ForestMap.World(1325,288),
-            ForestMap.World(1350,279),
-            ForestMap.World(1367,256)
-        };
-        Vector2 p = ForestMap.Start;
-        foreach (var dest in points)
-        {
-            p = ForestMap.Move(p, dest - p);
-            Assert.Less(Vector2.Distance(p,dest), .01f, dest.ToString());
-        }
-        Assert.IsFalse(ForestMap.CanStand(ForestMap.World(137,469)));
-        Assert.IsFalse(ForestMap.CanStand(ForestMap.World(769,403)));
-        Assert.IsFalse(ForestMap.CanStand(ForestMap.World(1367,220)));
-        Assert.Less(ForestMap.Move(ForestMap.World(665,403), Vector2.right * 10).x, ForestMap.World(769,403).x);
-    }
-
     [UnityTest]
-    public IEnumerator ForestAndCottage()
+    public IEnumerator HomeStartsInCostume_ExitOpensFirstEncounter_VisitedRoomsStayClear()
     {
         yield return SceneManager.LoadSceneAsync("Run");
         yield return null;
-        var player = Object.FindFirstObjectByType<Player>();
-        var zone = Object.FindFirstObjectByType<ZoneRun>();
-        Assert.IsTrue(player.InForest);
-        Assert.IsTrue(Enemy.Alive.Count > 0);
-        Assert.AreEqual("Phase1Woods",GameObject.Find("Ground").GetComponent<SpriteRenderer>().sprite.texture.name);
-        foreach (var wolf in Enemy.Alive) Assert.IsTrue(ForestMap.CanStand(wolf.transform.position));
-        player.transform.position = ForestMap.Door;
-        yield return null;
-        yield return new WaitForSeconds(.5f);
-        Assert.IsTrue(zone.InCottage);
-        Assert.IsTrue(player.InStory);
+        var p=Object.FindFirstObjectByType<Player>();
+        var run=Object.FindFirstObjectByType<ZoneRun>();
+        Assert.IsTrue(run.InCottage);
+        Assert.IsTrue(p.Transformed);
+        Assert.IsFalse(p.InStory||p.InForest);
+        Assert.AreEqual("Cottage",GameObject.Find("Ground").GetComponent<SpriteRenderer>().sprite.name);
+        Assert.IsNull(Object.FindFirstObjectByType<ForestHud>());
         Assert.IsEmpty(Enemy.Alive);
-        var oldScale = Time.timeScale;
-        try
-        {
-            Time.timeScale = 8;
-            bool walked = false;
-            float deadline = Time.time + 22;
-            while (zone.InCottage && Time.time < deadline)
-            {
-                if (zone.WalkingToGate) walked = true;
-                yield return null;
-            }
-            Assert.IsTrue(walked);
-            Assert.IsFalse(zone.InCottage);
-            Assert.IsFalse(player.InStory);
-            Assert.IsTrue(player.Transformed);
-            Assert.AreEqual(1,player.Slots.Heroes.Count);
-            Assert.IsFalse(player.InForest);
-            yield return new WaitForSeconds(1);
-            Assert.IsNotEmpty(Enemy.Alive);
-        }
-        finally { Time.timeScale = oldScale; }
-    }
-    [UnityTest]
-    public IEnumerator TrialHallToForestAndSkip()
-    {
-        yield return SceneManager.LoadSceneAsync("TrialHall");
+        p.Move(Vector2.up*3);
         yield return null;
-        GameObject.Find("Hero").transform.position = new Vector3(0, 2.95f);
-        float deadline = Time.realtimeSinceStartup + 15;
-        while (SceneManager.GetActiveScene().name != "Run" && Time.realtimeSinceStartup < deadline)
-            yield return null;
+        Assert.IsFalse(run.InCottage);
+        Assert.AreEqual(0,run.RoomIndex);
+        yield return new WaitForSeconds(.8f);
+        Assert.AreEqual(1,Enemy.Alive.Count);
+        p.transform.position=run.Openings[0];
         yield return null;
+<<<<<<< HEAD
+        Assert.AreEqual(0,run.RoomIndex);
+        Enemy.Alive[0].TakeHit(999,Vector2.zero);
+=======
         var player = Object.FindFirstObjectByType<Player>();
         Assert.IsNotNull(player);
         Assert.IsTrue(player.InForest);
@@ -522,12 +516,28 @@ public class DaggerPlayTests
             Assert.IsTrue(ForestMap.CanStand(Enemy.Alive[i].transform.position));
         }
         var spawn=hunter.transform.position;
+>>>>>>> 619de1137a812a3782045e65a7f54af7f3d93b36
         yield return new WaitForSeconds(.45f);
-        Assert.Greater((hunter.transform.position-spawn).magnitude,.3f);
-        player.transform.position=ForestMap.Door;
-        yield return new WaitForSeconds(.45f);
-        Assert.IsTrue(zone.InCottage);
-        Assert.IsFalse(forestUI.gameObject.activeSelf);
+        // Standing against the locked exit during the last kill is no longer
+        // consent to leave. Cross the threshold again once the path opens.
+        Assert.IsTrue(run.Open);
+        Assert.AreEqual(0,run.RoomIndex);
+        p.transform.position=run.Openings[0]-Vector2.up*2;
+        yield return null;
+        p.transform.position=run.Openings[0];
+        yield return null;
+        Assert.AreEqual(1,run.RoomIndex);
+        float deadline=Time.time+10;
+        while(!run.Open&&Time.time<deadline)
+        {
+            foreach(var e in Enemy.Alive.ToArray())e.TakeHit(999,Vector2.zero);
+            yield return null;
+        }
+        Assert.IsTrue(run.Open);
+        p.transform.position=run.Openings[2];
+        yield return new WaitForSeconds(1);
+        Assert.AreEqual(0,run.RoomIndex);
+        Assert.IsTrue(run.Open);
         Assert.IsEmpty(Enemy.Alive);
     }
 
@@ -537,27 +547,38 @@ public class DaggerPlayTests
         yield return SceneManager.LoadSceneAsync("Run");
         yield return null;
         var player = Object.FindFirstObjectByType<Player>();
+        player.transform.position=ZoneRun.CottageExit;
+        yield return new WaitForSeconds(.7f);
         var wolf = Enemy.Alive[0];
         var pos = player.transform.position;
         wolf.transform.position = pos + Vector3.up * 2f;
-        wolf.TakeHit(0,Vector2.zero); // Enter pursuit before checking the locked leap.
-        // Isolate one attacker after the alarm has activated its pack.
+        wolf.TakeHit(0,Vector2.zero);
         foreach(var other in Enemy.Alive) if(other!=wolf) other.enabled=false;
         float health = player.Hp;
-        yield return new WaitForSeconds(.23f);
+        // The hunter now gives the player a safe opening after it appears.
+        float deadline=Time.time+1.2f;
+        while(!wolf.WindingUp && Time.time<deadline) yield return null;
         Assert.IsTrue(wolf.WindingUp);
         Assert.AreEqual(health,player.Hp);
         player.transform.position = pos + Vector3.right * 2f;
-        yield return new WaitForSeconds(.61f);
+        deadline=Time.time+1.1f;
+        while((wolf.WindingUp || wolf.Leaping) && Time.time<deadline) yield return null;
+        Assert.IsFalse(wolf.WindingUp || wolf.Leaping);
         Assert.AreEqual(health,player.Hp);
         Assert.AreEqual(pos.x,wolf.transform.position.x,.01f);
-        yield return new WaitForSeconds(2f);
-        Assert.AreEqual(health - ZoneRules.MonsterDamage(0),player.Hp);
+        deadline=Time.time+3f;
+        while(player.Hp==health && Time.time<deadline) yield return null;
+        yield return new WaitForSeconds(.35f);
+        Assert.AreEqual(health - WoodsEncounter.Power(PackRole.Hunter,0),player.Hp);
         wolf.TakeHit(999,Vector2.zero);
         Assert.IsFalse(Enemy.Alive.Contains(wolf));
         yield return new WaitForSeconds(.37f);
-        Assert.AreEqual("Wolf_15",wolf.GetComponentInChildren<SpriteRenderer>().sprite.name);
+        Assert.AreEqual("Bramble_0_15",wolf.GetComponentInChildren<SpriteRenderer>().sprite.name);
         yield return new WaitForSeconds(.5f);
+        Assert.IsTrue(wolf && wolf.Dead);
+        Assert.IsFalse(Enemy.Alive.Contains(wolf));
+        Assert.Less(wolf.GetComponentInChildren<SpriteRenderer>().sortingOrder,-8000);
+        yield return new WaitForSeconds(1.55f);
         Assert.IsTrue(!wolf);
     }
 }

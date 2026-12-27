@@ -3,42 +3,50 @@ using UnityEngine;
 namespace DongHwa.Zone
 {
     // Page layout in Tools/BakeCombat.ps1: strikes, dodges, landing cuts, shared sparks.
-    // The last page holds the greatsword and parry (32 × 24).
+    // Each of the final two pages holds greatsword and parry frames (hood up, then down).
     sealed class CombatFrames : System.IDisposable
     {
         public const int StrikeCount=96, DodgeCount=12, LandingCount=3;
         public const int LandingStart=StrikeCount+DodgeCount;
         const int SparkStart=LandingStart+LandingCount;
-        const int PageSize=4*SparkStart+6, HoodStart=8*PageSize;
-        readonly byte[] layout;
-        readonly Sprite[] cache=new Sprite[HoodStart+32*24];
+        const int PageSize=SparkStart+6, HoodStart=Common.StrideView.Directions*PageSize;
+        const int HoodStride=96, HoodFrames=Common.StrideView.Directions*HoodStride;
+        byte[] layout;
+        readonly Sprite[] cache=new Sprite[HoodStart+2*HoodFrames];
         readonly Texture2D[] pages;
-        readonly Texture2D hood;
+        Texture2D hood, lowered;
+        int offset;
+        public void SwitchBlade(string path,Texture2D up,Texture2D down,TextAsset original)
+        {
+            for(int i=HoodStart;i<cache.Length;i++)
+            {
+                if(cache[i]) Object.Destroy(cache[i]);
+                cache[i]=null;
+            }
+            offset=path.Length==0 ? 0 : HoodStart;
+            hood=offset==0?up:Resources.Load<Texture2D>(path+"Crimson");
+            lowered=offset==0?down:Resources.Load<Texture2D>(path+"CrimsonDown");
+            layout=original.bytes;
+            if(offset>0) Resources.Load<TextAsset>(path+"CombatFrames").bytes.CopyTo(layout,HoodStart*8);
+        }
 
-        public CombatFrames(Texture2D[] pages, Texture2D hood, TextAsset table)
+        public CombatFrames(Texture2D[] pages, Texture2D hood, Texture2D lowered, TextAsset table)
         {
             this.pages=pages;
             this.hood=hood;
+            this.lowered=lowered;
             layout=table.bytes;
             if (layout.Length!=cache.Length*8)
                 throw new System.ArgumentException("Rebuild Flash with Tools/BakeCombat.ps1");
         }
 
-        public Sprite Dagger(int heading, int frame)
-        {
-            int page=heading/4;
-            int local=heading%4;
-            int index=page*PageSize;
-            if(frame<StrikeCount) index+=local*StrikeCount+frame;
-            else if(frame<LandingStart) index+=4*StrikeCount+local*DodgeCount+frame-StrikeCount;
-            else if(frame<SparkStart) index+=4*LandingStart+local*LandingCount+frame-LandingStart;
-            else index+=4*SparkStart+frame-SparkStart;
-            return Get(pages[page],index,55.466667f);
-        }
+        public Sprite Dagger(int heading,int frame) =>
+            Get(pages[heading],heading*PageSize+frame,Common.StrideView.HeroPpu);
 
-        public Sprite Spark(int type,int age) => Dagger(type*4,SparkStart+age);
+        public Sprite Spark(int type,int age) => Get(pages[type],type*PageSize+SparkStart+age,Common.StrideView.HeroPpu*.5f);
 
-        public Sprite Crimson(int heading,int frame) => Get(hood,HoodStart+heading*24+frame,32f);
+        public Sprite Crimson(int heading,int frame,bool down) =>
+            Get(down ? lowered : hood,HoodStart+(down ? HoodFrames : 0)+heading*HoodStride+frame,Common.StrideView.HoodPpu);
 
         Sprite Get(Texture2D page,int index,float ppu)
         {
@@ -56,6 +64,121 @@ namespace DongHwa.Zone
         public void Dispose()
         {
             foreach(var sprite in cache) if(sprite) Object.Destroy(sprite);
+        }
+    }
+
+    // Articulated parts cut from the original 152px costume. The shoulder
+    // leads, the legs tuck in and the boots extend again just before landing.
+    sealed class CampRollView : System.IDisposable
+    {
+        static readonly float[] Angles={0,12,32,58,91,133,179,224,269,308,337,353,360};
+        static readonly float[] Tuck={0,.17f,.53f,.81f,.92f,1,1,.98f,.87f,.68f,.48f,.23f,0};
+        readonly DongHwa.Common.HeroineSprites poses=Resources.Load<DongHwa.Common.HeroineSprites>("HeroineSprites");
+        readonly SpriteRenderer body,hood,coat,boots,blade;
+        readonly Sprite[] cache=new Sprite[8*2*4];
+        // At boot height the sword lies to one side of the legs. Split off
+        // its point so the edge stays rigid while the knees fold independently.
+        static readonly int[] BladeSeam={94,152,62,0,56,62,92,92};
+        bool visible;
+
+        internal SpriteRenderer Torso=>coat;
+
+        public CampRollView(SpriteRenderer body)
+        {
+            this.body=body;
+            SpriteRenderer Piece(string name)
+            {
+                var piece=new GameObject(name).AddComponent<SpriteRenderer>();
+                piece.transform.SetParent(body.transform.parent,false);
+                piece.sortingLayerID=body.sortingLayerID;
+                piece.sharedMaterial=body.sharedMaterial;
+                return piece;
+            }
+            hood=Piece("Roll hood");
+            coat=Piece("Roll cloak");
+            boots=Piece("Roll boots");
+            blade=Piece("Roll sword tip");
+        }
+
+        Sprite Part(int row,bool down,int part,out float x)
+        {
+            int index=((down ? 8 : 0)+row)*4+part;
+            int seam=BladeSeam[row];
+            int left=0,right=152;
+            if (part>=2)
+            {
+                if ((part==2)==(seam<76)) left=seam;
+                else right=seam;
+            }
+            x=((left+right)*.5f-76)/DongHwa.Common.StrideView.HoodPpu;
+            if (left==right) return null;
+            if(cache[index]) return cache[index];
+            Sprite original=poses.Pose(true,down,row,-1);
+            var rect=original.rect;
+            rect.x+=left;
+            rect.width=right-left;
+            int y=part==0 ? 93 : part==1 ? 36 : 12;
+            rect.y+=y;
+            rect.height=part==0 ? 59 : part==1 ? 60 : 27;
+            return cache[index]=Sprite.Create(original.texture,rect,new Vector2(.5f,.5f),
+                original.pixelsPerUnit,0,SpriteMeshType.FullRect);
+        }
+
+        public void Draw(int row,Vector2 direction,float progress,bool down)
+        {
+            int frame=Mathf.RoundToInt(Mathf.Clamp01(progress)*(Angles.Length-1));
+            float tuck=Tuck[frame];
+            float spin=Angles[frame]*(direction.x<0 || row==6 ? 1 : -1);
+            // A shoulder roll viewed from above foreshortens the sagittal axis.
+            float tilt=Mathf.Abs(direction.x);
+            float height=Mathf.Lerp(.9375f,.578f,tuck)+.06f*Mathf.Sin(Mathf.PI*progress);
+            float axis=Mathf.Lerp(.36f,1,tilt);
+            Vector2 center=new(0,height);
+            void DrawPart(SpriteRenderer piece,int part,float angle,float radius,float stretch,int order,float extension=0)
+            {
+                piece.sprite=Part(row,down,part,out float x);
+                piece.enabled=piece.sprite;
+                if (!piece.enabled) return;
+                float radians=angle*Mathf.Deg2Rad;
+                float dx=Mathf.Cos(radians),dy=Mathf.Sin(radians);
+                Vector2 p=center+new Vector2(-dy*axis,dx)*radius+new Vector2(dx,dy)*x+
+                    new Vector2(-dy,dx)*extension;
+                var tr=piece.transform;
+                tr.localPosition=new Vector3(Mathf.Round(p.x*64)/64,Mathf.Round(p.y*64)/64);
+                tr.localRotation=Quaternion.Euler(0,0,angle);
+                tr.localScale=new Vector3(1,stretch,1);
+                piece.color=body.color;
+                piece.sortingOrder=body.sortingOrder+order;
+            }
+            visible=true;
+            body.enabled=false;
+            float lead=(spin<0 ? -1 : 1)*tuck;
+            DrawPart(boots,2,spin-lead*32,-.789f+.43f*tuck,1-.16f*tuck,1);
+            float torso=-.156f+.07f*tuck;
+            float stretch=1-.21f*tuck;
+            DrawPart(coat,1,spin,torso,stretch,2);
+            DrawPart(blade,3,spin,torso,stretch,2,-.6328125f*stretch);
+            DrawPart(hood,0,spin+lead*22,.727f-.44f*tuck,1-.06f*tuck,4);
+        }
+
+        public void Hide()
+        {
+            if (!visible || !body) return;
+            visible=false;
+            body.enabled=true;
+            if (hood) hood.enabled=false;
+            if (coat) coat.enabled=false;
+            if (boots) boots.enabled=false;
+            if (blade) blade.enabled=false;
+        }
+
+        public void Dispose()
+        {
+            foreach(var sprite in cache) if(sprite) Object.Destroy(sprite);
+            if (hood) Object.Destroy(hood.gameObject);
+            if (coat) Object.Destroy(coat.gameObject);
+            if (boots) Object.Destroy(boots.gameObject);
+            if (blade) Object.Destroy(blade.gameObject);
         }
     }
 
@@ -105,7 +228,7 @@ namespace DongHwa.Zone
                 sparks[i].transform.localScale = body.transform.localScale*.56f;
                 break;
             }
-            Kick(push,step == DaggerCombo.Count ? 2 : 1);
+            Kick(push,step >= DaggerCombo.Count ? 2 : 1);
         }
 
         public void Kick(Vector2 push,int size)

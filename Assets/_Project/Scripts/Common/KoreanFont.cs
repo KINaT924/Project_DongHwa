@@ -8,7 +8,18 @@ namespace DongHwa.Common
     // shortcut: OS의 한글 글꼴을 빌려 쓴다(Windows 맑은 고딕), 게임 전용 한글 픽셀 글꼴이 정해지면 폰트 에셋으로 교체.
     public static class KoreanFont
     {
-        static Font font;
+        static Font font,display;
+
+        // Keep Korean body copy and the serif display face in separate dynamic atlases.
+        public static Font Display
+        {
+            get
+            {
+                if(!display)
+                    display=Font.CreateDynamicFontFromOSFont(new[]{"Batang","바탕","AppleMyungjo","Noto Serif CJK KR","Malgun Gothic"},42);
+                return display ? display : Get(32);
+            }
+        }
 
         // 한글 글꼴을 돌려준다. 처음 부를 때만 OS에서 찾아 만들고, 이후에는 만든 것을 그대로 돌려준다.
         // 이름 목록은 앞에서부터 찾는다: Windows → macOS → Linux 순.

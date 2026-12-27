@@ -7,182 +7,88 @@ namespace DongHwa.Hub
 {
     // Coordinates in the 1280 x 720 reference canvas. Cards rest on the felt,
     // then turn on the narrow edge and move into the three chapter slots.
+    [System.Serializable]
     internal sealed class CardTable
     {
         static readonly Color32 gold = new(231,184,106,255), ivory = new(255,237,203,255);
         static readonly Color32 line = new(152,108,64,255);
-        readonly RectTransform root;
-        readonly Texture2D back;
-        readonly Texture2D faces;
-        readonly RawImage[] cards = new RawImage[TrialDeck.Cards];
-        readonly Image[] rims = new Image[TrialDeck.Cards];
-        readonly RectTransform[] slots = new RectTransform[TrialDeck.Required];
-        readonly Text[] names = new Text[TrialDeck.Required];
-        readonly RectTransform tray, button;
-        readonly Text action, prompt, home;
+        [SerializeField] RectTransform root;
+        [SerializeField] Texture2D back;
+        [SerializeField] Texture2D faces;
+        [SerializeField] RawImage[] cards = new RawImage[TrialDeck.Cards];
+        [SerializeField] Image[] rims = new Image[TrialDeck.Cards];
+        [SerializeField] RectTransform[] slots = new RectTransform[TrialDeck.Required];
+        [SerializeField] Text[] names = new Text[TrialDeck.Required];
+        [SerializeField] RectTransform tray, button;
+        [SerializeField] Text action, prompt, home;
         bool usePad;
-        readonly Image enter;
-        readonly Canvas canvas;
-        readonly TrialDeck draft;
-        readonly bool demo;
+        [SerializeField] Image enter;
+        Canvas canvas;
+        TrialDeck draft;
+        bool demo;
         int first, next;
         public int Focus { get; private set; }
 
-        static RectTransform Panel(Transform parent,string name,float x,float y,float w,float h,Color color)
-        {
-            var r=new GameObject(name,typeof(RectTransform)).GetComponent<RectTransform>();
-            r.SetParent(parent,false);
-            r.anchoredPosition=new Vector2(x,y);
-            r.sizeDelta=new Vector2(w,h);
-            if(color.a>0)
-            {
-                var image=r.gameObject.AddComponent<Image>();
-                image.color=color;
-                image.raycastTarget=false;
-            }
-            return r;
-        }
-        static Text Label(Transform parent,string name,float x,float y,float w,int size,Color color,string value="")
-        {
-            var r=Panel(parent,name,x,y,w,size*2,Color.clear);
-            var text=r.gameObject.AddComponent<Text>();
-            text.font=size>=24?KoreanFont.Display:KoreanFont.Get(size);
-            if(size<24)text.fontStyle=FontStyle.Bold;
-            text.alignment=TextAnchor.MiddleCenter;
-            text.raycastTarget=false;
-            text.fontSize=size;
-            text.color=color;
-            text.text=value;
-            text.horizontalOverflow=HorizontalWrapMode.Overflow;
-            return text;
-        }
-
-
-        readonly RectTransform fan;
-        readonly Image[] sockets=new Image[TrialDeck.Required];
-        readonly Image[] markers=new Image[TrialDeck.Cards];
-        readonly Text headline, status;
+        [SerializeField] RectTransform fan;
+        [SerializeField] Image[] sockets=new Image[TrialDeck.Required];
+        [SerializeField] Image[] markers=new Image[TrialDeck.Cards];
+        [SerializeField] Text headline, status;
         readonly int[] hand=new int[TrialDeck.Required];
-        readonly Text[] chapters=new Text[TrialDeck.Required];
-        readonly RectTransform divider;
-        readonly CanvasGroup footer;
-        const string Ask="세 장을 뽑으세요. 뽑은 순서가 시련의 순서가 됩니다.";
+        [SerializeField] Text[] chapters=new Text[TrialDeck.Required];
+        [SerializeField] RectTransform divider;
+        [SerializeField] CanvasGroup footer;
+        string ask;
 
-        readonly CanvasGroup desk;
-        const float Magnify=1.62f, SlotY=-110, Pitch=225;
+        [SerializeField] CanvasGroup desk;
         static readonly Color32 copper=new(151,103,58,255), bronze=new(81,58,38,255);
-        static RawImage Print(Transform parent,string title,string asset,float x,float y,float w,float h)
-        {
-            var a=Panel(parent,title,x,y,w,h,Color.clear).gameObject.AddComponent<RawImage>();
-            a.texture=Resources.Load<Texture2D>(asset);
-            a.raycastTarget=false;
-            return a;
-        }
-        static Image Stud(Transform parent,float x,float y,float d,Color color)
-        {
-            var r=Panel(parent,"Rivet",x,y,d,d,color);
-            r.localRotation=Quaternion.Euler(0,0,45);
-            return r.GetComponent<Image>();
-        }
-        static void Flourish(Transform parent,float centre,float gap,float length)
-        {
-            foreach(int sign in new[]{-1,1})
-            {
-                Panel(parent,"Etching",sign*(gap+length*.5f),centre,length,1,copper);
-                Stud(parent,sign*gap,centre,6,gold);
-                Stud(parent,sign*(gap+length),centre,4,copper);
-                Stud(parent,sign*(gap+length+10),centre,2,gold);
-            }
-        }
-        public CardTable(Image fade,TrialDeck deck,bool endAfterFirst)
+
+        readonly Vector2[] places=new Vector2[TrialDeck.Cards];
+        readonly Vector3[] cardScales=new Vector3[TrialDeck.Cards];
+        readonly Quaternion[] angles=new Quaternion[TrialDeck.Cards];
+        readonly Vector2[] captions=new Vector2[TrialDeck.Required];
+        Vector2 rootAt,fanAt;
+        Vector3 rootScale,fanScale;
+
+        public void Bind(Image fade, TrialDeck deck, bool endAfterFirst)
         {
             canvas=fade.canvas;
             draft=deck;
+            ask=prompt.text;
             demo=endAfterFirst;
-            faces=Resources.Load<Texture2D>("VelvetFaces");
-            back=Resources.Load<Texture2D>("VelvetBack");
-            root=Panel(fade.transform.parent,"Books of trial",0,0,1280,720,Color.clear);
-            root.SetSiblingIndex(fade.transform.GetSiblingIndex());
-            tray=Panel(root,"Chapter order",0,0,1280,720,Color.clear);
-            desk=tray.gameObject.AddComponent<CanvasGroup>();
-            Print(tray,"Rose cloth","VelvetTable",0,0,1280,720);
-            VelvetLight.Attach(tray);
-            Flourish(tray,305,133,142);
-            headline=Label(tray,"Heading",0,305,260,33,ivory,"시련의 서약");
-            prompt=Label(tray,"Title",0,260,980,18,gold);
-            divider=Panel(tray,"Seam",0,12,900,40,Color.clear);
-            status=Label(divider,"Count",0,0,210,17,gold);
-            Flourish(divider,0,86,204);
-            for(int i=0;i<names.Length;i++)
-            {
-                float x=(i-1)*Pitch;
-                var slot=Panel(tray,"Chapter "+(i+1),x,SlotY,128,192,bronze);
-                slots[i]=slot;
-                sockets[i]=slot.GetComponent<Image>();
-                Panel(slot,"Felt",0,0,124,188,new Color32(4,14,15,255));
-                foreach(int d in new[]{-1,1})
-                {
-                    Panel(slot,"Gilt",0,d*76,54,1,copper);
-                    Stud(slot,0,d*76,7,gold);
-                    foreach(int side in new[]{-1,1})
-                    {
-                        Panel(slot,"Fillet",side*46,d*89,21,2,copper);
-                        Panel(slot,"Fillet",side*56,d*79,2,22,copper);
-                    }
-                }
-                Label(slot,"Number",0,0,96,34,new Color32(176,137,84,255),new[]{"Ⅰ","Ⅱ","Ⅲ"}[i]);
-                names[i]=Label(tray,"Title",x,-231,240,20,ivory);
-                chapters[i]=Label(tray,"Act",x,191,190,24,gold,new[]{"Ⅰ","Ⅱ","Ⅲ"}[i]);
-                chapters[i].enabled=false;
-            }
-            home=Label(tray,"Return",307,-297,128,17,gold);
-            button=Panel(tray,"Enter",0,-297,354,52,Color.clear);
-            footer=button.gameObject.AddComponent<CanvasGroup>();
-            footer.alpha=0;
-            enter=button.gameObject.AddComponent<Image>();
-            enter.raycastTarget=false;
-            enter.enabled=false;
-            action=Label(button,"Instruction",0,0,750,18,ivory);
-            foreach(int sign in new[]{-1,1})
-            {
-                Panel(button,"Embroidered hem",0,sign*25,352,1,copper);
-                Stud(button,sign*177,0,8,gold);
-            }
-            tray.gameObject.SetActive(false);
-            fan=Panel(root,"Fan",0,0,1280,720,Color.clear);
+            rootAt=root.anchoredPosition;
+            rootScale=root.localScale;
+            fanAt=fan.anchoredPosition;
+            fanScale=fan.localScale;
+            for(int i=0;i<names.Length;i++) captions[i]=names[i].rectTransform.anchoredPosition;
             for(int i=0;i<cards.Length;i++)
             {
-                var rim=Panel(fan,"Card "+(i+1),0,70,66,99,line);
-                rims[i]=rim.GetComponent<Image>();
-                var c=Panel(rim,"Face",0,0,64,97,Color.clear).gameObject.AddComponent<RawImage>();
-                c.texture=back;
-                c.raycastTarget=false;
-                cards[i]=c;
-                markers[i]=Stud(rim,0,-54,4,gold);
-                markers[i].enabled=false;
-                rim.gameObject.SetActive(false);
+                var r=rims[i].rectTransform;
+                places[i]=r.anchoredPosition;
+                cardScales[i]=r.localScale;
+                angles[i]=r.localRotation;
+                r.gameObject.SetActive(false);
             }
+            tray.gameObject.SetActive(false);
+            footer.alpha=0;
         }
-
-        static Vector2 Place(int i) => new((i-2.5f)*94,52);
 
         // Hand off the dealer's actual cards to the overhead view as the last one settles.
         void Approach(float k)
         {
             tray.gameObject.SetActive(k>0);
             desk.alpha=k;
-            fan.localScale=Vector3.one*Mathf.Lerp(.84f,Magnify,k);
-            fan.anchoredPosition=Vector2.up*Mathf.Lerp(8,46,k);
+            fan.localScale=Vector3.Lerp(Vector3.one*.84f,fanScale,k);
+            fan.anchoredPosition=Vector2.Lerp(Vector2.up*8,fanAt,k);
         }
-        public void Frame(float zoom,float cameraY)
+        public void Frame(float zoom,Vector2 cameraShift)
         {
-            root.localScale=Vector3.one*zoom;
-            root.anchoredPosition=Vector2.down*(cameraY*64*zoom);
+            root.localScale=rootScale*zoom;
+            root.anchoredPosition=rootAt-cameraShift*zoom;
         }
         public void Spread(float t,float knock=0)
         {
             Approach(Mathf.SmoothStep(0,1,(t-.59f)/.41f));
-            if(t>.59f && t<1) {prompt.text=Ask;status.text="선택   0 / 3";}
+            if(t>.59f && t<1) {prompt.text=ask;status.text="선택   0 / 3";}
             for(int i=0;i<cards.Length;i++)
             {
                 var r=rims[i].rectTransform;
@@ -194,18 +100,18 @@ namespace DongHwa.Hub
                 Color32 edge=i%2==0 ? new Color32(48,32,28,255) : line;
                 rims[i].color=Color.Lerp(edge,line,k);
                 r.gameObject.SetActive(true);
-                r.anchoredPosition=Vector2.Lerp(stack,Place(i),k);
-                r.localRotation=Quaternion.Euler(0,0,(1-k)*(depth*.9f-2-kick*1.4f));
-                r.localScale=Vector3.one*Mathf.Lerp(.83f,1,k);
+                r.anchoredPosition=Vector2.Lerp(stack,places[i],k);
+                r.localRotation=angles[i]*Quaternion.Euler(0,0,(1-k)*(depth*.9f-2-kick*1.4f));
+                r.localScale=cardScales[i]*Mathf.Lerp(.83f,1,k);
             }
         }
         public void PickMode(string result=null)
         {
             Approach(1);
             next=draft.Order.Count;
-            headline.text=draft.Complete?"시련의 순서":"시련의 서약";
+            if(draft.Complete)headline.text="시련의 순서";
             prompt.text=draft.Complete ? (demo?"데모에서는 첫 번째 동화만 플레이할 수 있습니다":"선택한 순서대로 동화에 들어갑니다") :
-                result ?? Ask;
+                result ?? ask;
             status.text=draft.Complete?"서약 완료":$"선택   {next} / 3";
             for(int i=0;i<slots.Length;i++)
             {
@@ -248,8 +154,8 @@ namespace DongHwa.Hub
                 rims[i].color=active?ivory:bronze;
                 markers[i].enabled=active;
                 cards[i].color=active?Color.white:new Color(.84f,.78f,.73f);
-                rims[i].rectTransform.localScale=Vector3.one*(active?1.16f:1);
-                rims[i].rectTransform.anchoredPosition=Place(i)+(active?Vector2.up*6:Vector2.zero);
+                rims[i].rectTransform.localScale=cardScales[i]*(active?1.16f:1);
+                rims[i].rectTransform.anchoredPosition=places[i]+(active?Vector2.up*6:Vector2.zero);
             }
         }
         public void Move(int direction)
@@ -291,11 +197,14 @@ namespace DongHwa.Hub
             r.SetAsLastSibling();
             hand[next]=index;
             markers[index].enabled=false;
-            var end=(new Vector2((next-1)*Pitch,SlotY)-fan.anchoredPosition)/Magnify;
+            var slot=slots[next];
+            var end=(Vector2)fan.InverseTransformPoint(slot.position);
             float k=Mathf.SmoothStep(0,1,t);
-            r.anchoredPosition=Vector2.Lerp(Place(index)+Vector2.up*6,end,k)+Vector2.up*(18*Mathf.Sin(t*Mathf.PI));
-            float size=Mathf.Lerp(1.16f,128f/(66*Magnify),k)+.35f*Mathf.Sin(t*Mathf.PI);
-            r.localScale=new Vector3(size*Mathf.Abs(Mathf.Cos(t*Mathf.PI)),size,1);
+            r.localRotation=Quaternion.Lerp(angles[index],Quaternion.identity,k);
+            r.anchoredPosition=Vector2.Lerp(places[index]+Vector2.up*6,end,k)+Vector2.up*(18*Mathf.Sin(t*Mathf.PI));
+            float size=slot.rect.width*slot.lossyScale.x/(r.rect.width*fan.lossyScale.x);
+            var scale=Vector3.Lerp(cardScales[index]*1.16f,Vector3.one*size,k)+Vector3.one*(.35f*Mathf.Sin(t*Mathf.PI));
+            r.localScale=new Vector3(scale.x*Mathf.Abs(Mathf.Cos(t*Mathf.PI)),scale.y,1);
             if(draft.Complete && t>=.72f)
             {
                 float vanish=Mathf.SmoothStep(1,0,(t-.72f)/.28f);
@@ -328,12 +237,13 @@ namespace DongHwa.Hub
                 int id=hand[i];
                 var r=rims[id].rectTransform;
                 float k=Mathf.SmoothStep(0,1,(progress-i*.06f)/.88f);
-                float x=(i-1)*Mathf.Lerp(Pitch,270,k);
-                r.anchoredPosition=(new Vector2(x,Mathf.Lerp(SlotY,-5,k))-fan.anchoredPosition)/Magnify;
-                r.localScale=Vector3.one*(Mathf.Lerp(128,i==0?213:192,k)/(66*Magnify));
-                names[i].rectTransform.anchoredPosition=new Vector2(x,Mathf.Lerp(-231,-205,k));
+                float x=(i-1)*270;
+                var target=tray.TransformPoint(new Vector2(x,-5));
+                r.anchoredPosition=fan.InverseTransformPoint(Vector3.Lerp(slots[i].position,target,k));
+                float w=Mathf.Lerp(slots[i].rect.width*slots[i].lossyScale.x,(i==0?213:192)*tray.lossyScale.x,k);
+                r.localScale=Vector3.one*(w/(r.rect.width*fan.lossyScale.x));
+                names[i].rectTransform.anchoredPosition=Vector2.Lerp(captions[i],new Vector2(x,-205),k);
                 chapters[i].enabled=true;
-                chapters[i].rectTransform.anchoredPosition=new Vector2(x,191);
                 chapters[i].canvasRenderer.SetAlpha(k);
                 if(i==0) continue;
                 float shade=demo?.71f:.93f;
@@ -349,10 +259,10 @@ namespace DongHwa.Hub
             var rim = rims[first];
             var book = rim.rectTransform;
             var art = cards[first].rectTransform;
-            var start = fan.anchoredPosition+book.anchoredPosition*Magnify;
+            var start = (Vector2)root.parent.InverseTransformPoint(book.position);
             markers[first].enabled=false;
-            Vector2 size = book.sizeDelta * (book.localScale.x*Magnify);
-            Vector2 paper = art.sizeDelta * (book.localScale.x*Magnify);
+            Vector2 size = book.sizeDelta * (book.lossyScale.x/root.parent.lossyScale.x);
+            Vector2 paper = art.sizeDelta * (book.lossyScale.x/root.parent.lossyScale.x);
             var rest = root.gameObject.AddComponent<CanvasGroup>();
             var light = CardGlimmer.Create(fade);
             book.SetParent(light.rectTransform, false);
@@ -368,8 +278,8 @@ namespace DongHwa.Hub
                 prompt.canvasRenderer.SetAlpha(trim);
                 foreach (var edge in rims) if (edge != rim) edge.canvasRenderer.SetAlpha(trim);
                 rest.alpha = 1 - dim;
-                root.anchoredPosition = Vector2.down * (42 * dim);
-                root.localScale = Vector3.one * (1 - .10f * dim);
+                root.anchoredPosition = rootAt + Vector2.down * (42 * dim);
+                root.localScale = rootScale * (1 - .10f * dim);
 
                 float lift = Mathf.SmoothStep(0, 1, t / .34f);
                 float hold = Mathf.SmoothStep(0, 1, (t - .30f) / .35f);

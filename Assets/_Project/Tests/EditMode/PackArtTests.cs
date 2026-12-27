@@ -8,7 +8,7 @@ public class PackArtTests
     static Texture2D Read(string name)
     {
         var texture = new Texture2D(2,2);
-        var path = Path.Combine(Application.dataPath,"_Project","Resources",name+".png");
+        var path = UnityEditor.AssetDatabase.GetAssetPath(Resources.Load<Texture2D>(name));
         Assert.IsTrue(texture.LoadImage(File.ReadAllBytes(path)));
         return texture;
     }

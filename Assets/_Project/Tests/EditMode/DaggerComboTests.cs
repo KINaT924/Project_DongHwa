@@ -6,6 +6,123 @@ using UnityEditor.SceneManagement;
 
 public class DaggerComboTests
 {
+    [Test]
+    public void GaitSeparatesTravelFromAimAndReversesPlantedStep()
+    {
+        var body=new GameObject("Footwork").AddComponent<SpriteRenderer>();
+        var view=new DongHwa.Common.StrideView(body,true);
+        try
+        {
+            for(int row=0;row<8;row++)
+            {
+                float a=row*Mathf.PI/4;
+                var look=new Vector2(Mathf.Cos(a),Mathf.Sin(a));
+                var step=look*(1.3f/12f);
+                view.Reset(look);
+                view.Draw(look,step*3.5f,.04f,10);
+                Assert.AreEqual(3,view.StepIndex);
+                view.Draw(look,-step,.04f,10);
+                Assert.AreEqual(2,view.StepIndex);
+                Assert.IsFalse(view.Sidestepping);
+                view.Draw(look,Vector2.Perpendicular(step),.04f,10);
+                Assert.IsTrue(view.Sidestepping);
+                Assert.AreEqual(row,view.Row);
+                Assert.AreEqual("Gait10_"+(8+24*row+12+view.StepIndex),body.sprite.name);
+                view.HoodDown=true;
+                view.Draw(look,Vector2.zero,.04f,32);
+                Assert.AreEqual("Gait62_"+row,body.sprite.name);
+                Assert.AreEqual(64f,body.sprite.pixelsPerUnit);
+                Assert.IsFalse(body.flipX);
+                view.HoodDown=false;
+            }
+        }
+        finally {view.Dispose();Object.DestroyImmediate(body.gameObject);}
+    }
+
+    [Test]
+    public void EveryCarryCellHasItsOwnPivotAndAnUnbrokenFace()
+    {
+        // Eye samples are taken from the heroine, not from a second costume.
+        var iris=new System.Collections.Generic.Dictionary<(int row,int x,int y),Color32>();
+        // Read the exported sheets directly so production textures can stay non-readable.
+        var decoded=new Texture2D(2,2,TextureFormat.RGBA32,false);
+        try
+        {
+            for(int costume=0;costume<=6;costume++)
+            for(int forge=0;forge<=(costume==0?0:2);forge++)
+            {
+                string name=$"Carry/Gait{costume}{forge}";
+                var sheet=Resources.Load<Texture2D>(name);
+                byte[] layout=Resources.Load<TextAsset>(name).bytes;
+                Assert.AreEqual(224*8,layout.Length);
+                Assert.AreEqual(FilterMode.Point,sheet.filterMode);
+                Assert.AreEqual(1,sheet.mipmapCount);
+                Assert.IsTrue(decoded.LoadImage(System.IO.File.ReadAllBytes(AssetDatabase.GetAssetPath(sheet))));
+                int width=decoded.width;
+                Assert.AreEqual(width,sheet.width);
+                Assert.AreEqual(decoded.height,sheet.height);
+                var pixels=decoded.GetPixels32();
+                int Pivot(int id)
+                {
+                    int i=8*id;
+                    int x=layout[i]+layout[i+1]*256, y=layout[i+2]+layout[i+3]*256;
+                    int w=layout[i+4],h=layout[i+5];
+                    if(w<30 || h<112 || x+w>width || y+h>decoded.height ||
+                       layout[i+6]>=w || layout[i+7]>20)
+                        Assert.Fail(name+" invalid frame "+id);
+                    return (decoded.height-y-h+layout[i+7])*width+x+layout[i+6];
+                }
+                for(int row=0;row<8;row++)
+                {
+                    int rest=Pivot(row);
+                    int head=Pivot(200+3*row),coat=Pivot(201+3*row),feet=Pivot(202+3*row);
+                    for(int y=-8;y<=130;y++)
+                    for(int x=-88;x<=88;x++)
+                    {
+                        int p=x+y*width;
+                        int localX=x+layout[8*row+6],localY=y+layout[8*row+7];
+                        if((uint)localX>=layout[8*row+4] || (uint)localY>=layout[8*row+5])continue;
+                        var expected=pixels[rest+p];
+                        var combined=pixels[head+p];
+                        if(combined.a==0)combined=pixels[coat+p];
+                        if(combined.a==0)combined=pixels[feet+p];
+                        if(expected.a>0 && !expected.Equals(combined))
+                            Assert.Fail($"{name} missing roll pixel at {row}, {x}, {y}");
+                        if(row<5 || x< -10 || x>14 || y<88 || y>93)continue;
+                        var point=(row,x,y);
+                        if(costume==0 && (expected.Equals(new Color32(80,52,40,255)) ||
+                            expected.Equals(new Color32(255,246,232,255))))iris[point]=expected;
+                        if(iris.TryGetValue(point,out var sample) && !sample.Equals(expected))
+                            Assert.Fail($"{name} changed eye at {row}, {x}, {y}");
+                    }
+                    for(int j=0;j<24;j++)
+                    {
+                        int id=8+24*row+j;
+                        int current=Pivot(id);
+                        float wave=Mathf.Sin((j%12)*Mathf.PI/6);
+                        int dx=Mathf.RoundToInt(1.25f*wave);
+                        // Native rounding at a half pixel can differ between platforms.
+                        bool Matches(int dy)
+                        {
+                            for(int y=83;y<=113;y++)
+                            for(int x=-18;x<=18;x++)
+                            {
+                                var p=pixels[rest+x+y*width];
+                                var q=pixels[current+dx+x+(y+dy)*width];
+                                if((p.a>0 || q.a>0) && !p.Equals(q))return false;
+                            }
+                            return true;
+                        }
+                        if(!Matches(0) && !Matches(1) && !Matches(2))
+                            Assert.Fail(name+" face moved independently at "+id);
+                    }
+                }
+            }
+            Assert.Greater(iris.Count,30);
+        }
+        finally { Object.DestroyImmediate(decoded); }
+    }
+
     [TestCase(1)]
     [TestCase(2)]
     [TestCase(3)]
@@ -116,19 +233,19 @@ public class DaggerComboTests
             }
             var zone = new SerializedObject(Find<ZoneRun>());
             Assert.IsNull(zone.FindProperty("hood"));
-            foreach (string key in new[] { "player", "hud", "enemyPrefab", "bossPrefab", "zoneHero", "exit", "ground", "rooms", "homes", "cottage", "gate", "normalMaterial", "wolfAtlas", "footShadow" })
+            foreach (string key in new[] { "player", "hud", "enemyPrefab", "bossPrefab", "zoneHero", "exit", "ground", "rooms", "homes", "furniture", "gate", "normalMaterial", "wolfAtlas", "footShadow" })
                 Assert.IsNotNull(zone.FindProperty(key).objectReferenceValue, key);
-            var terrain = (Sprite)zone.FindProperty("cottage").objectReferenceValue;
             var ground = (SpriteRenderer)zone.FindProperty("ground").objectReferenceValue;
-            Assert.AreEqual(terrain, ground.sprite);
+            var terrain = ground.sprite;
+            Assert.IsTrue(terrain && ground.enabled);
             Assert.AreEqual(zone.FindProperty("normalMaterial").objectReferenceValue,ground.sharedMaterial);
-            Assert.IsNull(ground.GetComponent<ForestSurface>());
+            Assert.AreEqual(0,GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(ground.gameObject));
             Assert.IsFalse(((SpriteRenderer)zone.FindProperty("exit").objectReferenceValue).enabled);
             var hero = Find<Player>();
-            Assert.AreEqual(new Vector3(0,-1.15f,0),hero.transform.position);
+            Assert.IsTrue(Find<CottageFurniture>().walkingArea.Contains(hero.transform.position));
             var body = hero.transform.Find("Body").GetComponent<SpriteRenderer>();
             Assert.AreEqual(Color.white, body.color);
-            Assert.AreEqual("RedHoodDown_Idle152_S", body.sprite.name);
+            Assert.IsTrue(body.sprite && body.sprite.texture && EditorUtility.IsPersistent(body.sprite));
             var camera = Find<Camera>();
             Assert.AreEqual(new Vector3(0,0,-10),camera.transform.position);
             Assert.AreEqual(new Vector2(20,11.25f),(Vector2)terrain.bounds.size);

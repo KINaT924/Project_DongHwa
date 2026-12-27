@@ -52,6 +52,7 @@ public class CampPlayerPlayTests
         TrialJourney.Begin(deck,true,713);
         yield return SceneManager.LoadSceneAsync("Run");
         yield return null;
+        yield return CottageFixture.Equip();
         Object.FindFirstObjectByType<ZoneRun>().enabled=false;
         player=Object.FindFirstObjectByType<Player>();
         var hood=player.Character;
@@ -136,27 +137,27 @@ public class CampPlayerPlayTests
         Send(Vector2.right);
         yield return null;
         yield return null;
-        SpriteRenderer steel=null;
-        foreach(var s in player.GetComponentsInChildren<SpriteRenderer>())
-            if(s.name=="Tempered steel")steel=s;
-        Assert.IsTrue(steel && steel.enabled);
-        Assert.AreEqual("Edge200",steel.sprite.texture.name);
+        var body=player.transform.Find("Body").GetComponent<SpriteRenderer>();
+        Assert.AreEqual("Gait30",body.sprite.texture.name);
         player.HoodDown=true;
         yield return null;
         yield return null;
-        Assert.AreEqual("Edge201",steel.sprite.texture.name);
+        Assert.AreEqual("Gait60",body.sprite.texture.name);
         Send(Vector2.right,GamepadButton.South,Vector2.right);
         yield return new WaitForSeconds(.1f);
-        Assert.IsTrue(player.CampRolling && steel.enabled);
-        Assert.AreEqual("Roll cloak",steel.transform.parent.name);
+        var coat=player.transform.Find("Roll cloak").GetComponent<SpriteRenderer>();
+        Assert.IsTrue(player.CampRolling && coat.enabled);
+        Assert.AreEqual("Gait60",coat.sprite.texture.name);
         Send(Vector2.right);
         yield return new WaitForSeconds(.38f);
         Assert.IsFalse(player.CampRolling);
-        Assert.AreNotEqual("Roll cloak",steel.transform.parent.name);
+        Assert.IsFalse(coat.enabled);
+        Assert.AreEqual("Gait60",body.sprite.texture.name);
         Assert.IsTrue(player.SelectSlot(0));
         yield return null;
         yield return null;
-        Assert.IsFalse(steel.enabled);
+        Assert.IsFalse(coat.enabled);
+        Assert.AreEqual("Gait00",body.sprite.texture.name);
         Assert.Zero(player.RollingHits);
     }
 

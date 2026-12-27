@@ -1,5 +1,7 @@
 # 동화 | 붉은 숲의 세 장소와 세 검
 
+> **보존 자료**　아래 수치와 검증 결과는 이 버전의 제작 당시 기록이다. 현재 구현과 공개 목표는 [12월 27일 데모 기준](README.md)에서 확인한다. `Builds/` 아래 경로는 이번 복구본에 없는 당시의 로컬 산출물이다.
+
 [플레이 영상](Demo/Bramble/Resonance.mp4) · [원화와 시트 제작 기록](BrambleArt.md) · [이전 숲과 18개 조합](Gloam.md)
 
 ## 첫 도전
@@ -63,7 +65,7 @@ Hymn은 개선 중에, Vigil은 구르기 판정을 수정한 뒤에 각각 18�
 
 ## Windows 실행본
 
-[Win64 ZIP](../Builds/BrambleQA/Bramble-Win64.zip) · [실행 파일](../Builds/Bramble/DongHwa.exe) · [플레이 모드 결과](../Builds/BrambleQA/FinalPlay.xml) · [편집 모드 결과](../Builds/BrambleQA/FinalEdit.xml)
+Win64 ZIP (`Builds/BrambleQA/Bramble-Win64.zip`) · 실행 파일 (`Builds/Bramble/DongHwa.exe`) · 플레이 모드 결과 (`Builds/BrambleQA/FinalPlay.xml`) · 편집 모드 결과 (`Builds/BrambleQA/FinalEdit.xml`)
 
 ZIP 전체를 별도 폴더에 풀고 DongHwa.exe를 실행한다. 일반 실행은 프로젝트의 기존 사운드 설정을 사용한다. 무음으로 확인하려면 압축을 푼 폴더의 PowerShell에서 `./DongHwa.exe -donghwaMute`로 실행한다. 이 빌드는 기존 환경설정과 첫 실행 여부를 분리하기 위해 Unity 제품명을 DongHwaBramble로 지정했다. 공개용 저장 데이터 경로는 별도로 확정해야 한다.
 
@@ -71,4 +73,4 @@ ZIP 전체를 별도 폴더에 풀고 DongHwa.exe를 실행한다. 일반 실행
 - 8개 시드에서 무기당 14회, 총 42회 귀환했다. 18개 조합은 두 묶음 모두 각각 조합 효과와 추가 공격 적중이 1회 이상 있었다. 같은 시드의 시간 간격을 바꾸면 적중 횟수나 체력이 달라졌다. 결과의 완전한 일치까지 보장하지 않는다.
 - 압축 파일에는 실행에 필요한 195개 파일이 들어 있다. 압축 내부 각 파일과 실행 폴더 원본의 SHA-256을 대조했다. 디버그 정보 폴더는 제외했다.
 - ZIP SHA-256 `40A4D47AE610641185E5B2899EC4EA12D23D5E59001B1B9D8C62BD1A0CE132BF`
-- Windows Direct3D 11에서 입력 없이 무음으로 15분 20초간 대기했다. 10초 간격으로 측정한 프로세스 작업 집합은 첫 측정 223MiB, 마지막 227MiB였다. 실행 로그에 오류나 예외가 없었다. 검사 종료 시 해당 프로세스를 강제로 종료했으므로 정상 종료 시 저장이나 전투 중 메모리 사용량은 별도 검증이 필요하다. [실행 로그](../Builds/BrambleQA/WinReady.log) · [메모리 기록](../Builds/BrambleQA/WinReady.log.stats)
+- Windows Direct3D 11에서 입력 없이 무음으로 15분 20초간 대기했다. 10초 간격으로 측정한 프로세스 작업 집합은 첫 측정 223MiB, 마지막 227MiB였다. 실행 로그에 오류나 예외가 없었다. 검사 종료 시 해당 프로세스를 강제로 종료했으므로 정상 종료 시 저장이나 전투 중 메모리 사용량은 별도 검증이 필요하다. 실행 로그 (`Builds/BrambleQA/WinReady.log`) · 메모리 기록 (`Builds/BrambleQA/WinReady.log.stats`)

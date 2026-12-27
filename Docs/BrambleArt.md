@@ -1,6 +1,6 @@
 # 붉은 숲 원화와 동작 시트 제작 기록
 
-이번에 imagegen으로 생성한 원화는 Assets/_Project/Resources 안의 Bramble 접두사 PNG 11개다. 기존 게임의 늑대 여섯 종은 같은 폴더의 동명 원본 PNG를 입력으로 사용했다. 덮어쓰지 않고 새 행을 별도로 읽어 원본과 비교할 수 있도록 했다.
+이번에 imagegen으로 생성한 원화는 [적](../Assets/_Project/Art/Enemies/Resources)과 [환경](../Assets/_Project/Art/Environment/Resources) 폴더의 Bramble 접두사 PNG 11개다. 기존 게임의 늑대 여섯 종은 적 폴더의 동명 원본 PNG를 입력으로 사용했다. 덮어쓰지 않고 새 행을 별도로 읽어 원본과 비교할 수 있도록 했다.
 
 - 건물과 식생은 BrambleGardens.cs에서 각 그림의 밑동을 기준으로 잘라 쓴다. 배경은 CampScenery.cs, 실제 발밑 판정은 ForestReach.cs에서 정한다.
 - 동작 시트는 한 줄에 네 장씩 이동, 경계, 공격, 피격과 쓰러짐 순이다. Tools/MeasurePack.ps1로 투명 여백을 측정해 .bytes를 다시 만든 뒤 HuntAtlas.cs에서 검토한다. 지휘관이 넘어지는 두 셀은 외투와 장갑이 맞닿아 메시 경계를 따로 잡았다.

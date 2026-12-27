@@ -4,7 +4,7 @@ import { writeFileSync } from 'node:fs';
 import { deflateSync, crc32 } from 'node:zlib';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 const bakingCamp=!!process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url;
-const out=fileURLToPath(new URL('../Assets/_Project/Resources/', import.meta.url));
+const output=category=>fileURLToPath(new URL('../Assets/_Project/Art/'+category+'/Resources/', import.meta.url));
 const {floor,ceil,round,abs,min,max,exp,sqrt,sin,cos,PI,pow,hypot} = Math;
 let seed=451825;
 const rand=()=>((seed=Math.imul(1664525,seed)+1013904223|0)>>>0)/4294967296;
@@ -23,12 +23,12 @@ const gold=pal('180f20 2f1722 5e2b2c 864330 bb733d dfa657 ffdf8e fff5cc');
 const ink=bark[0];
 let W,H,P,X,Y;
 function surface(w,h){W=w;H=h;P=Buffer.alloc(w*h*4);X=Y=0}
-function save(name){
+function save(name,category='Environment'){
   function uint(n){let b=Buffer.alloc(4);b.writeUInt32BE(n);return b}
   function chunk(tag,d){let body=Buffer.concat([Buffer.from(tag),d]);return Buffer.concat([uint(d.length),body,uint(crc32(body))])}
   const raw=Buffer.alloc(H*(W*4+1));
   for(let y=0;y<H;y++)P.copy(raw,y*(W*4+1)+1,y*W*4,(y+1)*W*4);
-  writeFileSync(out+name+'.png',Buffer.concat([Buffer.from('89504e470d0a1a0a','hex'),
+  writeFileSync(output(category)+name+'.png',Buffer.concat([Buffer.from('89504e470d0a1a0a','hex'),
     chunk('IHDR',Buffer.concat([uint(W),uint(H),Buffer.from([8,6,0,0,0])])),
     chunk('IDAT',deflateSync(raw)),chunk('IEND',Buffer.alloc(0))]));
 }

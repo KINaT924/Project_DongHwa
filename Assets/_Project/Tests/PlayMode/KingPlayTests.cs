@@ -32,6 +32,7 @@ public class KingPlayTests
         Time.captureDeltaTime = 1f/60;
         yield return SceneManager.LoadSceneAsync("Run");
         yield return null;
+        yield return CottageFixture.Equip();
 
         // The cottage has no spawner. Use its actual player, input map and loaded boss prefab.
         player = Object.FindFirstObjectByType<Player>();
@@ -46,6 +47,7 @@ public class KingPlayTests
         king.Init(player,1200,18);
         king.SetKing(_ => null);
         Assert.IsTrue(king.King);
+        Assert.AreEqual("King",king.transform.Find("Body").GetComponent<SpriteRenderer>().sprite.texture.name);
         AimRight();
         yield return WaitForWindup();
         warning = GameObject.Find("King's reach").GetComponent<SpriteRenderer>();

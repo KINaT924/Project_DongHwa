@@ -31,6 +31,7 @@ namespace DongHwa.Common
                 var roll=map.AddAction("CampRoll",InputActionType.Button);
                 roll.AddBinding("<Keyboard>/space");
                 roll.AddBinding("<Gamepad>/buttonSouth");
+                roll.performed += UseMouse;
                 // Free-roam confirmation must never share the roll button.
                 var visit=map.AddAction("Visit",InputActionType.Button);
                 visit.AddBinding("<Keyboard>/f");
@@ -43,10 +44,30 @@ namespace DongHwa.Common
             pointer.performed += UseMouse;
             this["Attack"].performed += UseMouse;
             this["Guard"].performed += UseMouse;
+            this["Skill"].performed += UseMouse;
+            this["Slot1"].performed += UseMouse;
             map.Enable();
         }
 
         public InputAction this[string name] => map.FindAction(name, true);
+
+        // Unity also reads Alt+Enter to switch window modes. Keep a quick tap
+        // (including release in the same input update) out of confirmation menus.
+        static bool AltHeld(Keyboard keys) => keys.altKey.isPressed || keys.altKey.wasReleasedThisFrame;
+        public static bool EnterPressed(bool includeNumpad=false) =>
+            Keyboard.current is Keyboard keys &&
+            (keys.enterKey.wasPressedThisFrame || includeNumpad && keys.numpadEnterKey.wasPressedThisFrame) &&
+            !AltHeld(keys);
+
+        static bool Confirmed(InputAction action)
+        {
+            if(!action.WasPressedThisFrame()) return false;
+            if(action.activeControl?.device is Gamepad) return true;
+            var keys=Keyboard.current;
+            return keys==null || !keys.enterKey.wasPressedThisFrame || !AltHeld(keys);
+        }
+        public bool InteractPressed => Confirmed(this["Interact"]);
+        public bool VisitPressed => Confirmed(this["Visit"]);
 
         // No rotation relative to aim. Keep analog speed and normalize diagonals.
         public Vector2 Movement => Vector2.ClampMagnitude(move.ReadValue<Vector2>(), 1);

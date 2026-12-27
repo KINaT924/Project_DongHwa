@@ -50,7 +50,7 @@
 
 ## 5. 아트 목록
 
-경로는 모두 `Assets/_Project/Art/ChessBoard/` 아래다. 크기는 픽셀 기준이다. 프레임이 여러 장인 것은 `_00`, `_01`처럼 번호를 붙인다.
+경로는 모두 `Archive/BeforeSceneEditing/Assets/_Project/Art/ChessBoard/` 아래다. 크기는 픽셀 기준이다. 프레임이 여러 장인 것은 `_00`, `_01`처럼 번호를 붙인다.
 
 ### 배경과 손
 

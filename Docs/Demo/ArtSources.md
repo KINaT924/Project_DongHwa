@@ -2,9 +2,17 @@
 
 [아트 기준](../Art_Concept.md) · [도입부](../Tutorial_Art_Brief.md) · [변경 기록](../Change_Summary.md)
 
-아래 네 파일은 내장 이미지 생성 도구 `image_gen`으로 제작했다. 각 항목에 게임에서 사용하는 PNG와 실제 입력문을 남긴다. 운영자와 테이블은 한 배경에 그려져 있다. 카드의 뒷면과 넘김, 공개 순서, 이름과 대사는 [카드 UI](../../Assets/_Project/Scripts/Hub/CardTable.cs)에서 따로 그린다. [방 전환](../../Assets/_Project/Scripts/Zone/ZoneRun.cs)에서 사용하는 지도는 왼쪽 위부터 행별로 읽는다.
+아래 네 파일은 내장 이미지 생성 도구 `image_gen`으로 제작했다. 각 항목에 게임에서 사용하는 PNG와 실제 입력문을 남긴다. 운영자와 테이블은 한 배경에 그려져 있다. 카드의 뒷면과 넘김, 공개 순서, 이름과 대사는 [카드 UI](../../Assets/_Project/Scripts/Hub/CardTable.cs)에서 따로 그린다. [방 전환](../../Assets/_Project/Scripts/Zone/Flow/ZoneRun.cs)에서 사용하는 지도는 왼쪽 위부터 행별로 읽는다.
 
 주인공은 사용자가 제공한 [픽셀 원화](../../Assets/_Project/Art/Characters/ScarfHeroine/HeroinePixelArt.png)와 [Pixel152](../../Assets/_Project/Art/Characters/ScarfHeroine8Way/Pixel152)를 기준으로 한다. [보행과 부상 연기](../../Assets/_Project/Art/Characters/ScarfHeroine8Way/Pixel152/Walk)는 원본을 직접 연결했다. [실신·회복](../../Tools/BakeCollapse152.ps1)과 [전투](../../Tools/BakeCombat.ps1)는 대기와 부상 시트에서 얼굴·의상 등 필요한 부위를 가져와 동작별로 조립했다. [8방향 비교](Directions.png) · [보행](Steps.gif) · [회전](Turn.gif) · [플레이 영상](Prologue.mp4)
+
+## 왕의 방과 빨간 망토의 유령
+
+PowerShell 7에서 `./Tools/BakeCombat.ps1 -Coda`로 두 시트를 생성한다. [전수 동작](../../Tools/CodaPoses.cs)의 [유령](../../Assets/_Project/Art/Characters/Resources/CodaActors.png)은 128×144픽셀 12칸 한 줄이다. 기본 자세에서 고개를 숙인 자세로 갔다가 되짚는다. [무기](../../Assets/_Project/Art/Characters/Resources/CodaSteel.png)는 80×112픽셀 4열 3행이다. 열 순서는 단검·대검·한손검·쌍검이며 행은 위부터 기본·첫 각성·공명이다. 단검은 기본 행을 쓴다.
+
+[SwordFarewell](../../Assets/_Project/Scripts/Zone/Ending/SwordFarewell.cs)이 같은 방 안에서 검과 유령의 방향, 끄덕임, 이동과 흡수를 그린다. 모험가는 플레이어의 기본 캐릭터를 그대로 사용한다. [결과](../../Assets/_Project/Scripts/Zone/Ending/DemoEnding.cs)는 기존 VelvetCrests와 VelvetBinding을 사용한다. [단검](Farewell/World03_Sword.png) · [인사](Farewell/World04_Bow.png) · [접근](Farewell/World05_Flight.png) · [흡수](Farewell/World06_Transfer.png)
+
+이전 제작 자료의 원본과 입력문은 아래에 정리했다.
 
 ## 운영자의 방
 
@@ -16,7 +24,7 @@ Create the final game background artwork for a Korean 16-bit gothic storybook ac
 
 ## 여섯 장의 앞면
 
-[TrialFaces.png](../../Assets/_Project/Art/RedHood/TrialFaces.png)
+[TrialFaces.png](../../Archive/BeforeSceneEditing/Assets/_Project/Art/RedHood/TrialFaces.png)
 
 ```text
 A game sprite atlas of SIX separate card-face illustrations, no words, no numbers. SQUARE output. Strict grid exactly 3 equal columns by 2 equal rows, adjacent full bleed tall rectangles 2:3, with boundaries EXACTLY at x=one third, two thirds, y=one half. No gaps, no labels, no card borders, no frames. Six centered, instantly readable solitary emblems of folk stories. Handcrafted gothic fairytale pixel art, genuine crisp dark 16-bit clusters, detailed but strong silhouettes with tiny warm gold glints and highlights, rich velvet dark backgrounds with mood light. Each emblem large centered, occupies middle 65% of own cell, clearance all sides for cropping. Upper LEFT: an EMPTY vivid crimson red hooded riding cloak with a gold clasp hung upon a dark thorny branch, blood red color on night forest. Upper MIDDLE: magical tall twisting green beanstalk vine with bean pods reaching up through moonlit clouds. Upper RIGHT: a SINGLE luminous glass slipper on midnight blue velvet with stars. Lower LEFT: an antique brass pocket watch with a curling chain on deep plum diamond suit velvet. Lower MIDDLE: an eerie small gingerbread cottage steep icing roof glowing orange windows in dark woods. Lower RIGHT: a slender golden flute with a violet flowing ribbon diagonal on dark petrol blue background with floating little sparks. No characters, no faces, no text, no numerals, numbers or letters anywhere. Six isolated cells, dark jewel toned stylistically consistent, 3 columns by 2 rows.

@@ -5,13 +5,18 @@ namespace DongHwa.Hub
 {
     // DealerHall's wick and glove positions are measured in source pixels, from
     // the upper left. Everything follows the world camera during the pull-back.
+    [System.Serializable]
     sealed class HallAtmosphere : System.IDisposable
     {
-        readonly SpriteRenderer room, hand, felt;
-        readonly SpriteRenderer[] flames = new SpriteRenderer[14], glints = new SpriteRenderer[4];
-        readonly Light2D[] lights = new Light2D[4];
-        readonly Sprite flame, pixel, glove, rail;
-        readonly Texture2D fire;
+        [SerializeField] SpriteRenderer[] flames = new SpriteRenderer[14];
+        [SerializeField] Light2D[] lights = new Light2D[4];
+        SpriteRenderer room, hand, felt;
+        readonly SpriteRenderer[] glints = new SpriteRenderer[4];
+        readonly float[] brightness = new float[4];
+        readonly Color[] tints = new Color[14];
+        readonly Vector3[] size = new Vector3[14];
+        readonly Quaternion[] rotation = new Quaternion[14];
+        Sprite pixel, glove, rail;
         int flameFrame = -1;
 
         Vector3 At(float x, float y)
@@ -29,55 +34,21 @@ namespace DongHwa.Hub
             return part;
         }
 
-        Light2D Candlelight(int x, int y)
-        {
-            var light = new GameObject("Candlelight").AddComponent<Light2D>();
-            light.transform.SetParent(room.transform, false);
-            light.transform.localPosition = At(x, y);
-            light.lightType = Light2D.LightType.Point;
-            light.shadowsEnabled = false;
-            light.pointLightInnerRadius = .25f;
-            light.pointLightOuterRadius = 2.1f;
-            light.color = new Color(1, .53f, .17f);
-            return light;
-        }
 
-        public HallAtmosphere(SpriteRenderer backdrop)
+        public void Bind(SpriteRenderer backdrop)
         {
             room = backdrop;
             float ppu = room.sprite.pixelsPerUnit;
-            fire = new Texture2D(7, 21, TextureFormat.RGBA32, false)
-                { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
-            for (int y = 0; y < fire.height; y++)
-            for (int x = 0; x < fire.width; x++)
-            {
-                int d = Mathf.Abs(x - 3);
-                int width = y < 3 ? 1 : y < 8 ? 3 : y < 13 ? 2 : y < 17 ? 1 : 0;
-                fire.SetPixel(x, y, d > width ? new Color32(0, 0, 0, 0) :
-                    d == width ? new Color32(255, 125, 24, 196) :
-                    y < 10 && d < 2 ? new Color32(255, 255, 220, 255) : new Color32(255, 209, 69, 255));
-            }
-            fire.Apply(false, true);
-            flame = Sprite.Create(fire, new Rect(0, 0, 7, 21), new Vector2(.5f, 0), ppu, 0, SpriteMeshType.FullRect);
             pixel = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 1, 1), Vector2.one * .5f, ppu, 0, SpriteMeshType.FullRect);
-            Vector2Int[] wicks =
+            for (int i = 0; i < lights.Length; i++)
+                if (lights[i]) brightness[i] = lights[i].intensity;
+            for (int i = 0; i < flames.Length; i++)
             {
-                new(304, 230), new(322, 223), new(344, 200), new(375, 222),
-                new(121, 396), new(150, 364), new(172, 412)
-            };
-            for (int side = 0; side < 2; side++)
-            {
-                int X(int x) => side == 0 ? x : (int)room.sprite.rect.width - x;
-                for (int i = 0; i < wicks.Length; i++)
-                {
-                    var f = Layer("Flame", flame, 1);
-                    f.transform.localPosition = At(X(wicks[i].x), wicks[i].y);
-                    flames[side * wicks.Length + i] = f;
-                }
-                lights[side * 2] = Candlelight(X(340), 212);
-                lights[side * 2 + 1] = Candlelight(X(148), 391);
+                if (!flames[i]) continue;
+                size[i] = flames[i].transform.localScale;
+                rotation[i] = flames[i].transform.localRotation;
+                tints[i] = flames[i].color;
             }
-
             // Lift the painted glove itself. Only during the lift, cover the
             // fingertips with a sliver of the same rail and felt to their right.
             var s = room.sprite;
@@ -102,23 +73,25 @@ namespace DongHwa.Hub
         {
             for (int i = 0; i < lights.Length; i++)
             {
+                if (!lights[i]) continue;
                 float seed = i * 3.71f + .77f;
                 float gust = Mathf.PerlinNoise(seed, seconds * 2.4f);
                 float flutter = Mathf.PerlinNoise(seed + 11, seconds * 8.5f);
-                lights[i].intensity = .12f + gust * .45f + flutter * .22f;
+                lights[i].intensity = brightness[i] * ((.12f + gust * .45f + flutter * .22f) / .46f);
             }
             int frame = Mathf.FloorToInt(seconds * 15);
             if (frame == flameFrame) return;
             flameFrame = frame;
             for (int i = 0; i < flames.Length; i++)
             {
+                if (!flames[i]) continue;
                 float t = frame / 15f + i * .19f;
                 float height = Mathf.PerlinNoise(i * 4.4f + .41f, t * 6.7f);
                 float bend = Mathf.PerlinNoise(i * 5.3f, t * 4.6f) - .5f;
                 var f = flames[i];
-                f.transform.localRotation = Quaternion.Euler(0, 0, bend * 32);
-                f.transform.localScale = new Vector3(1, .7f + height * .84f, 1);
-                f.color = new Color(1, 1, 1, .5f + height * .42f);
+                f.transform.localRotation = rotation[i] * Quaternion.Euler(0, 0, bend * 32);
+                f.transform.localScale = Vector3.Scale(size[i], new Vector3(1, .7f + height * .84f, 1));
+                f.color = tints[i] * new Color(1, 1, 1, .5f + height * .42f);
             }
         }
 
@@ -155,8 +128,6 @@ namespace DongHwa.Hub
 
         public void Dispose()
         {
-            Object.Destroy(fire);
-            Object.Destroy(flame);
             Object.Destroy(pixel);
             Object.Destroy(glove);
             Object.Destroy(rail);

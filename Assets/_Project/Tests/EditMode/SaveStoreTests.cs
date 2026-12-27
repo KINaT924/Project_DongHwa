@@ -85,6 +85,60 @@ public class SaveStoreTests
         Assert.AreEqual(future, File.ReadAllText(Main));
     }
 
+    [TestCase(".tmp")]
+    [TestCase(".bak")]
+    public void FutureRecoveryFile_BlocksWriteButKeepsReadableMain(string suffix)
+    {
+        Assert.IsTrue(store.RecordClear());
+        string committed = File.ReadAllText(Main);
+        const string future = "{\"version\":99,\"zoneClears\":7,\"savedAtUtcTicks\":1}";
+        File.WriteAllText(Main + suffix, future);
+        Assert.IsFalse(store.RecordClear());
+        Assert.AreEqual(committed, File.ReadAllText(Main));
+        Assert.AreEqual(future, File.ReadAllText(Main + suffix));
+        Assert.AreEqual(1, new SaveStore(directory).Load().zoneClears);
+    }
+
+    [Test]
+    public void FailedCommit_DoesNotReappearAsAnotherClearAfterRestart()
+    {
+        Assert.IsTrue(store.RecordClear());
+        Assert.IsTrue(store.RecordClear());
+        File.WriteAllText(Main, "{");
+        // 정상 백업 1회로 복구한 뒤 새 임시본을 다 쓴 시점에 파일 교체만 실패시킨다.
+        Directory.CreateDirectory(Main + ".corrupt");
+        Assert.IsFalse(store.RecordClear());
+        Assert.IsFalse(File.Exists(Main + ".tmp"));
+        var reopened = new SaveStore(directory);
+        Assert.AreEqual(1, reopened.Load().zoneClears);
+        Directory.Delete(Main + ".corrupt");
+        Assert.IsTrue(reopened.RecordClear());
+        Assert.AreEqual(2, new SaveStore(directory).Load().zoneClears);
+    }
+
+    [Test]
+    public void RepeatedDamage_KeepsBothOriginals()
+    {
+        File.WriteAllText(Main, "{");
+        Assert.IsTrue(store.RecordClear());
+        Assert.AreEqual(1, store.Load().zoneClears);
+        File.WriteAllText(Main, "{}");
+        Assert.IsTrue(store.RecordClear());
+        Assert.AreEqual("{", File.ReadAllText(Main + ".corrupt"));
+        var archives = Array.FindAll(Directory.GetFiles(directory, "save.json.corrupt*"),
+            file => Path.GetFileName(file) != "save.json.corrupt");
+        Assert.AreEqual(1, archives.Length);
+        Assert.AreEqual("{}", File.ReadAllText(archives[0]));
+    }
+
+    [Test]
+    public void CounterOverflow_PreservesLastCommittedSave()
+    {
+        Assert.IsTrue(store.Save(new SaveData { zoneClears = int.MaxValue }));
+        Assert.IsFalse(store.RecordClear());
+        Assert.AreEqual(int.MaxValue, new SaveStore(directory).Load().zoneClears);
+    }
+
     [Test]
     public void BlockedTemp_DoesNotLoseCommittedData()
     {

@@ -11,32 +11,21 @@ namespace DongHwa.Tutorial
     public class TutorialIntro : MonoBehaviour
     {
         const float Ppu = 32f;
-        [SerializeField] Camera cam;
+        [SerializeField] internal Camera cam;
         [SerializeField] SpriteRenderer trail;
+        [Tooltip("BirchTrail의 Sprite가 첫 장과 같을 때 재생합니다. 다른 배경은 그대로 표시합니다.")]
         [SerializeField] Sprite[] trailWind;
         [SerializeField] float windFps = 6f;
-        [SerializeField] SpriteRenderer gate;
+        [SerializeField] internal SpriteRenderer gate;
         [SerializeField] Sprite interior;
-        [SerializeField] Light2D gateLight;
-        [SerializeField] float gateLightIntensity = .54f;
-        [SerializeField] SpriteRenderer hero;
-<<<<<<< Updated upstream
-=======
-<<<<<<< HEAD
-=======
->>>>>>> Stashed changes
-        StrideView stride;
-        [Tooltip("위쪽(N) 걷기 시트가 없을 때 사용할 8장과 정지 자세 1장")]
-        [SerializeField] Sprite[] walkNorth;
-        [SerializeField] float walkFps = 16f;
-
-        [Header("UI")]
->>>>>>> 619de1137a812a3782045e65a7f54af7f3d93b36
+        [SerializeField] internal Light2D gateLight;
+        [SerializeField] internal SpriteRenderer hero;
         [SerializeField] RectTransform bubble;
-        [SerializeField] Image fade;
-        [SerializeField] float startY = -6.3f;
-        [SerializeField] float restY = -1.9f;
-        [SerializeField] float discoverY = 7.6f;
+        [SerializeField] internal Image fade;
+        [Header("서장 동선 · Hero는 비틀거리며 멈추는 지점")]
+        [SerializeField] internal Transform startPoint, sightPoint;
+        [SerializeField] internal Light2D moon;
+        [SerializeField] internal SpriteRenderer[] canopy;
         [SerializeField] string nextScene = "TrialHall";
 
         public enum Moment { Trail, Discovery, Approach, Push, Squeeze, Exit }
@@ -49,41 +38,38 @@ namespace DongHwa.Tutorial
         TrailEffects effects;
         StoneGate door;
         VisionVeil veil;
-        Vector2 feet;
+        Vector2 feet, rest, cameraStart;
+        float gateLightIntensity;
+        float startY => startPoint.position.y;
+        float restY => rest.y;
+        float discoverY => sightPoint.position.y;
         float elapsed, cameraY, panSpeed, pressure, wideShot;
         float moonlight = 1;
-        bool leaving;
+        bool leaving, animateTrail;
 
         void Awake()
         {
             viewport = new StoryViewport(fade.GetComponentInParent<Canvas>());
             controls = new GameplayInput();
             bubble.gameObject.SetActive(false);
-<<<<<<< Updated upstream
-            hero.transform.position = new Vector3(0, startY);
-            if (Resources.Load<Texture2D>("HeroStride"))
-            {
-                stride = new StrideView(hero);
-                stride.Draw(Vector2.up,Vector2.zero,0);
-            }
-            else hero.sprite = HeroWalk.Idle(walkNorth);
-        }
-
-=======
-<<<<<<< HEAD
             SkipHint.Create(fade);
             veil = VisionVeil.Create(fade);
             // PixelPerfectCamera resets the orthographic size immediately before
             // rendering. The prologue controls its own zoom and snaps feet to PPU.
             if (cam.TryGetComponent<PixelPerfectCamera>(out var pixelCamera)) pixelCamera.enabled = false;
             wideShot = cam.orthographicSize;
-            feet = new Vector2(-.35f, startY);
+            cameraStart = cam.transform.position;
+            cameraY = cameraStart.y;
+            rest = hero.transform.position;
+            feet = startPoint.position;
+            effects = new TrailEffects(transform, moon, canopy, feet, hero.transform.position);
             hero.transform.position = feet;
             stride = new StrideView(hero);
             stride.DrawInjured(Vector2.zero, 0);
-            effects = new TrailEffects(transform, gateLight, feet);
+            gateLightIntensity = gateLight.intensity;
             door = new StoneGate(gate, interior);
             gateLight.intensity = 0;
+            animateTrail = trailWind.Length > 0 && trailWind[0] == trail.sprite;
             fade.color = Color.black;
         }
 
@@ -95,70 +81,18 @@ namespace DongHwa.Tutorial
             controls?.Dispose();
         }
 
-=======
-            hero.transform.position = new Vector3(0, startY);
-            if (Resources.Load<Texture2D>("HeroStride"))
-            {
-                stride = new StrideView(hero);
-                stride.Draw(Vector2.up,Vector2.zero,0);
-            }
-            else hero.sprite = HeroWalk.Idle(walkNorth);
-        }
-
->>>>>>> Stashed changes
-        void OnDestroy() => stride?.Dispose();
-
-        // 연출 전체 순서(위 설명과 같음). 괄호 안은 걸리는 시간.
->>>>>>> 619de1137a812a3782045e65a7f54af7f3d93b36
         IEnumerator Start()
         {
             StartCoroutine(Fade(1, 0, .55f));
-            yield return Climb(new Vector2(.26f, restY), 1.94f);
+            yield return Climb(rest, 1.94f);
             // 한 번 다리가 풀렸다가 다시 몸을 추스른다.
             for (float t = 0; t < .86f; t += Time.deltaTime)
             {
-<<<<<<< HEAD
                 stride.DrawStagger(t);
                 yield return null;
             }
             stride.DrawInjured(Vector2.zero, 0);
-            yield return Climb(new Vector2(-.32f, discoverY), 2.18f);
-=======
-                gate.sprite = gateFrames[i];
-                gateLight.intensity = gateLightIntensity * (i + 1) / gateFrames.Length;
-                yield return new WaitForSeconds(1f / gateFps);
-            }
-            yield return new WaitForSeconds(0.6f);
-
-            // 빛 속으로 걸어 들어가며(초속 1.5) 1.4초 동안 화면이 하얗게 덮인다.
-            StartCoroutine(Walk(enterY, 1.5f));
-            yield return Fade(Color.white, 0, 1, 1.4f);
-            SceneManager.LoadScene(nextScene);
-        }
-
-        // 주인공을 위쪽 targetY까지 speed(초당)로 걷게 한다. 도착하면 정지 자세.
-        // 걷기 그림: 걸은 거리 × walkFps / 3.5 장째. 3.5는 기준 걷기 속도라서, 빨리 걸으면 발도 빨리 움직인다.
-        IEnumerator Walk(float targetY, float speed)
-        {
-            var t = hero.transform;
-            float startY = t.position.y;
-            while (!Mathf.Approximately(t.position.y, targetY))
-            {
-                float before = t.position.y;
-                t.position = new Vector3(0, Mathf.MoveTowards(t.position.y, targetY, speed * Time.deltaTime));
-                float distance = Mathf.Abs(t.position.y - startY);
-                if (stride != null) stride.Draw(Vector2.up,Vector2.up*(t.position.y-before),Time.deltaTime);
-                else hero.sprite = HeroWalk.Step(walkNorth, distance * walkFps / 3.5f);
-                yield return null;
-            }
-            if (stride != null)
-            {
-                stride.Reset(Vector2.up);
-                stride.Draw(Vector2.up,Vector2.zero,0);
-            }
-            else hero.sprite = HeroWalk.Idle(walkNorth);
-        }
->>>>>>> 619de1137a812a3782045e65a7f54af7f3d93b36
+            yield return Climb(sightPoint.position, 2.18f);
 
             State = Moment.Discovery;
             bubble.gameObject.SetActive(true);
@@ -189,7 +123,7 @@ namespace DongHwa.Tutorial
             Enter(false);
         }
 
-        Vector2 AtDoor(int x, int y) => (Vector2)gate.transform.position + new Vector2(x, y) / Ppu;
+        Vector2 AtDoor(int x, int y) => gate.transform.TransformPoint(new Vector2(x, y) / Ppu);
 
         IEnumerator Climb(Vector2 target, float speed, bool limp = true)
         {
@@ -257,7 +191,8 @@ namespace DongHwa.Tutorial
         void Update()
         {
             elapsed += Time.deltaTime;
-            trail.sprite = trailWind[(int)(elapsed * windFps) % trailWind.Length];
+            if (animateTrail)
+                trail.sprite = trailWind[(int)(elapsed * windFps) % trailWind.Length];
             if (controls["Skip"].WasPressedThisFrame()) Enter(true);
         }
 
@@ -266,13 +201,15 @@ namespace DongHwa.Tutorial
             viewport.Apply(cam);
             // 앓는 걸음의 진동을 카메라에 그대로 전달하지 않는다.
             float top = gate.transform.position.y;
-            float aim = Mathf.InverseLerp(restY, discoverY, feet.y) * top;
+            float pan = Mathf.InverseLerp(restY, discoverY, feet.y);
+            float aim = Mathf.Lerp(cameraStart.y, top, pan);
             cameraY = Mathf.SmoothDamp(cameraY, aim, ref panSpeed, .24f);
             // 문틈을 따라 안으로 들어간다. 완전한 암전은 쓰러진 뒤 한 번만.
-            float crossing = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(13, 29, (feet.y - top) * Ppu));
+            float crossing = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(13, 29, gate.transform.InverseTransformPoint(feet).y * Ppu));
             // Match the hall's first frame at 2x: boots 88 screen pixels below center.
-            float focus = Mathf.Lerp(cameraY, top + (29 + 22) / Ppu, crossing);
-            float x = crossing * StoneGate.MaxGap / (2 * Ppu);
+            float focus = Mathf.Lerp(cameraY, AtDoor(0, 51).y, crossing);
+            float x = Mathf.Lerp(cameraStart.x, gate.transform.position.x, pan)
+                    + crossing * (AtDoor(StoneGate.MaxGap / 2, 0).x - gate.transform.position.x);
             cam.transform.position = new Vector3(x, Mathf.Round(focus * Ppu) / Ppu, cam.transform.position.z);
             cam.orthographicSize = Mathf.Lerp(wideShot, wideShot * .5f, crossing);
             if (crossing > 0 && !leaving)

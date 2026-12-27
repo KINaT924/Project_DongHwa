@@ -77,7 +77,7 @@ public static class BrambleAtlas
 }
 "@
 foreach($name in $Names){
-    $file=[IO.Path]::GetFullPath("$PSScriptRoot/../Assets/_Project/Resources/Bramble$name")
+    $file=[IO.Path]::GetFullPath("$PSScriptRoot/../Assets/_Project/Art/Enemies/Resources/Bramble$name")
     Write-Output $name
     [BrambleAtlas]::Measure("$file.png","$file.bytes")
     if(!(Test-Path -LiteralPath "$file.bytes.meta")){

@@ -191,4 +191,4 @@ public class PackArtist {
 }
 '@
 Add-Type -ReferencedAssemblies 'System.Drawing.Common','System.Drawing.Primitives','System.Private.Windows.Core','System.Private.Windows.GdiPlus' -TypeDefinition $source
-[PackArtist]::Bake((Join-Path $PSScriptRoot '../Assets/_Project/Resources/Werewolves.png'))
+[PackArtist]::Bake((Join-Path $PSScriptRoot '../Assets/_Project/Art/Enemies/Resources/Werewolves.png'))

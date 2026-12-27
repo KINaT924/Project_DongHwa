@@ -10,14 +10,17 @@ namespace DongHwa.Common
     {
         static Font font,display;
 
+        // Opening an intervening scene can unload a dynamic atlas while its Font still exists.
+        static bool Ready(Font face) => face && face.material && face.material.mainTexture;
+
         // Keep Korean body copy and the serif display face in separate dynamic atlases.
         public static Font Display
         {
             get
             {
-                if(!display)
+                if(!Ready(display))
                     display=Font.CreateDynamicFontFromOSFont(new[]{"Batang","바탕","AppleMyungjo","Noto Serif CJK KR","Malgun Gothic"},42);
-                return display ? display : Get(32);
+                return Ready(display) ? display : Get(32);
             }
         }
 
@@ -25,6 +28,6 @@ namespace DongHwa.Common
         // 이름 목록은 앞에서부터 찾는다: Windows → macOS → Linux 순.
         // size는 동적 글꼴의 기본 크기일 뿐이고, 실제 글자 크기는 각 Text의 fontSize를 따른다.
         public static Font Get(int size) =>
-            font ? font : font = Font.CreateDynamicFontFromOSFont(new[] { "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR" }, size);
+            Ready(font) ? font : font = Font.CreateDynamicFontFromOSFont(new[] { "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR" }, size);
     }
 }

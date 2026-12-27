@@ -49,6 +49,7 @@ public class WoodsSweepPlayTests
         TrialJourney.Begin(deck,true,713);
         yield return SceneManager.LoadSceneAsync("Run");
         yield return null;
+        yield return CottageFixture.Equip();
         Object.FindFirstObjectByType<ZoneRun>().enabled=false;
         player=Object.FindFirstObjectByType<Player>();
         var hood=player.Character;

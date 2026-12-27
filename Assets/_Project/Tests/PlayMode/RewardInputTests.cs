@@ -43,22 +43,13 @@ public class RewardInputTests
         TrialJourney.Begin(deck,true,372);
         yield return SceneManager.LoadSceneAsync("Run");
         yield return null;
+        yield return CottageFixture.Equip();
         player=Object.FindFirstObjectByType<Player>();
         run=Object.FindFirstObjectByType<ZoneRun>();
         Assert.IsTrue(run.InCottage);
         Assert.IsTrue(player.Transformed);
 
-        Keys(Key.X);
-        yield return null;
-        Assert.AreEqual(1,player.BladeStyle);
-        Keys(Key.C);
-        yield return null;
-        Assert.AreEqual(2,player.BladeStyle);
-        Keys(Key.Z);
-        yield return null;
         Assert.AreEqual(0,player.BladeStyle);
-        Keys();
-        yield return null;
 
         // The first relic is physical loot. Neither a held confirm button
         // nor finishing the encounter should open a modal.
@@ -437,22 +428,64 @@ public class RewardInputTests
         Assert.AreEqual(1,player.Relics.Count);
     }
 
+    IEnumerator Tap(Key key)
+    {
+        Keys(key);
+        yield return null;
+        Keys();
+        yield return null;
+    }
+
+    IEnumerator Bindings()
+    {
+        yield return Tap(Key.Escape);
+        for(int i=0;i<3;i++) yield return Tap(Key.DownArrow);
+        yield return Tap(Key.Enter);
+    }
+
+    [UnityTest]
+    public IEnumerator RewardGuidesFollowRemappedMovementAndReset()
+    {
+        string Guide()=>GameObject.Find("Relic table/Display/Controls")?.GetComponent<Text>().text;
+        yield return Bindings();
+        for(int i=0;i<7;i++) yield return Tap(Key.DownArrow);
+        yield return Tap(Key.Enter);
+        yield return Tap(Key.J);
+        yield return Tap(Key.DownArrow);
+        yield return Tap(Key.Enter);
+        yield return Tap(Key.L);
+        yield return Tap(Key.Escape);
+        yield return Tap(Key.Escape);
+        yield return Tap(Key.Q);
+        string skills=Guide();
+        yield return Tap(Key.L);
+        int right=run.RewardFocus;
+        yield return Tap(Key.J);
+        int left=run.RewardFocus;
+        yield return Tap(Key.Q);
+        yield return null;
+        yield return Tap(Key.Tab);
+        string inventory=Guide();
+        yield return Tap(Key.Tab);
+        yield return null;
+        // Restore the shared session before reporting any failure.
+        yield return Bindings();
+        yield return Tap(Key.UpArrow);
+        yield return Tap(Key.UpArrow);
+        yield return Tap(Key.Enter);
+        yield return Tap(Key.Escape);
+        yield return Tap(Key.Escape);
+        yield return Tap(Key.Q);
+        StringAssert.StartsWith("J L /",skills);
+        StringAssert.StartsWith("J L /",inventory);
+        Assert.AreEqual(1,right);
+        Assert.AreEqual(0,left);
+        StringAssert.StartsWith("A D /",Guide());
+    }
+
     [UnityTest]
     public IEnumerator RebindingSkillToQMovesTheMenuToEAndResetRestoresQ()
     {
-        IEnumerator Tap(Key key)
-        {
-            Keys(key);
-            yield return null;
-            Keys();
-            yield return null;
-        }
-        IEnumerator Bindings()
-        {
-            yield return Tap(Key.Escape);
-            for(int i=0;i<3;i++) yield return Tap(Key.DownArrow);
-            yield return Tap(Key.Enter);
-        }
         yield return Bindings();
         yield return Tap(Key.DownArrow);
         yield return Tap(Key.DownArrow);

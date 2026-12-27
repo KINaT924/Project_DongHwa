@@ -1,66 +1,44 @@
 # 동화(同化) 아트 콘셉트 가이드
 
-<<<<<<< Updated upstream
-2026-12-20 갱신 · [인수인계서](Handover.md) · [제작 일정](Combat_Roadmap.md) · [튜토리얼](Tutorial_Art_Brief.md) · [진행 기획](Story_Dungeon.md)
-=======
-<<<<<<< HEAD
 [20분 데모 기준](Demo_Design.md) · [인수인계서](Handover.md) · [제작 일정](Combat_Roadmap.md) · [튜토리얼](Tutorial_Art_Brief.md) · [진행 기획](Story_Dungeon.md)
-=======
-2026-12-20 갱신 · [인수인계서](Handover.md) · [제작 일정](Combat_Roadmap.md) · [튜토리얼](Tutorial_Art_Brief.md) · [진행 기획](Story_Dungeon.md)
->>>>>>> 619de1137a812a3782045e65a7f54af7f3d93b36
->>>>>>> Stashed changes
 
 [현행 UI 그림 14종과 제작 기록](VelvetArt.md) · [게임 화면](Velvet.md). 카드와 유물은 촛불 아래 녹색 천과 장미 장정을 공유한다. 글자·수치·키 안내는 그림과 분리해 표시한다.
 
-<<<<<<< Updated upstream
-[은발의 빨간 망토](RedHood/CottageResistance.png)와 [검을 주워 드는 주인공](RedHood/CottageDraw.png)을 구분한다. 다음 작업은 빨간 망토의 첫 전투에서 대검과 패링의 동작을 검수하는 일이다. [기존 체형 비교](RedHood/Lineup.png)를 기준으로 발밑과 실루엣을 유지한다.
+**[주인공 픽셀 원화](../Assets/_Project/Art/Characters/ScarfHeroine/HeroinePixelArt.png) · [8방향 비교](Demo/Carry/Directions.png) · [다음 아트 작업](Combat_Roadmap.md)**
 
-## 현행 Run 화면 기준
-
-- [북쪽 뒷모습](RedHood/DirectionNorth.png)에서 어깨·팔·허리·옷자락·발끝의 방향을 함께 확인한다. 기본형과 빨간 망토의 보행, 단검·회피와 대검·패링은 32방향이다. [기본형과 망토 회전 보행](RedHood/DirectionWalk.mp4)과 [연계](MotionLab/KnifePower.gif)를 우선 확인한다. 아래 8방향 그림은 원형과 등신 비교용이다.
-=======
-<<<<<<< HEAD
-**[주인공 픽셀 원화](../Assets/_Project/Art/Characters/ScarfHeroine/HeroinePixelArt.png) · [8방향 비교](Demo/Directions.png) · [다음 아트 작업](Combat_Roadmap.md)**
-
-[숲길과 석문](Tutorial_Art_Brief.md)에서는 이미 추격을 벗어난 모험가가 다친 팔을 감싸고 홀로 돌문을 민다. 실내에서 눈을 뜨면 상처는 사라져 있다. 운영자의 테이블에서 세 장을 뽑고 들어간 [오두막](Story_Dungeon.md)에서는 검은 머리와 갈색 눈을 유지한 채 붉은 망토를 두르고 대검을 든다. 오두막에서는 후드를 내리고 문을 나서면 올린다. 새 그림은 원화의 남동 자세를 기준으로 삼는다.
+[숲길과 석문](Tutorial_Art_Brief.md)에서는 이미 추격을 벗어난 모험가가 다친 팔을 감싸고 홀로 돌문을 민다. 실내에서 눈을 뜨면 상처는 사라져 있다. 운영자의 테이블에서 세 장을 뽑고 들어간 [오두막](Story_Dungeon.md)에서는 검은 머리와 갈색 눈을 유지한 채 제단에서 고른 검을 들고 붉은 망토를 두른다. 오두막에서는 후드를 내리고 문을 나서면 올린다. 새 그림은 원화의 남동 자세를 기준으로 삼는다.
 
 ## 장면에 따른 주인공의 모습
 
-[숲길](Demo/Flight.png) · [문 통과](Demo/Gate.png) · [회복](Demo/Awake.png) · [오두막](Demo/Velvet/Blades.jpg) · [전투방](Demo/Velvet/Hud.jpg) · [동화 해제](Demo/OffHood.png)
+[숲길](Demo/Flight.png) · [문 통과](Demo/Gate.png) · [회복](Demo/Awake.png) · [오두막](Demo/Altar/Discovery.png) · [전투방](Demo/Velvet/Hud.jpg) · [동화 해제](Demo/OffHood.png)
 
-[Pixel152](../Assets/_Project/Art/Characters/ScarfHeroine8Way/Pixel152)의 대기와 [Walk](../Assets/_Project/Art/Characters/ScarfHeroine8Way/Pixel152/Walk)의 동작을 사용한다. 앞머리와 눈매, 청록 스카프의 체크, 조끼 단추, 치마의 사선 주름과 부츠 버클이 공격 중에도 이어져야 한다. [이전 시트 비교](Demo/HeroineBeforeAfter.png)는 76픽셀 시절의 기록이다.
+[Pixel152](../Assets/_Project/Art/Characters/ScarfHeroine8Way/Pixel152)의 대기와 [Walk](../Assets/_Project/Art/Characters/ScarfHeroine8Way/Pixel152/Walk)을 바탕으로 Run의 [무기별 자세](../Tools/CarryPoses.cs)를 만든다. 세 복장의 얼굴은 각 방향에서 눈과 턱의 기준을 공유한다. 남서쪽 앞머리와 눈은 반대편 시점에 맞춰 정렬한다. 앞머리와 눈매, 청록 스카프의 체크, 조끼 단추, 치마의 사선 주름과 부츠 버클이 공격 중에도 이어져야 한다. [이전 시트 비교](Demo/HeroineBeforeAfter.png)는 76픽셀 시절의 기록이다.
 
 ## 현행 Run 화면 기준
 
-- 기본형과 빨간 망토의 보행, 단검·회피와 대검·패링은 8방향이다. 이동과 조준, 공격 판정은 연속 방향을 유지한다. [이전 보행](Stride360.mp4)과 [예전 단검 동작](MotionLab/KnifePower.gif)은 비교 자료로 남긴다.
-- [표시 코드](../Assets/_Project/Scripts/Common/StrideView.cs)는 45도마다 방향을 바꾼다. 경계에 3도 여유를 두고 이동 거리 1.3유닛마다 한 걸음 주기인 12장을 재생한다. 부츠와 대검이 보행 원본에 포함되어 있다.
+- 기본형과 빨간 망토의 보행, 단검·회피와 대검·패링은 8방향이다. 이동과 조준, 공격 판정은 연속 방향을 유지한다. [이전 보행](Stride360.mp4)과 [예전 단검 동작](MotionLab/KnifePower.gif)은 비교 자료로 남긴다. [세 검](BriarHunt.md)의 선택은 무기와 자세에 반영한다.
+- [표시 코드](../Assets/_Project/Scripts/Common/StrideView.cs)는 45도마다 방향을 바꾼다. 경계에 3도 여유를 두고 이동 거리 1.3유닛마다 한 걸음 주기인 12장을 재생한다. 조준과 나란히 걷거나 옆으로 걷는 동작을 구분한다. 후진과 반대쪽 옆걸음은 같은 주기를 거꾸로 밟는다. 방향만 바꿀 때 보행 주기를 처음부터 다시 시작하지 않는다.
+- 대검은 두 손을 긴 손잡이에 모아 날을 비스듬히 내린다. 한손검은 한 손으로 몸 앞을 겨누고 다른 팔은 비워 둔다. 쌍검은 두 손을 벌려 양쪽에 날이 보이도록 한다. 북쪽에서는 등과 망토가 앞쪽 팔을 가리고 옆으로 나온 날이 검의 방향을 알려 준다.
+- [동작 비교 화면](Demo/Carry/Index.html)에서 복장과 강화 단계를 고른 뒤 얼굴과 손을 확대한다. 같은 열에서 눈·턱과 어깨를, 같은 행에서 옷깃·골반·발과 검이 함께 도는지 본다.
 - [전투 제작](../Tools/BakeCombat.ps1)에서는 [방향별 원본 부위](../Tools/Pixel152Parts.cs)를 사용한다. 얼굴과 머리는 같은 정수 좌표만큼 옮긴다. 소매와 무기는 팔의 동작에 맞추고, 발은 바닥과 닿는 지점을 기준으로 붙인다.
-=======
-[은발의 빨간 망토](RedHood/CottageResistance.png)와 [검을 주워 드는 주인공](RedHood/CottageDraw.png)을 구분한다. 다음 작업은 빨간 망토의 첫 전투에서 대검과 패링의 동작을 검수하는 일이다. [기존 체형 비교](RedHood/Lineup.png)를 기준으로 발밑과 실루엣을 유지한다.
-
-## 현행 Run 화면 기준
-
-- [북쪽 뒷모습](RedHood/DirectionNorth.png)에서 어깨·팔·허리·옷자락·발끝의 방향을 함께 확인한다. 기본형과 빨간 망토의 보행, 단검·회피와 대검·패링은 32방향이다. [기본형과 망토 회전 보행](RedHood/DirectionWalk.mp4)과 [연계](MotionLab/KnifePower.gif)를 우선 확인한다. 아래 8방향 그림은 원형과 등신 비교용이다.
->>>>>>> 619de1137a812a3782045e65a7f54af7f3d93b36
->>>>>>> Stashed changes
-- [RubyHud.png](../Assets/_Project/Art/RedHood/RubyHud.png)는 투명 PNG 한 장에 Ruby heart와 Dagger slash 두 스프라이트가 있다. Multiple, Point, 무압축, 밉맵 끔 설정과 .meta의 스프라이트 ID를 유지한다.
-- 상단 왼쪽에는 루비 심장과 청록 잎, 금속 테두리, 하단 오른쪽에는 청록 손잡이와 차가운 검광을 둔다. 아이콘 그림에 키와 숫자를 그리지 않는다. 준비·사용 직후·대기 종료를 각각 확인한다.
-- 기본형은 최대 2.1유닛 전진해 찌르고, 올려찬 발을 내리며 다시 짧게 찌른다. 3타 적중 뒤 R로 [회수 베기](../Assets/_Project/Scripts/Zone/PlayerMelee.cs)를 연계하면 더 넓게 베고 뒤로 빠진다.
-- 빨간 망토는 대검으로 베고 되올려 벤 뒤 내려찍는다. [강격](../Assets/_Project/Data/Skills/RedHood_Greatsword.asset)은 단계별로 사거리 3.2·4.1·5.1유닛, 중심선에서 양옆으로 각각 0.85·1.2·1.6유닛까지 닿는다. 바닥 예고와 [충격 효과](../Assets/_Project/Scripts/Zone/CombatFx.cs)의 폭과 길이를 판정과 대조한다.
+- **기존 HUD 리소스**　[RubyHud.png](../Assets/_Project/Art/RedHood/RubyHud.png)는 투명 PNG 한 장에 Ruby heart와 Dagger slash 두 스프라이트가 있다. Multiple, Point, 무압축, 밉맵 끔 설정과 .meta의 스프라이트 ID를 유지한다.
+- **숲 화면**　[현행 화면 예시](Velvet.md)와 [숲 HUD](../Assets/_Project/Scripts/Zone/Hud/CampHud.cs)를 대조한다. 아이콘 그림에는 키와 숫자를 그리지 않는다. 준비·사용 직후·대기 종료를 각각 확인한다.
+- 기본형은 최대 2.1유닛 전진해 찌르고, 올려찬 발을 내리며 다시 짧게 찌른다. 3타 적중 뒤 R로 [회수 베기](../Assets/_Project/Scripts/Zone/Player/PlayerMelee.cs)를 연계하면 더 넓게 베고 뒤로 빠진다.
+- **강격의 바닥 표시**　[숲과 왕의 방](Combat_Design.md)은 길이 × 전체 폭이 3.8×2.4, 4.9×3.3, 6.1×4.3유닛이다. 오두막·[독립 야영지](HuntingCamp.md)는 3.2×1.7, 4.1×2.4, 5.1×3.2다. 일반 등급 기준으로 단계별 예고와 실제 경계를 대조한다.
 
 ## 1. 그림의 기준
 
-![위부터 기본형, 후드 착용, 후드 내림. 동쪽부터 반시계 방향으로 본 8방향](Demo/Directions.png)
+![동쪽부터 반시계로 8방향. 기본형, 후드 착용 대검·한손검·쌍검, 후드 내림 대검·한손검·쌍검 순](Demo/Carry/Directions.png)
 
-[제자리 보행 비교](Demo/Steps.gif) · [연속 회전 비교](Demo/Turn.gif) · [초기 대기 자세](HeroWalkPreview.png)
+이전 제작 기록　[제자리 보행 비교](Demo/Steps.gif) · [연속 회전 비교](Demo/Turn.gif) · [초기 대기 자세](HeroWalkPreview.png)
 
 | 먼저 열 자료 | 무엇을 맞출지 |
 |---|---|
 | [주인공 픽셀 원화](../Assets/_Project/Art/Characters/ScarfHeroine/HeroinePixelArt.png) | 눈매, 머리카락 덩어리, 스카프 끝의 체크, 소매와 치마의 주름 |
 | [기본형](../Assets/_Project/Art/Characters/ScarfHeroine8Way/Pixel152/DH_Heroine_Idle152.png) · [후드 착용](../Assets/_Project/Art/Characters/ScarfHeroine8Way/Pixel152/DH_RedHoodUp_Idle152.png) · [후드 내림](../Assets/_Project/Art/Characters/ScarfHeroine8Way/Pixel152/DH_RedHoodDown_Idle152.png) | 맨 오른쪽이 원화와 비교할 남동 방향이다. 목선과 발의 위치, 두건이 눈을 가리는지 살핀다. |
 | [초기 남동 대기](../Assets/_Project/Art/Tutorial/Gameplay/Hero/Walk/Walk_SE_08.png) · [초기 보행](HeroWalk8.gif) | 과거의 비례와 동작을 대조할 때 쓴다. |
-| [이전 단검 연타 영상](HeroCombo/Blade/Combo.mp4) · [효과를 끌 수 있는 미리보기](HeroCombo/Blade/Preview.html) | 손목과 팔꿈치의 움직임을 비교하는 자료다. 현행 3타의 순서와 접촉 시점은 [단검 구현](../Assets/_Project/Scripts/Zone/DaggerCombo.cs)을 따른다. |
-| [시련의 방](../Assets/_Project/Art/RedHood/DealerHall.png) · [카드 앞면](../Assets/_Project/Resources/VelvetFaces.png) | 테이블과 손, 로브를 입은 운영자의 높이를 맞춘다. 선택하기 전에는 여섯 장 모두 같은 뒷면이다. |
+| [이전 단검 연타 영상](HeroCombo/Blade/Combo.mp4) · [효과를 끌 수 있는 미리보기](HeroCombo/Blade/Preview.html) | 손목과 팔꿈치의 움직임을 비교하는 자료다. 현행 3타의 순서와 접촉 시점은 [단검 구현](../Assets/_Project/Scripts/Zone/Combat/DaggerCombo.cs)을 따른다. |
+| [시련의 방](../Assets/_Project/Art/RedHood/DealerHall.png) · [카드 앞면](../Assets/_Project/Art/Interface/Resources/VelvetFaces.png) | 테이블과 손, 로브를 입은 운영자의 높이를 맞춘다. 선택하기 전에는 여섯 장 모두 같은 뒷면이다. |
 | [오두막](../Assets/_Project/Art/RedHood/Cottage.png) · [전투방](../Assets/_Project/Art/RedHood/TrialRooms.png) · [다른 주거지와 마지막 시련](../Assets/_Project/Art/RedHood/TrialHomes.png) | 각 방에서 중앙에 인물과 무기를 놓고 문과 이동 범위, 벽의 위치, 바닥 명도를 비교한다. |
 
 ### 한 사람으로 보이게 하는 단서
@@ -83,11 +61,11 @@
 | 항목 | 현재 주인공 기준 | 신규 작업 지침 |
 |---|---|---|
 | 화면과 좌표 | 1280×720 기본 화면에서 월드 1유닛당 64px | 640×360 배경의 1픽셀은 화면에서 2픽셀, 인물은 1픽셀이다. 석문과 실신 장면은 2배까지 당긴다. |
-| 대기·보행 | 152×152 셀, 발 기준점 (76, 16). 기본형은 83.2 PPU에 배율 1.3, 망토는 64 PPU에 배율 1 | [스프라이트 목록](../Assets/_Project/Resources/HeroineSprites.asset)에 원본의 하위 스프라이트를 연결한다. |
+| 대기·보행 | 152×152 셀, 발 기준점 (76, 16). 기본형은 83.2 PPU에 배율 1.3, 망토는 64 PPU에 배율 1 | [스프라이트 목록](../Assets/_Project/Art/Characters/Resources/HeroineSprites.asset)에 원본의 하위 스프라이트를 연결한다. |
 | 방향과 순서 | E → NE → N → NW → W → SW → S → SE | 대기는 8열 1행, 보행은 12열 8행이다. 방향을 바꿔도 보행 주기를 유지한다. |
-| 프롤로그 | 부상 대기 1장, 걷기 12장, 휘청임 12장, 문 밀기 16장 | [실신·기상](../Assets/_Project/Resources/HeroCollapse152.png)은 위쪽 14장을 순방향으로, 회복한 아래쪽 14장을 역방향으로 재생한다. |
+| 프롤로그 | 부상 대기 1장, 걷기 12장, 휘청임 12장, 문 밀기 16장 | [실신·기상](../Assets/_Project/Art/Characters/Resources/HeroCollapse152.png)은 위쪽 14장을 순방향으로, 회복한 아래쪽 14장을 역방향으로 재생한다. |
 | 단검 | [Flash](../Assets/_Project/Art/Flash)의 방향별 117칸 중 0~19는 찌르기, 20~45는 올려차기, 46~67은 짧은 찌르기, 68~95는 회수 베기다. | 회피 96~107, 착지 108~110, 타격광 111~116. 사각형과 피벗은 [CombatFrames.bytes](../Assets/_Project/Art/Flash/CombatFrames.bytes)에서 읽는다. |
-| 대검 | [착용](../Assets/_Project/Art/Flash/Crimson.png)과 [내림](../Assets/_Project/Art/Flash/CrimsonDown.png)은 각각 방향당 96칸이다. 기본 3타는 0~19, 20~41, 42~69이며 접촉은 9·30·56이다. | [패링](../Assets/_Project/Scripts/Zone/GreatswordCut.cs) 70~77, 강격 78~95. 강격은 최대 충전 시 84에서 버티고 88에서 충격을 준다. |
+| 대검 | [착용](../Assets/_Project/Art/Flash/Crimson.png)과 [내림](../Assets/_Project/Art/Flash/CrimsonDown.png)은 각각 방향당 96칸이다. 기본 3타는 0~19, 20~41, 42~69이며 접촉은 9·30·56이다. | [패링](../Assets/_Project/Scripts/Zone/Combat/GreatswordCut.cs) 70~77, 강격 78~95. 강격은 최대 충전 시 84에서 버티고 88에서 충격을 준다. |
 | 파일과 표시 | 투명 PNG, Point, 밉맵 끔, 무압축 | 발밑 좌표를 고정한다. 캔버스 여백이나 검기 크기를 충돌 범위로 사용하지 않는다. |
 
 [편집 모드 검사](../Assets/_Project/Tests/EditMode/DaggerComboTests.cs)로 시트의 연결과 전투 프레임의 범위를 확인한다. [플레이 모드 검사](../Assets/_Project/Tests/PlayMode/DaggerPlayTests.cs)로 방향 전환, 실제 조준과 동화 전환을 확인한다. 해상도별 픽셀 떨림과 타격 중 가려짐은 실제 실행에서도 확인한다.
@@ -96,9 +74,11 @@
 
 **이전 노을 숲 시안 · 비례 참고용** · [실제 배율 비교](RedHood/Lineup.png) · [3배 확대](RedHood/Lineup3x.png) · [네 마리 배치](RedHood/Ambush.png) · [생성 원본](RedHood/Source)
 
-[갈림길](../Assets/_Project/Art/RedHood/SunsetFork.png)은 640×360 한 화면이다. [양손검 남동](../Assets/_Project/Art/RedHood/Greatsword_SE.png)은 64×64, 몸 높이 46px이고 [늑대 남서](../Assets/_Project/Art/RedHood/Wolf_SW.png)는 80×64, 몸 높이 37px이다. 이전 비교용 두 스프라이트는 PPU 32, 배율 1, 하단 중앙에서 3px 위 피벗을 사용한다. 비교에만 기존 기본형을 48×48로 표시한다. 네 마리 배치는 좌우 반전을 활용한 정지 합성이다. 현재 오두막에서는 이미 동화된 주인공을 직접 조작한다.
+[갈림길](../Archive/BeforeSceneEditing/Assets/_Project/Art/RedHood/SunsetFork.png)은 640×360 한 화면이다. [양손검 남동](../Archive/BeforeSceneEditing/Assets/_Project/Art/RedHood/Greatsword_SE.png)은 64×64, 몸 높이 46px이고 [늑대 남서](../Archive/BeforeSceneEditing/Assets/_Project/Art/RedHood/Wolf_SW.png)는 80×64, 몸 높이 37px이다. 이전 비교용 두 스프라이트는 PPU 32, 배율 1, 하단 중앙에서 3px 위 피벗을 사용한다. 비교에만 기존 기본형을 48×48로 표시한다. 네 마리 배치는 좌우 반전을 활용한 정지 합성이다. 현재 오두막에서는 기본형으로 제단에 다가가 동화한다.
 
-[빨간 망토의 진실](Handover.md#빨간-망토의-진실)에서 오두막의 흔적과 결말의 맥락을 확인한다. 다음은 현재 전투방에서 새 적의 크기와 동작을 비교하는 방법이다.
+**소녀의 힘 전수**　왕의 방과 전투 시점을 유지한다. [마지막 무기](Demo/Farewell/World03_Sword.png)의 빛에서 은발과 붉은 후드가 드러난다. 유령은 발끝을 가느다란 빛으로 남기고, 모험가 쪽으로 목과 어깨를 기울여 [한 번 끄덕인다](Demo/Farewell/World04_Bow.png). 다시 고개를 들고 다가와 검은 머리 모험가의 [가슴 안으로 사라진다](Demo/Farewell/World06_Transfer.png). [원화와 동작 제작 기준](Demo/ArtSources.md#왕의-방과-빨간-망토의-유령)을 참고한다.
+
+[빨간 망토의 진실](Handover.md#빨간-망토의-진실)에서 오두막의 배경과 결말의 맥락을 확인한다. 다음은 현재 전투방에서 새 적의 크기와 동작을 비교하는 방법이다.
 
 1. 새 방 중앙에 현행 기본형의 남동 대기 한 장을 실제 배율로 배치한다. 같은 자세로 모든 후속 시안을 비교한다.
 2. 검은 늑대와 빨간 망토를 각각 남동·정면·뒷면으로 그린다. 세 캐릭터의 발을 같은 바닥선에 맞춘다. 비교 화면에서만 주인공과 변신체를 함께 보여 준다.
@@ -109,34 +89,17 @@
 
 **분위기** — 첫인상은 각 동화에 자연스럽게 어울리는 모습으로 잡는다. 그 이면에 숨은 진실은 잔혹동화풍으로 드러낸다. 예를 들어 할머니의 숄을 두른 늑대가 공격 직전에 숄 아래 감춰 둔 긴 앞발을 펼치는 식이다.
 
-**확정 비율** — 대기 중인 주인공의 보이는 몸 높이를 100%로 둔다. 투명 여백·입자·그림자는 제외한다. 의상 변신 100%, 소형 60%, 일반 80%, 정예 130%, 보스 200%를 적용한다.
+**제작 목표 비율** — 대기 중인 주인공의 보이는 몸 높이를 100%로 둔다. 투명 여백·입자·그림자는 제외한다. 의상 변신 100%, 소형 60%, 일반 80%, 정예 130%, 보스 200%를 목표로 한다.
 
 | 역할과 시안 | 크기·외형 | 공격 전에 보여 줄 정보 | 판정 후 모습 |
 |---|---|---|---|
-| 부하 · 네발 늑대 | 사용자 지정으로 이전 늑대 그림의 0.5배를 적용한다. 그림자 폭도 절반이다. | 앞발을 멈추고 어깨를 낮춘다. 머리와 발끝이 진행 방향을 가리킨다. | 앞으로 쏠렸다가 바닥을 짚고 멈춘다. |
+| 부하 · 네발 늑대 | 기존 그림 대비 0.5배가 목표다. 현행 숲 시트는 실제 표시 높이와 그림자 폭을 따로 확인한다. | 앞발을 멈추고 어깨를 낮춘다. 머리와 발끝이 진행 방향을 가리킨다. | 앞으로 쏠렸다가 바닥을 짚고 멈춘다. |
 | 측면 접근 · 잿빛 늑대 | 소형 60%. 가는 등선 | 달리던 발을 멈추고 몸을 돌린다. | 옆으로 물러선다. |
-<<<<<<< Updated upstream
-| 지휘관 · 늑대인간 | 130% 기준. 두 발로 서며 짙은 갈기와 금속 견갑이 있다. | 두 팔을 펼치고 금색 파동으로 부하를 모은다. | 늑대가 집결 후 돌격한다. |
-| 보스 · 늑대인간 왕 | 200% 기준. 왕관·금빛 견갑·붉은 망토 | 회상에서는 창을 든다. 보스전은 기존 돌진 예고를 유지한다. | 보스 전용 패턴은 후속 작업이다. |
-
-[방향과 계급별 시안](RedHood/DirectionLineup.png) 상단 두 줄은 기본형과 빨간 망토를 동쪽부터 반시계로 배치했다. 맨 아래는 지휘관과 왕의 시트 원본 크기다. [실제 소집 영상](RedHood/PackRally.mp4)으로 부하와 지휘관의 크기를 비교한다.
-
-**첫 일반 적의 필수 동작**은 대기, 접근, 공격 예고, 타격, 회수, 피격, 사망이다. [기존 일반 적 프리팹](../Assets/_Project/Prefabs/Enemy.prefab)의 예고 시간은 0.5초다. 초기에는 그 시간 안에 자세를 완성하고 [Enemy.cs](../Assets/_Project/Scripts/Zone/Enemy.cs)의 판정 시각에 접촉 그림을 맞춘다. 늑대는 예고 시 방향을 고정하고 0.22초 동안 돌진한다. [돌진 테스트](../Assets/_Project/Tests/PlayMode/DaggerPlayTests.cs)의 WolfLocksDirectionAndHitsOnlyOnce에서 도중 회피와 단일 피격을 확인한다. 사망 그림이 재생되는 동안 적이 다시 때리거나 출구가 늦게 열리지 않게 한다.
-=======
-<<<<<<< HEAD
-| 정예 · 가시갈기 늑대 | 130%. 솟은 갈기와 넓은 앞발 | 두 번째 돌진 전에 다시 웅크린다. 일반 늑대와 등선부터 구분한다. | 마지막 돌진 뒤 긴 회수 자세를 둔다. |
+| 정예 · 뿔 늑대 | 130%. 솟은 갈기와 넓은 앞발 | 두 번째 돌진 전에 다시 웅크린다. 일반 늑대와 등선부터 구분한다. | 마지막 돌진 뒤 긴 회수 자세를 둔다. |
+| 지휘관 · 늑대인간 | 두 발로 서며 뿔나팔을 든다. | 소집 2.05초 동안 강화되는 신호와 증원 위치를 보인다. | 소집이 끊기면 경직, 성공하면 부하들의 협공으로 이어진다. |
 | 보스 · 늑대인간 왕 | 200% | 창을 허리에 붙이는 찌르기와 창대를 눕히는 휩쓸기를 구분한다. | [왕의 전투안](Demo_Boss.md)에서 패링에 무릎을 꿇는 시간과 다음 자세를 확인한다. |
 
-**첫 일반 적의 필수 동작**은 대기, 접근, 공격 예고, 타격, 회수, 피격, 사망이다. [기존 일반 적 프리팹](../Assets/_Project/Prefabs/Enemy.prefab)의 예고 시간은 0.5초다. 초기에는 그 시간 안에 자세를 완성하고 [Enemy.cs](../Assets/_Project/Scripts/Zone/Enemy.cs)의 판정 시각에 접촉 그림을 맞춘다. [네발 늑대](../Assets/_Project/Art/RedHood/WolfMotion.png)의 몸을 낮추는 자세와 실제 도약이 같은 방향을 가리키는지 본다. 왕은 현재 이 네발 늑대를 확대해 쓰고, 창을 드는 전용 자세는 추가 제작한다. 사망 그림이 재생되는 동안 적이 다시 때리거나 출구가 늦게 열리지 않게 한다.
-=======
-| 지휘관 · 늑대인간 | 130% 기준. 두 발로 서며 짙은 갈기와 금속 견갑이 있다. | 두 팔을 펼치고 금색 파동으로 부하를 모은다. | 늑대가 집결 후 돌격한다. |
-| 보스 · 늑대인간 왕 | 200% 기준. 왕관·금빛 견갑·붉은 망토 | 회상에서는 창을 든다. 보스전은 기존 돌진 예고를 유지한다. | 보스 전용 패턴은 후속 작업이다. |
-
-[방향과 계급별 시안](RedHood/DirectionLineup.png) 상단 두 줄은 기본형과 빨간 망토를 동쪽부터 반시계로 배치했다. 맨 아래는 지휘관과 왕의 시트 원본 크기다. [실제 소집 영상](RedHood/PackRally.mp4)으로 부하와 지휘관의 크기를 비교한다.
-
-**첫 일반 적의 필수 동작**은 대기, 접근, 공격 예고, 타격, 회수, 피격, 사망이다. [기존 일반 적 프리팹](../Assets/_Project/Prefabs/Enemy.prefab)의 예고 시간은 0.5초다. 초기에는 그 시간 안에 자세를 완성하고 [Enemy.cs](../Assets/_Project/Scripts/Zone/Enemy.cs)의 판정 시각에 접촉 그림을 맞춘다. 늑대는 예고 시 방향을 고정하고 0.22초 동안 돌진한다. [돌진 테스트](../Assets/_Project/Tests/PlayMode/DaggerPlayTests.cs)의 WolfLocksDirectionAndHitsOnlyOnce에서 도중 회피와 단일 피격을 확인한다. 사망 그림이 재생되는 동안 적이 다시 때리거나 출구가 늦게 열리지 않게 한다.
->>>>>>> 619de1137a812a3782045e65a7f54af7f3d93b36
->>>>>>> Stashed changes
+**첫 일반 적의 필수 동작**은 대기, 접근, 공격 예고, 타격, 회수, 피격, 사망이다. [기존 일반 적 프리팹](../Assets/_Project/Prefabs/Enemy.prefab)의 예고 시간은 0.5초다. 초기에는 그 시간 안에 자세를 완성하고 [Enemy.cs](../Assets/_Project/Scripts/Zone/Enemies/Enemy.cs)의 판정 시각에 접촉 그림을 맞춘다. [네발 늑대](../Assets/_Project/Art/RedHood/WolfMotion.png)의 몸을 낮추는 자세와 실제 도약이 같은 방향을 가리키는지 본다. [왕](../Assets/_Project/Scripts/Zone/King/KingView.cs)은 전용 몸체와 창을 쓴다. 왕의 방에 들어간 첫 화면부터 표시한다. 사망 그림이 재생되는 동안 적이 다시 때리거나 출구가 늦게 열리지 않게 한다.
 
 ### 변신 캐릭터 제작 카드
 
@@ -151,22 +114,13 @@
 | 신데렐라 | 비대칭 유리 장식과 종 모양 치마, 군청·은색 | 회전할 때 치맛단이 열리고 착지한 발에서 빛이 사라진다. | 미연결 |
 | 피리 부는 사나이 | 여성 연주자, 긴 깃과 가로 피리, 자주색·금색 | 피리를 드는 준비 동작과 파동이 나가는 순간을 나눈다. | 미연결 |
 
-빨간 망토는 오두막에서 대검을 든 대기·보행, 기본 공격, 패링, 강격, 동화 해제와 재선택을 확인한다. 외형이 바뀌어도 발밑 그림자와 피격 기준은 유지한다. 나머지 다섯 카드의 개발용 진행은 같은 전투 시트를 공유한다. 고유 외형·무기·기술은 본편에서 제작한다.
+빨간 망토는 오두막에서 선택한 검을 든 대기·보행, 기본 공격, 패링, 강격, 동화 해제와 재선택을 확인한다. 외형이 바뀌어도 발밑 그림자와 피격 기준은 유지한다. 나머지 다섯 카드의 개발용 진행은 같은 전투 시트를 공유한다. 고유 외형·무기·기술은 본편에서 제작한다.
 
 ## 3. 던전 탐험과 방 아트
 
-[카드 선택](Demo/Velvet/Hand.jpg) · [오두막](Demo/Velvet/Blades.jpg) · [전투방](Demo/Velvet/Hud.jpg) · [방 진행 규칙](Demo_Progression.md)
+[카드 선택](Demo/Velvet/Hand.jpg) · [오두막](Demo/Altar/Discovery.png) · [전투방](Demo/Velvet/Hud.jpg) · [방 진행 규칙](Demo_Progression.md)
 
-<<<<<<< HEAD
 ### 테이블과 카드
-=======
-- 오두막 바닥 전체에 마른 적갈색 핏자국을 불규칙하게 흩뿌린다. 넘어지고 부서진 식탁과 의자, 흩어진 나무 파편으로 저항의 흔적을 남긴다. 현관에서 침대 옆 검까지, 검에서 문까지 자동 보행 동선은 비운다.
-- 침대 옆 양손검은 흐려진 광택과 얕은 녹으로 시간의 경과를 드러낸다. 회상 속 같은 검은 온전한 모습으로 대비한다. 바닥 검, 손에 든 검, 지면에서 솟는 문은 별도 레이어로 제작한다.
-- [오두막 전경](RedHood/CottageFull.mp4)에서 검의 빛과 청록색 잔광이 방 전체에 번지면 회상이 시작된다. 침대의 할머니, 앞을 지키는 은발 소녀와 입구의 창 든 늑대인간 왕을 동시에 보여 준다. 찌르기부터 들어 올려 내던질 때까지 붉은 역광을 쓰고 바닥에 닿는 순간 암전한다.
-- 현재의 주인공은 검은 머리와 원래 얼굴을 유지한다. 청록 조각이 붉게 물들며 의상이 바뀐다. 검을 쥔 손과 칼자루는 한 프레임에 그려 위치가 어긋나지 않게 한다. 스킵 후에도 말없이 문까지 걷는 동작은 유지한다.
-- [회상 시트](../Assets/_Project/Resources/CottageMemory.png)는 96×96 칸 12열 2행, PPU 32, 발 기준은 아래에서 12px다. 위쪽은 소녀의 자세 9개와 할머니·창·검 각 1개, 아래쪽은 바닥에 누운 검을 줍는 주인공이다. [제작 스크립트](../Tools/BakeCottage.ps1)는 기존 HeroStride와 HoodStride에서 주인공의 머리와 망토를 가져온다. 시트를 다시 만들 때 Point 필터와 밉맵 끔 설정을 유지한다.
-- 2페이즈 전투방은 교전 중 잠그고 방 안의 모든 적을 처치하면 자유롭게 왕복한다. 재입장 시 적과 보상을 중복 생성하지 않는다. 입구와 보스 문은 형태로 구별한다.
->>>>>>> 619de1137a812a3782045e65a7f54af7f3d93b36
 
 [운영자의 방](../Assets/_Project/Art/RedHood/DealerHall.png)은 1672×941px이다. 입장 직후 실신과 3초 암전을 거친다. [눈꺼풀이 열릴 때](../Assets/_Project/Scripts/Hub/VisionVeil.cs)는 회복된 소매에 시선을 모은다. 첫 노크에 시야를 위로 넓히고 두 번째에 운영자의 장갑과 카드 더미가 움직이는 모습을 보여 준다.
 
@@ -174,16 +128,17 @@
 - [말풍선](../Assets/_Project/Scripts/Hub/SpeechBalloon.cs)은 주인공의 청록색과 운영자의 황동색으로 구분한다. 음성 없이도 꼬리 방향으로 화자를 알 수 있어야 한다. 두 줄 대사에서 눈매, 촛불과 카드가 가려지지 않는지 확인한다.
 - [카드 UI](../Assets/_Project/Scripts/Hub/CardTable.cs)는 카메라 확대에 맞춰 더미를 탁자 위에 고정한다. 대화 중 여섯 장을 펼치고 선택한 카드만 차례대로 아래 세 자리에 보낸다.
 
-- [카드 앞면](../Assets/_Project/Resources/VelvetFaces.png)은 한 장을 3열 × 2행으로 읽는다. 위쪽 왼쪽부터 빨간 망토, 잭과 콩나무, 신데렐라, 앨리스, 헨젤과 그레텔, 피리 부는 사나이다. 이 순서는 [동화 식별자](../Assets/_Project/Scripts/Common/TrialDeck.cs)와 맞춘다.
-- 뒷면은 [진홍색 천과 금빛 열쇠](../Assets/_Project/Resources/VelvetBack.png)를 사용한다. 금속 선의 두께나 색으로 첫 카드의 내용을 암시하지 않는다. 뒤집는 중 가장 좁아진 순간 앞면으로 바꾸고, 움직임이 끝나면 해당 이야기의 이름을 표시한다.
+- [카드 앞면](../Assets/_Project/Art/Interface/Resources/VelvetFaces.png)은 한 장을 3열 × 2행으로 읽는다. 위쪽 왼쪽부터 빨간 망토, 잭과 콩나무, 신데렐라, 앨리스, 헨젤과 그레텔, 피리 부는 사나이다. 이 순서는 [동화 식별자](../Assets/_Project/Scripts/Common/TrialDeck.cs)와 맞춘다.
+- 뒷면은 [진홍색 천과 금빛 열쇠](../Assets/_Project/Art/Interface/Resources/VelvetBack.png)를 사용한다. 금속 선의 두께나 색으로 첫 카드의 내용을 암시하지 않는다. 뒤집는 중 가장 좁아진 순간 앞면으로 바꾸고, 움직임이 끝나면 해당 이야기의 이름을 표시한다.
 - 16∶9보다 넓거나 좁은 화면에서 테이블의 그림과 선택 영역이 일치하는지 확인한다. 선택 테두리, 이미 공개된 카드의 Ⅰ·Ⅱ·Ⅲ 순서, 세 번째 선택 후 입장 버튼의 식별성을 함께 본다.
 
 ### 오두막과 탐험
 
-- [오두막](../Assets/_Project/Art/RedHood/Cottage.png)은 640×360px이다. 마른 핏자국과 식은 벽난로, 부서진 식탁에 시선을 잠깐 둔 뒤 북쪽 [가시 문](../Assets/_Project/Art/RedHood/ThornGate.png)이 보이게 한다. 무기는 주인공의 손에 있다. 바닥 검과 자동 회상, 문까지의 필수 보행은 제거했다.
-- [전투방](../Assets/_Project/Art/RedHood/TrialRooms.png)은 1672×941px 한 장에 2열 × 2행으로 배치한다. 앞 세 칸은 일반방, 마지막 칸은 왕의 방이다. [방 표시](../Assets/_Project/Scripts/Zone/ZoneRun.cs)는 칸 가장자리 2px씩을 제외하고 한 화면 안에 고정한다. 중앙에서는 칼날과 도약 예고가 드러나도록 충돌 지형처럼 보이는 장식을 줄인다.
+- [오두막](../Assets/_Project/Art/RedHood/Cottage.png)은 640×360px이다. 모험가의 눈이 열린 뒤 좌우와 북쪽을 살핀다. 머리 위 느낌표와 촛불, 자주색 천과 금실 장식이 있는 제단으로 시선을 유도한다. 확정 순간 인물에 접근해 발끝부터 흰빛을 감고 망토와 검을 드러낸다. 다시 전체 화면으로 돌아오면 제단 자리에 [가시 문](../Assets/_Project/Art/RedHood/ThornGate.png)이 보인다.
+- **빨간 망토의 숲과 왕의 방**　[지형과 시야](../Assets/_Project/Scripts/Zone/Flow/ZoneWoods.cs)는 28×15유닛의 방에서 16:9 기준 24×13.5유닛을 보여 준다. 카메라가 이동할 때 나무와 울타리가 칼끝과 공격 예고를 가리지 않는지 확인한다.
+- **개발용 공용 배경**　[전투방](../Assets/_Project/Art/RedHood/TrialRooms.png)은 1672×941px 한 장에 2열 × 2행으로 배치한다. 앞 세 칸은 일반방, 마지막 칸은 왕의 방이다. [방 표시](../Assets/_Project/Scripts/Zone/Flow/ZoneRun.cs)는 칸 가장자리 2px씩을 제외하고 한 화면 안에 고정한다. 중앙에서는 칼날과 도약 예고가 드러나도록 충돌 지형처럼 보이는 장식을 줄인다.
 - [다른 주거지와 마지막 시련](../Assets/_Project/Art/RedHood/TrialHomes.png)은 1024×1536px, 2열 × 3행이다. 첫 다섯 칸은 빨간 망토를 뺀 카드 순서대로 읽는다. 여섯 번째 칸은 개발용 마지막 시련에 사용한다. 정사각형 바닥의 좌우 여백을 유지한다.
-- 교전 중 닫힌 문은 어둡게, 열린 미방문 문은 흰색, 정리된 쪽은 푸른색, 왕의 문은 더 큰 금색으로 표현한다. [현재 미니맵](../Assets/_Project/Scripts/Zone/TrialMinimap.cs)은 방문한 방과 이웃을 그린다. 방의 상태를 색 외에도 구별할 수 있게 문틀과 문장 모양을 검토한다.
+- 교전 중 닫힌 문은 어둡게, 열린 미방문 문은 흰색, 정리된 쪽은 푸른색, 왕의 문은 더 큰 금색으로 표현한다. [현재 미니맵](../Assets/_Project/Scripts/Zone/Map/TrialMinimap.cs)은 방문한 방과 이웃을 그린다. 방의 상태를 색 외에도 구별할 수 있게 문틀과 문장 모양을 검토한다.
 
 ### 후속 제작용 레이어와 납품물
 
@@ -196,15 +151,15 @@
 | 탐험 UI | [전체 지도](Demo/Velvet/Map.jpg)의 실선·점선과 장소별 표식, 탐색 중에만 보이는 미니맵 | 왕관은 인접한 방에서 처음 보인다. 현재 위치와 살펴보는 방을 구분한다. |
 | 위협 예고 | 화면 가장자리 방향별 빨간 ! | 석문을 처음 발견했을 때의 말풍선 !와 구분한다. 변신창 확대 중에도 보인다. |
 | 본편 변신 UI | 전체 선택창, 퀵 슬롯 1·2·3, 슬로우와 확대 | 변신체별 고유 효과가 완전 동화 후 강화되는 시안을 비교한다. |
-| 등장인물 | 얼굴 없는 검은 로브 상인, 종이 사망 기록을 남기는 시련 기록관 | 상점 동전과 종이 기록의 축소 가독성을 확인한다. |
+| 등장인물 | 얼굴 없는 검은 로브 상인, 후속 작업인 시련 기록관 | 공개 데모에서는 상점 동전의 축소 가독성을 확인한다. |
 
-빨간 망토 숲은 자작나무 껍질, 붉은 장미 가시, 늑대 발자국을 길 찾기 단서로 쓴다. 잭의 구역은 높이 솟은 줄기와 구름, 앨리스의 구역은 크기가 달라지는 문틀과 시계 문양을 제안한다. 한 방에서 강한 장식은 출입구와 상호작용 대상에 집중한다.
+빨간 망토 숲은 자작나무 껍질, 붉은 장미 가시, 붉은 천이 묶인 유품을 길 찾기 단서로 쓴다. 바닥 발자국 안내는 쓰지 않는다. 잭의 구역은 높이 솟은 줄기와 구름, 앨리스의 구역은 크기가 달라지는 문틀과 시계 문양을 제안한다. 한 방에서 강한 장식은 출입구와 상호작용 대상에 집중한다.
 
 ## 4. 작업 인계 체크리스트
 
 - [ ] 원본 레이어, 투명 PNG, 방향·프레임 순서, 동작별 재생 시간과 타격 프레임을 함께 전달한다.
 - [ ] 640×360 비교 화면에 주인공, 새 적, 변신체, 열린 문과 잠긴 문을 배치한다. 확대본도 첨부한다.
 - [ ] 무음·효과 끄기·흑백 상태에서 공격 예고, 이동 방향, 적과 아군을 구분한다.
-- [ ] 공통 뒷면 여섯 장, 공개된 세 카드와 제목, 동화 상태의 오두막 시작, 첫 전투와 왕의 문을 실제 플레이 순서대로 비교한다.
+- [ ] 공통 뒷면 여섯 장, 공개된 세 카드와 제목, 오두막 기상과 제단 동화, 첫 전투와 왕의 문을 실제 플레이 순서대로 비교한다.
 - [ ] 1대4 상황에서 바닥과 전경이 칼끝, 발밑, 적의 공격 예고를 가리지 않는다.
 - [ ] 시안은 `Docs/`, 전투 시트는 `Assets/_Project/Art/Flash/`, 보행 시트는 `Assets/_Project/Art/Characters/ScarfHeroine8Way/Pixel152/Walk/`에 둔다. 기존 파일 교체 시 Unity의 `.meta`와 씬 연결을 보존한다.

@@ -8,7 +8,7 @@
 
 ## 바로 플레이하기
 
-- Windows에서는 `Builds/HuntingCamp/HuntingCamp.exe`를 실행한다. 다른 PC로 옮길 때는 `Builds/CampQA/HuntingCamp-Windows-x64.zip` 전체를 풀고 같은 폴더의 실행 파일을 연다.
+- 현재 저장소에서는 [HuntingCamp 씬](../Assets/_Project/Scenes/HuntingCamp.unity)을 직접 실행한다. 숲의 사냥꾼의 야영지는 Run 내부의 방이다. 과거 별도 시험본 `Builds/HuntingCamp/HuntingCamp.exe`와 `Builds/CampQA/HuntingCamp-Windows-x64.zip`은 이번 복구본에 포함되지 않는다.
 - Unity 6000.3.8f1에서는 [HuntingCamp.unity](../Assets/_Project/Scenes/HuntingCamp.unity)를 열고 Play를 누른다. 지면과 카메라는 씬에 있고 장애물, 적, 불빛과 전투 UI는 시작 시 만들어진다.
 - 체력 100의 기본형으로 시작한다. 첫 이동 또는 행동 전에는 적과 타이머가 기다린다. 지휘관과 부하 다섯이 동시에 배치되며 살아 있는 적을 모두 처치하면 끝난다. 전투 시간, 처치 수, 피격 횟수, 가한 피해를 [결과 화면](Demo/HuntingCamp/Result.jpg)에서 확인한다.
 - 기존 데모는 튜토리얼부터 시작한다. 야영지에서는 여정, 카드 순서, 송곳니 성장, 유물, 상점, 골드와 진행 저장을 사용하지 않는다. 재도전하면 지형과 적, 체력, 쿨타임이 원상복구된다.
@@ -82,7 +82,7 @@
 
 ### 유지보수와 회귀 검사
 
-- [방 진입과 시야](../Assets/_Project/Scripts/Zone/ZoneCamp.cs), [충돌과 경로](../Assets/_Project/Scripts/Zone/CampField.cs), [입력과 타격](../Assets/_Project/Scripts/Zone/PlayerCamp.cs), [적의 행동](../Assets/_Project/Scripts/Zone/EnemyCamp.cs), [피격 반응](../Assets/_Project/Scripts/Zone/EnemyCampImpact.cs), [표시와 조준](../Assets/_Project/Scripts/Zone/CampHudMarks.cs)을 각각 조절한다.
+- [방 진입과 시야](../Assets/_Project/Scripts/Zone/Flow/ZoneCamp.cs), [충돌과 경로](../Assets/_Project/Scripts/Zone/Scenery/CampField.cs), [입력과 타격](../Assets/_Project/Scripts/Zone/Player/PlayerCamp.cs), [적의 행동](../Assets/_Project/Scripts/Zone/Enemies/EnemyCamp.cs), [피격 반응](../Assets/_Project/Scripts/Zone/Enemies/EnemyCampImpact.cs), [표시와 조준](../Assets/_Project/Scripts/Zone/Hud/CampHudMarks.cs)을 각각 조절한다.
 - 지면과 소품은 [BakeCamp.mjs](../Tools/BakeCamp.mjs)에서 만든다. 원본을 다시 그릴 때 프로젝트 루트에서 Node 22 이상으로 `node Tools/BakeCamp.mjs`를 실행한다. 이 명령은 두 PNG를 다시 쓴다.
 - 전체 EditMode 55개와 PlayMode 99개가 통과했다. 이후 에디터에서 보이는 지면과 카메라 초기 위치를 씬에 맞추고, 120Hz 플레이와 야영지 관련 PlayMode 21개를 다시 통과했다. [지형](../Assets/_Project/Tests/EditMode/CampFieldTests.cs), [조작](../Assets/_Project/Tests/PlayMode/CampPlayerPlayTests.cs), [적 패턴](../Assets/_Project/Tests/PlayMode/PackRolePlayTests.cs), [씬과 재시작](../Assets/_Project/Tests/PlayMode/HuntingCampTests.cs)이 주요 검사 대상이다.
 - Windows 단독 빌드는 별도 프로젝트 사본에서 제품명을 `DongHwaHuntingCamp`로 하고 HuntingCamp 씬만 포함했다. 편집 중인 프로젝트는 Tutorial을 첫 씬으로 유지한다.

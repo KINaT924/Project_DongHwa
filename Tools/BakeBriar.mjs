@@ -98,7 +98,7 @@ function beast(role,f){
 }
 surface(96*16,72*4);
 for(let n=0;n<4;n++)for(let f=0;f<16;f++){origin(f*96,n*72);beast(n,f)}
-save('BriarBeasts');
+save('BriarBeasts','Enemies');
 surface(1024,512);
 for(let n=0;n<8;n++){
  origin(n%4*256,Math.floor(n/4)*256);reseed(871+n*417);

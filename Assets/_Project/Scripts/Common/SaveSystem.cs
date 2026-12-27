@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Text;
 using UnityEngine;
 
 namespace DongHwa.Common
@@ -32,8 +33,10 @@ namespace DongHwa.Common
         public SaveStore(string directory) => main = Path.Combine(directory, "save.json");
 
         // 버전 필드가 없는 기존 파일은 v0이다. 누락된 필드가 0회 클리어로 해석되지 않게 한다.
-        SaveData ReadBest(out string source)
+        SaveData ReadBest(out string source, bool forWrite = false)
         {
+            source = null;
+            SaveData best = null;
             foreach (string path in new[] { main, Temp, Backup })
             {
                 string json;
@@ -60,11 +63,15 @@ namespace DongHwa.Common
                     continue;
                 }
 
-                source = path;
-                return data;
+                // 읽을 때는 첫 정상 기록을 쓰고, 저장 전에는 교체될 임시본과 백업의 버전도 확인한다.
+                if (best == null)
+                {
+                    source = path;
+                    best = data;
+                    if (!forWrite) break;
+                }
             }
-            source = null;
-            return null;
+            return best;
         }
 
         public SaveData Load()
@@ -87,9 +94,10 @@ namespace DongHwa.Common
         // 읽기 실패와 첫 실행을 구분한다. 읽기 또는 교체가 실패해도 씬 복귀는 계속된다.
         bool Write(Func<SaveData, SaveData> update)
         {
+            bool staged = false;
             try
             {
-                var previous = ReadBest(out string source);
+                var previous = ReadBest(out string source, forWrite: true);
                 var data = update(previous);
                 if (data.zoneClears < 0 || data.version < 0 || data.version > CurrentVersion)
                     throw new InvalidDataException("저장 값이 올바르지 않습니다.");
@@ -103,12 +111,25 @@ namespace DongHwa.Common
 
                 data.version = CurrentVersion;
                 data.savedAtUtcTicks = DateTime.UtcNow.Ticks;
-                File.WriteAllText(Temp, JsonUtility.ToJson(data));
+                var bytes = Encoding.UTF8.GetBytes(JsonUtility.ToJson(data));
+                using (var file = new FileStream(Temp, FileMode.Create, FileAccess.Write, FileShare.None))
+                {
+                    staged = true;
+                    file.Write(bytes, 0, bytes.Length);
+                    file.Flush(true);
+                }
                 Commit(source == main);
                 return true;
             }
             catch (Exception e)
             {
+                // 교체가 실패한 새 임시본을 복구 후보로 남기면 재시도 시 같은 승리가 두 번 더해진다.
+                // 쓰기 전에 발견했던 유일한 정상 임시본은 승격에 실패하더라도 지우지 않는다.
+                if (staged)
+                {
+                    try { File.Delete(Temp); }
+                    catch (Exception cleanup) { Debug.LogWarning($"[DongHwa] 임시 기록 정리 실패. {cleanup.Message}"); }
+                }
                 Debug.LogWarning($"[DongHwa] 저장 실패. {e.Message}");
                 return false;
             }
@@ -117,8 +138,15 @@ namespace DongHwa.Common
         void Commit(bool validMain)
         {
             // 같은 디렉터리의 파일끼리 교체한다. 손상된 원본은 정상 백업과 분리한다.
-            if (File.Exists(main)) File.Replace(Temp, main, validMain ? Backup : main + ".corrupt");
-            else File.Move(Temp, main);
+            if (!File.Exists(main))
+            {
+                File.Move(Temp, main);
+                return;
+            }
+            string archive = validMain ? Backup : main + ".corrupt";
+            if (!validMain && File.Exists(archive))
+                archive += "." + Guid.NewGuid().ToString("N");
+            File.Replace(Temp, main, archive);
         }
 
         public void Delete()

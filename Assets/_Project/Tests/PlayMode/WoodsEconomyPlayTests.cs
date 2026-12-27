@@ -32,11 +32,17 @@ public class WoodsEconomyPlayTests
 #endif
         InputSystem.settings=settings;
         keyboard=InputSystem.AddDevice<Keyboard>();
+        yield return StartJourney(9457);
+    }
+
+    IEnumerator StartJourney(int seed)
+    {
         var deck=new TrialDeck(new System.Random(42),true);
         deck.Draw(2);deck.Draw(0);deck.Draw(4);
-        TrialJourney.Begin(deck,true,9457);
+        TrialJourney.Begin(deck,true,seed);
         yield return SceneManager.LoadSceneAsync("Run");
         yield return null;
+        yield return CottageFixture.Equip();
         hero=Object.FindFirstObjectByType<Player>();
         run=Object.FindFirstObjectByType<ZoneRun>();
     }
@@ -365,6 +371,44 @@ public class WoodsEconomyPlayTests
     }
 
     [UnityTest]
+    public IEnumerator AbattoirChainAndCoinsLeaveTheSameThreeChestDrops()
+    {
+        foreach(bool chain in new[]{false,true})
+        {
+            yield return StartJourney(8);
+            yield return ReachCampApproach(false);
+            hero.transform.position=run.Camp.SitePoint;
+            yield return null;
+            yield return Press(Key.F);
+            Assert.IsTrue(run.ReadingSite);
+            if(!chain) yield return Press(Key.RightArrow);
+            yield return Press(Key.Enter);
+            Assert.IsTrue(run.Map.Rooms[6].SiteUsed);
+            if(chain)
+            {
+                var manual=run.CurrentDrops.Single();
+                Assert.AreEqual(LootGrade.Rare,manual.Grade);
+                Assert.AreEqual(RSkillKind.Fork,manual.Skill);
+            }
+            else Assert.AreEqual(60,run.Rewards.Gold);
+            yield return new WaitForSeconds(.4f);
+            var expected=new[]{RSkillKind.Fork,RSkillKind.Ring,RSkillKind.Dash};
+            for(int i=0;i<3;i++)
+            {
+                if(i>0) yield return Travel(6-i);
+                var field=run.Camp;
+                var box=field.GrowthBox;
+                var before=run.CurrentDrops.ToArray();
+                field.Strike(box.Center-Vector2.up,Vector2.up,1.4f,1.1f,true,20,1,byPlayer:true);
+                var drop=run.CurrentDrops.Except(before).Single();
+                Assert.AreEqual(expected[i],drop.Skill,$"chain={chain} chest={i+1}");
+                Assert.AreEqual(LootGrade.Common,drop.Grade);
+                yield return Clear();
+            }
+        }
+    }
+
+    [UnityTest]
     public IEnumerator ChestSkillWaitsForPickupAndRemainsLearnedAcrossRooms()
     {
         hero.transform.position=ZoneRun.CottageExit;
@@ -453,6 +497,63 @@ public class WoodsEconomyPlayTests
     }
 
     [UnityTest]
+    public IEnumerator ShortcutThroughTheClearingRequiresFreshInputAtTheKingGate()
+    {
+        hero.transform.position=ZoneRun.CottageExit;
+        yield return null;
+        yield return Clear();
+        foreach(int room in new[]{1,2,7,8,11,6,run.Map.Camp}) yield return Travel(room);
+        Assert.AreEqual(60,run.Rewards.Gold);
+        Assert.IsFalse(run.Map.Rooms[9].Seen);
+        var rooms=run.Map.Rooms;
+        int crossing=rooms[run.Map.Camp].Doors.Single(id=>id>=0 && rooms[id].Kind==RoomKind.Crossing);
+        yield return Travel(crossing);
+        int clearing=Enumerable.Range(0,rooms.Count).Single(id=>rooms[id].Quiet);
+        yield return FollowDoors(clearing);
+        Assert.IsEmpty(Enemy.Alive);
+        Assert.NotNull(run.Camp.GrowthBox);
+        Assert.AreEqual(60,run.Rewards.Gold);
+        int approach=rooms[run.Map.Boss].Doors.Single(id=>id>=0);
+        yield return FollowDoors(approach);
+        Assert.IsTrue(run.Map.OnMap(run.Map.Boss));
+        int side=System.Array.IndexOf(rooms[approach].Doors,run.Map.Boss);
+        hero.transform.position=Vector2.zero;
+        InputSystem.QueueStateEvent(keyboard,new KeyboardState(Key.F));
+        yield return null;
+        hero.transform.position=run.Openings[side];
+        yield return new WaitForSeconds(.4f);
+        Assert.IsFalse(run.InBossRoom);
+        InputSystem.QueueStateEvent(keyboard,new KeyboardState());
+        yield return null;
+        yield return Press(Key.F);
+        Assert.IsTrue(run.InBossRoom);
+        Assert.IsTrue(Enemy.Alive.Any(e=>e.King));
+        Assert.IsFalse(run.Open);
+        Assert.IsNull(run.Camp.GrowthBox);
+    }
+
+    IEnumerator FollowDoors(int target)
+    {
+        // Walk the graph through the room transitions, never load the destination directly.
+        var queue=new System.Collections.Generic.Queue<int>();
+        int[] next=Enumerable.Repeat(-1,run.Map.Rooms.Count).ToArray();
+        queue.Enqueue(target);
+        next[target]=target;
+        while(queue.Count>0 && next[run.RoomIndex]<0)
+        {
+            int room=queue.Dequeue();
+            foreach(int id in run.Map.Rooms[room].Doors)
+            {
+                if(id<0 || next[id]>=0 || id==run.Map.Boss) continue;
+                next[id]=room;
+                queue.Enqueue(id);
+            }
+        }
+        Assert.GreaterOrEqual(next[run.RoomIndex],0);
+        while(run.RoomIndex!=target) yield return Travel(next[run.RoomIndex]);
+    }
+
+    [UnityTest]
     public IEnumerator ShortPath_FullHealthRejectsTonic_ShopRemembersRelicAndBudget()
     {
         yield return ReachShop(false);
@@ -504,6 +605,7 @@ public class WoodsEconomyPlayTests
         Assert.AreEqual("TrialHall",SceneManager.GetActiveScene().name);
         yield return SceneManager.LoadSceneAsync("Run");
         yield return null;
+        yield return CottageFixture.Equip();
         var next=Object.FindFirstObjectByType<ZoneRun>();
         Assert.IsFalse(next.Rewards.TonicSold || next.Rewards.RelicSold);
         Assert.AreEqual(0,next.Rewards.Gold);
@@ -565,6 +667,7 @@ public class WoodsEconomyPlayTests
         Assert.AreEqual("TrialHall",SceneManager.GetActiveScene().name);
         yield return SceneManager.LoadSceneAsync("Run");
         yield return null;
+        yield return CottageFixture.Equip();
         Assert.AreEqual(0,Object.FindFirstObjectByType<Player>().FangTier);
     }
 

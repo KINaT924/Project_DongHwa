@@ -34,7 +34,15 @@ public sealed class Pixel152Parts
                 char[,] source = Read(basic,row);
                 var cloth = Garment(source,row);
                 bodies[row] = Composite(source,cloth,row,false);
-                bodies[row+8] = Composite(Read(red,row),cloth,row,true);
+                var cloaked=Read(red,row);
+                // Keep skin, eyes and chin from the same head inside the hood.
+                if(row>=5 || row==0 || row==4) {
+                    for(int y=38;y<=54;y++)
+                    for(int x=54;x<=98;x++)
+                        if("pfmrwb".IndexOf(source[x,y])>=0 && "KDRSLHjg".IndexOf(cloaked[x,y])<0)
+                            cloaked[x,y]=source[x,y];
+                }
+                bodies[row+8] = Composite(cloaked,cloth,row,true);
                 shoes[row] = Boot(row);
             }
         }
@@ -57,8 +65,30 @@ public sealed class Pixel152Parts
             if (index<0) throw new ArgumentException("Unexpected Pixel152 colour "+color);
             pixels[x,y] = Key[index];
         }
+        // Match SE's two-pixel eye stagger and jaw width without reversing
+        // the hair part, hood, scarf knot or shoulder on the SW turn.
+        if(row==5)
+            for(int y=0;y<SouthWest.Length;y++)
+            for(int x=0;x<SouthWest[y].Length;x++)
+                pixels[64+x,41+y]=SouthWest[y][x];
         return pixels;
     }
+
+    static readonly string[] SouthWest={
+        "kkkffkpkbfffpffffkk",
+        "kkkkkkpbffffpffpktk",
+        "kkrrrwffffffpffktkk",
+        "kkrrrwffffffkkkkkkt",
+        "kffbbffffffkrrrwwpt",
+        "kfffffffffffrrrwwbh",
+        "kpffffffffffbbbwpfb",
+        "khfffffffffffffffpt",
+        "kkpfffffffffffffffk",
+        "kkkpffffmmffffffptt",
+        "kkkkhffffffffffhtkk",
+        "kkkkkpfffffffpmkkkk",
+        "kkkkkkbhffffbkkkkkk"
+    };
 
     // Both costumes have the same dress. Use the unobstructed heroine hem
     // under the sword, continuing the pleats through her resting hands.

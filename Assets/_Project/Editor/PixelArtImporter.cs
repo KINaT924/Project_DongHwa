@@ -13,7 +13,7 @@ namespace DongHwa.EditorTools
         // Unity가 텍스처를 임포트하기 직전에 부른다.
         void OnPreprocessTexture()
         {
-            if (!assetImporter.importSettingsMissing || !assetPath.StartsWith("Assets/_Project/Art/")) return;
+            if (!assetImporter.importSettingsMissing || !assetPath.StartsWith("Assets/_Project/Art/") || assetPath.Contains("/Resources/")) return;
 
             var ti = (TextureImporter)assetImporter;
             ti.textureType = TextureImporterType.Sprite;

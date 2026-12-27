@@ -1,5 +1,7 @@
 # 동화 | 빨간 망토의 검과 숲
 
+> **보존 자료**　아래 수치와 검증 결과는 이 버전의 제작 당시 기록이다. 현재 구현과 공개 목표는 [12월 27일 데모 기준](README.md)에서 확인한다. `Builds/` 아래 경로는 이번 복구본에 없는 당시의 로컬 산출물이다.
+
 [실제 플레이 발췌 영상](Demo/Vesper/Blades.mp4) · [아트와 제작 문구](VesperArt.md) · [세 무기의 기본 전투](Thicket.md) · [사용자 결정](Demo_Decisions.md)
 
 ## 한 번의 도전
@@ -94,13 +96,13 @@
 
 [90.6초 영상](Demo/Vesper/Blades.mp4)에서 대검은 처음부터, 한손검은 28.3초부터, 쌍검은 61.4초부터 나온다. 1280×784, 초당 30프레임, 무음으로 편집했다. 게임 본편에는 모루·사슬·종 효과음이 있다. [대장간 그림과 장소별 아트](VesperArt.md)를 확인할 수 있다.
 
-- Unity 6000.3.8f1에서 진행했다. 녹화용 테스트를 제외한 [편집 모드](../Builds/VesperQA/FinalEdit.xml) 77개와 [플레이 모드](../Builds/VesperQA/FinalPlay.xml) 156개가 통과했다. 실패와 건너뛴 항목은 없다.
+- Unity 6000.3.8f1에서 진행했다. 녹화용 테스트를 제외한 편집 모드 (`Builds/VesperQA/FinalEdit.xml`) 77개와 플레이 모드 (`Builds/VesperQA/FinalPlay.xml`) 156개가 통과했다. 실패와 건너뛴 항목은 없다.
 - [숲 배치 검사](../Assets/_Project/Tests/EditMode/VesperSiteTests.cs)에서 시드 512개에 걸쳐 장소 수, 대장간 지역, 접근 지점과 표식의 초기 상태를 확인했다. 후보 검사는 무기별 시드 256개로 진행했다.
 - [결제·발견·재방문 검사](../Assets/_Project/Tests/PlayMode/WoodsEconomyPlayTests.cs)에서는 19골드 결제 거절, 20골드 구매, 중복 결제 방지, 식사 한 번 제한과 사슬의 첫 무리 판정을 확인했다. [전투 검사](../Assets/_Project/Tests/PlayMode/WoodsSweepPlayTests.cs)에서는 동시 타격 회복 제한, 반격 관통과 혈흔 추가타의 재귀 방지를 확인했다.
 - 개발자가 열어 둔 Unity 편집기와 설정이 섞이지 않도록 별도 프로젝트 사본을 사용했다. 프로젝트 소스·장면·신규 리소스 등 168개 파일을 대조했다. 검사 후 사본은 정리했다. Windows 확인용 제품명은 `DongHwaVesper`다. 기존 제품의 로컬 설정과 도입 건너뛰기 기록을 공유하지 않을 수 있다.
-- [Windows 64비트 ZIP](../Builds/VesperQA/Vesper-Win64.zip)을 모두 풀고 `DongHwa.exe`를 실행한다. 작업 폴더에서는 [실행 파일](../Builds/Vesper/DongHwa.exe)을 직접 열 수 있다. ZIP은 143,991,825바이트이며 195개 파일 전부의 SHA-256 값이 빌드 원본과 일치했다. 녹화용 코드와 디버그 폴더는 배포본에서 제외했다.
+- Windows 64비트 ZIP (`Builds/VesperQA/Vesper-Win64.zip`)을 모두 풀고 `DongHwa.exe`를 실행한다. 작업 폴더에서는 실행 파일 (`Builds/Vesper/DongHwa.exe`)을 직접 열 수 있다. ZIP은 143,991,825바이트이며 195개 파일 전부의 SHA-256 값이 빌드 원본과 일치했다. 녹화용 코드와 디버그 폴더는 배포본에서 제외했다.
 - 압축 파일 SHA-256은 `CA7833DA3732EEFD1AADBB7C98BCBD67993B93FD9E5466FECB7B5869C5CDA5FE`다.
-- Direct3D 11을 사용하는 Windows 실행본을 1280×720 숨김 배치 모드로 300초간 유지했다. [시작 로그](../Builds/VesperQA/WinReady.log)에서 오류나 누락 경고가 발견되지 않았다. [10초 간격 표본](../Builds/VesperQA/WinReady.log.stats) 30개의 작업 집합은 223~225MiB였다. 시작 상태를 관찰한 수치다. 실행 검사가 끝난 뒤 검사에서 시작한 프로세스를 종료했다.
+- Direct3D 11을 사용하는 Windows 실행본을 1280×720 숨김 배치 모드로 300초간 유지했다. 시작 로그 (`Builds/VesperQA/WinReady.log`)에서 오류나 누락 경고가 발견되지 않았다. 10초 간격 표본 (`Builds/VesperQA/WinReady.log.stats`) 30개의 작업 집합은 223~225MiB였다. 시작 상태를 관찰한 수치다. 실행 검사가 끝난 뒤 검사에서 시작한 프로세스를 종료했다.
 
 ## 공개 전 남은 확인
 

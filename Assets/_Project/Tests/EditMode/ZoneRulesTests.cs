@@ -9,9 +9,6 @@ using UnityEngine;
 public class ZoneRulesTests
 {
     [Test]
-<<<<<<< Updated upstream
-=======
-<<<<<<< HEAD
     public void ConcealedSpots_DemoIsAlwaysRedFirst_ThenDistinct()
     {
         for(int i=0;i<TrialDeck.Cards;i++)
@@ -28,6 +25,26 @@ public class ZoneRulesTests
             Assert.AreEqual(TrialResult.DemoClear,demo.Finish(true));
         }
     }
+    [TestCase(true,true)]
+    [TestCase(true,false)]
+    [TestCase(false,true)]
+    [TestCase(false,false)]
+    public void FirstCardAndDemoEndingAreIndependent(bool redFirst,bool demo)
+    {
+        var starters=new System.Collections.Generic.HashSet<StoryId>();
+        for(int seed=0;seed<120;seed++)
+        {
+            var deck=new TrialDeck(new System.Random(seed),redFirst);
+            for(int i=0;i<3;i++) deck.Draw((seed+i)%6);
+            var journey=new TrialJourney(deck,demo,seed);
+            starters.Add(journey.Story);
+            Assert.AreEqual(demo?TrialResult.DemoClear:TrialResult.NextStory,journey.Finish(true));
+            Assert.AreEqual(demo?0:1,journey.Chapter);
+        }
+        Assert.AreEqual(redFirst?1:6,starters.Count);
+        Assert.IsTrue(starters.Contains(StoryId.RedHood));
+    }
+
     [Test]
     public void FullTrial_FollowsRandomDraftThenFinal_LossEndsAttempt()
     {
@@ -58,6 +75,7 @@ public class ZoneRulesTests
         for(int i=0;i<200;i++)
         {
             var map=new TrialMap(i);
+            Assert.LessOrEqual(map.Rooms.Count, ZoneRules.MaxRooms);
             Assert.AreEqual(map.Rooms.Count,map.Rooms.Select(n=>n.Cell).Distinct().Count());
             Assert.GreaterOrEqual(map.Rooms[map.Boss].Depth,5);
             Assert.IsTrue(map.Rooms[map.Boss].DeadEnd);
@@ -68,25 +86,7 @@ public class ZoneRulesTests
                 for(int d=0;d<4;d++)
                     if(n.Doors[d]>=0)Assert.AreEqual(j,map.Rooms[n.Doors[d]].Doors[(d+2)%4]);
             }
-=======
->>>>>>> Stashed changes
-    public void Plan_HasFiveToSevenCombatRoomsThenOneBoss()
-    {
-        var rng = new System.Random(1);
-        var lengths = new System.Collections.Generic.HashSet<int>();
-        for (int i = 0; i < 200; i++)
-        {
-            var plan = ZoneRules.Plan(rng);
-            lengths.Add(plan.Length);
-            Assert.That(plan.Length, Is.InRange(6, 8));
-            Assert.That(plan.Take(plan.Length - 1), Is.All.EqualTo(RoomType.Combat));
-            Assert.AreEqual(RoomType.Boss, plan[^1]);
-<<<<<<< Updated upstream
-=======
->>>>>>> 619de1137a812a3782045e65a7f54af7f3d93b36
->>>>>>> Stashed changes
         }
-        CollectionAssert.AreEquivalent(new[] { 6, 7, 8 }, lengths);
     }
 
     [Test]

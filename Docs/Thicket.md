@@ -1,10 +1,12 @@
 # 빨간 망토 | 사냥터와 세 검
 
+> **보존 자료**　아래 수치와 검증 결과는 이 버전의 제작 당시 기록이다. 현재 구현과 공개 목표는 [12월 27일 데모 기준](README.md)에서 확인한다.
+
 [기획 결정](Demo_Decisions.md) · [원화 9종과 생성 문구](ThicketArt.md) · [기존 표지와 UI](Nocturne.md)
 
 ## 길을 고르는 법
 
-[숲 지도](../Assets/_Project/Scripts/Zone/TrialMap.cs)의 거리 값은 시작점을 0으로 둔 최단 문 통과 횟수다. 돌아다닌 방 수와 관계없이 같은 방에서는 같은 지역과 적이 유지된다. 37개 구역과 막다른 길 여섯 곳은 유지했다.
+[숲 지도](../Assets/_Project/Scripts/Zone/Map/TrialMap.cs)의 거리 값은 시작점을 0으로 둔 최단 문 통과 횟수다. 돌아다닌 방 수와 관계없이 같은 방에서는 같은 지역과 적이 유지된다. 37개 구역과 막다른 길 여섯 곳은 유지했다.
 
 | 거리 | 지역 | 풍경과 위험 |
 |---|---|---|
@@ -31,7 +33,7 @@ M 또는 오른쪽 스틱 클릭으로 연 전체 지도에는 방문한 방과 
 | 철갑 무리·정예 | 덫 두 개에 야수를 유인하면 38 피해와 1.08초 속박이 들어간다. 직접 밟으면 피해 5를 받으며 구르는 동안은 피한다. |
 | 지휘관 | 나팔을 부는 도중 때리면 소집이 취소된다. 지휘관의 유물과 성장 재료는 기존대로 떨어진다. |
 
-[야수 시트](../Assets/_Project/Scripts/Zone/HuntAtlas.cs)는 굶주린 늑대, 푸른 천을 두른 측면 공격수, 철갑 늑대, 뿔 늑대, 나팔 지휘관, 늑대 가죽 석궁 사냥꾼을 구분한다. 좌우 반전과 공격 방향 예고를 함께 사용한다. 사냥꾼은 재장전 중 거리를 벌리고 후열 늑대는 전열 양옆으로 돈다.
+[야수 시트](../Assets/_Project/Scripts/Zone/Enemies/HuntAtlas.cs)는 굶주린 늑대, 푸른 천을 두른 측면 공격수, 철갑 늑대, 뿔 늑대, 나팔 지휘관, 늑대 가죽 석궁 사냥꾼을 구분한다. 좌우 반전과 공격 방향 예고를 함께 사용한다. 사냥꾼은 재장전 중 거리를 벌리고 후열 늑대는 전열 양옆으로 돈다.
 
 ## 무기별 판정
 
@@ -45,7 +47,7 @@ M 또는 오른쪽 스틱 클릭으로 연 전체 지도에는 방문한 방과 
 
 오두막의 설명은 실제로 지정된 키와 패드 입력에 맞춘다. 첫 전투에서는 무기에 따라 연속 베기, 패링 반격, 교차 베기를 안내한다. 다음 방에서는 차징과 각 무기의 연계를 알려 준다.
 
-수치는 플레이 검사용이다. [공격 판정](../Assets/_Project/Scripts/Zone/BladeDiscipline.cs) · [전투방 규칙](../Assets/_Project/Scripts/Zone/HuntGround.cs) · [재방문과 거리 시험](../Assets/_Project/Tests/EditMode/HuntGroundTests.cs)
+수치는 플레이 검사용이다. [공격 판정](../Assets/_Project/Scripts/Zone/Blades/BladeDiscipline.cs) · [전투방 규칙](../Assets/_Project/Scripts/Zone/Encounters/HuntGround.cs) · [재방문과 거리 시험](../Assets/_Project/Tests/EditMode/HuntGroundTests.cs)
 
 ## 플레이 검증과 화면
 

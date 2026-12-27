@@ -16,6 +16,8 @@ namespace DongHwa.Common
         Sprite[] falls;
         float angle, phase;
         bool initialized;
+        CarryPage carry;
+        public bool Sidestepping { get; private set; }
         public int Row { get; private set; }
         public int StepIndex { get; private set; }
         public bool HoodDown { get; set; }
@@ -36,6 +38,7 @@ namespace DongHwa.Common
             angle = Angle(look);
             Row = Nearest(angle);
             phase = 0;
+            Sidestepping=false;
             initialized = true;
         }
 
@@ -52,22 +55,53 @@ namespace DongHwa.Common
             Face(Mathf.LerpAngle(angle, Angle(aim), progress));
         }
 
-        public void Draw(Vector2 look, Vector2 displacement, float dt)
+        // The prologue, the collapse and the prototype stories still use
+        // the original 152px cells. Only Run / HuntingCamp request a loadout.
+        public void Draw(Vector2 look, Vector2 displacement, float dt, int equipment=-1)
         {
             if (!initialized) Reset(look);
             if (look.sqrMagnitude > .0001f)
                 Face(Mathf.MoveTowardsAngle(angle, Angle(look), 1080 * dt));
             body.flipX = false;
-            StepIndex = Step(displacement);
-            body.sprite = sprites.Pose(hood, HoodDown, Row, StepIndex);
+            if(equipment<0)
+            {
+                StepIndex=Step(displacement);
+                body.sprite=sprites.Pose(hood,HoodDown,Row,StepIndex);
+                return;
+            }
+            float heading=Row*Sector*Mathf.Deg2Rad;
+            Vector2 forward=new(Mathf.Cos(heading),Mathf.Sin(heading));
+            float along=Vector2.Dot(displacement,forward);
+            // Match the near boot of the three left-facing drawings.
+            float across=(forward.y*displacement.x-forward.x*displacement.y)*(forward.x<-.01f?-1:1);
+            if(displacement.sqrMagnitude>.00000001f)
+            {
+                float threshold=Sidestepping?.86f:1.16f;
+                Sidestepping=Mathf.Abs(across)>threshold*Mathf.Abs(along);
+            }
+            StepIndex=Step(displacement,(Sidestepping?across:along)<0?-1:1);
+            body.sprite=Page(equipment).Pose(Row,StepIndex,Sidestepping);
+        }
+
+        internal Sprite Layer(int equipment,int row,int layer)=>Page(equipment).Cell(200+3*row+layer);
+
+        CarryPage Page(int equipment)
+        {
+            int page=hood?equipment+(HoodDown?30:0):0;
+            if(carry==null || carry.Id!=page)
+            {
+                carry?.Dispose();
+                carry=new CarryPage(page);
+            }
+            return carry;
         }
 
         // Direction changes retain the current footfall. A stopped actor uses the authored idle.
-        int Step(Vector2 displacement)
+        int Step(Vector2 displacement,int sign=1)
         {
             float distance = displacement.magnitude;
             if (distance <= .0001f) return -1;
-            phase = Mathf.Repeat(phase + distance / 1.3f, 1);
+            phase = Mathf.Repeat(phase + sign*distance / 1.3f, 1);
             return Mathf.Min(Steps - 1, Mathf.FloorToInt(phase * Steps));
         }
 
@@ -95,27 +129,10 @@ namespace DongHwa.Common
             int index = column + (healed ? FallFrames : 0);
             if (!falls[index])
             {
-<<<<<<< HEAD
                 var rect = new Rect(column * Size, healed ? 0 : Size, Size, Size);
                 var cell = Sprite.Create(fallSheet, rect, new Vector2(.5f, 16f / Size), HeroPpu, 0, SpriteMeshType.FullRect);
                 cell.name = (healed ? "Rise152_" : "Fall152_") + column.ToString("00");
                 falls[index] = cell;
-=======
-                int sign=i==0?1:-1;
-                float x=sign*(spread+axis.x*stride*reach);
-                float y=sign*(axis.y*stride*(3.8f-.8f*reverse)-forward.x*1.15f)
-                    +Mathf.Max(0,sign*rise)*(3f-.75f*side);
-                var boot=boots[i];
-                boot.transform.localPosition=new Vector3(Mathf.Round(x*pixelScale),Mathf.Round(y*pixelScale),0)/ppu;
-                // Pivot at the ankle. Keep the top of the moving leg under the skirt when strafing.
-                float ankleOffset = (x-sign*spread)*pixelScale;
-                float lean = Mathf.Clamp(Mathf.Atan2(ankleOffset,13f)*Mathf.Rad2Deg,-23,23);
-                boot.transform.localRotation = Quaternion.Euler(0,0,lean);
-                boot.sortingOrder=body.sortingOrder-(y>0 ? 2:1);
-                boot.color=body.color;
-                boot.sprite=shoe;
-                boot.enabled=true;
->>>>>>> 619de1137a812a3782045e65a7f54af7f3d93b36
             }
             body.sprite = falls[index];
         }
@@ -124,8 +141,59 @@ namespace DongHwa.Common
 
         public void Dispose()
         {
+            carry?.Dispose();
+            carry=null;
             if (falls == null) return;
             foreach (var frame in falls) if (frame) Object.Destroy(frame);
+        }
+    }
+
+    // One packed page per costume, weapon and forge level. Layout records
+    // have the same native-pixel pivot and byte order as CombatFrames.
+    sealed class CarryPage : System.IDisposable
+    {
+        public readonly int Id;
+        readonly Texture2D sheet;
+        readonly byte[] cells;
+        readonly Sprite[] cache=new Sprite[8+8*24+8*3];
+
+        public CarryPage(int id)
+        {
+            Id=id;
+            string path="Carry/Gait"+id.ToString("D2");
+            sheet=Resources.Load<Texture2D>(path);
+            var layout=Resources.Load<TextAsset>(path);
+            cells=layout?layout.bytes:null;
+            if(!sheet || cells==null || cells.Length!=8*cache.Length)
+                throw new System.InvalidOperationException("Rebuild "+path+" using BakeCombat.ps1 -Carry.");
+        }
+
+        public Sprite Pose(int row,int step,bool side)
+        {
+            int index=step<0?row:8+24*row+(side?12:0)+step;
+            return Cell(index);
+        }
+
+        public Sprite Cell(int index)
+        {
+            if(cache[index])return cache[index];
+            int i=8*index;
+            int x=cells[i]+256*cells[i+1],y=cells[i+2]+256*cells[i+3],w=cells[i+4],h=cells[i+5];
+            var pivot=new Vector2((float)cells[i+6]/w,(float)cells[i+7]/h);
+            var cell=Sprite.Create(sheet,new Rect(x,sheet.height-y-h,w,h),pivot,
+                Id==0?StrideView.HeroPpu:StrideView.HoodPpu,0,SpriteMeshType.FullRect);
+            cell.name=sheet.name+"_"+index;
+            return cache[index]=cell;
+        }
+
+        public void Dispose()
+        {
+            foreach(var cell in cache)
+            {
+                if(!cell)continue;
+                if(Application.isPlaying)Object.Destroy(cell);
+                else Object.DestroyImmediate(cell);
+            }
         }
     }
 }

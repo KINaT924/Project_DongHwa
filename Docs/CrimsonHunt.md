@@ -1,5 +1,7 @@
 # 빨간 망토 데모 · 추격과 R 성장
 
+> **보존 자료**　아래 수치와 검증 결과는 이 버전의 제작 당시 기록이다. 현재 구현과 공개 목표는 [12월 27일 데모 기준](README.md)에서 확인한다.
+
 첫 도전의 목표 시간은 약 20분이다. 숲을 지나며 위험을 감수할 시점과 다음 전투에서 쓸 기술을 고르고, 왕의 두 차례 변화를 읽는 것이 이번 버전의 초점이다. [숲 탐험](WildWoods.md) · [성장과 상점](Demo_Progression.md) · [왕의 패턴](Demo_Boss.md)
 
 ## 이렇게 플레이한다
@@ -106,7 +108,7 @@ Unity 6000.3.8f1에서 별도 프로젝트 복사본과 테스트용 저장 경�
 
 ### 관련 파일
 
-- [추격 편성과 진입 위치](../Assets/_Project/Scripts/Zone/WoodsPursuit.cs) · [전리품 배치와 회수](../Assets/_Project/Scripts/Zone/ZoneLoot.cs) · [등급과 누적 경험치](../Assets/_Project/Scripts/Zone/SkillGrowth.cs)
-- [R 공격 판정](../Assets/_Project/Scripts/Zone/ChargePattern.cs) · [달무리와 쇄도](../Assets/_Project/Scripts/Zone/PlayerCharge.cs) · [전투 후 장착](../Assets/_Project/Scripts/Zone/RewardView.cs)
-- [왕의 행동 전환](../Assets/_Project/Scripts/Zone/KingPhases.cs) · [두 장면 재생](../Assets/_Project/Scripts/Zone/KingTableau.cs) · [화면 연출](../Assets/_Project/Scripts/Zone/KingWoodcut.cs)
+- [추격 편성과 진입 위치](../Assets/_Project/Scripts/Zone/Encounters/WoodsPursuit.cs) · [전리품 배치와 회수](../Assets/_Project/Scripts/Zone/Rewards/ZoneLoot.cs) · [등급과 누적 경험치](../Assets/_Project/Scripts/Zone/Combat/SkillGrowth.cs)
+- [R 공격 판정](../Assets/_Project/Scripts/Zone/Combat/ChargePattern.cs) · [달무리와 쇄도](../Assets/_Project/Scripts/Zone/Player/PlayerCharge.cs) · [전투 후 장착](../Assets/_Project/Scripts/Zone/Rewards/RewardView.cs)
+- [왕의 행동 전환](../Assets/_Project/Scripts/Zone/King/KingPhases.cs) · [두 장면 재생](../Assets/_Project/Scripts/Zone/King/KingTableau.cs) · [화면 연출](../Assets/_Project/Scripts/Zone/King/KingWoodcut.cs)
 - [경험치 단위 검사](../Assets/_Project/Tests/EditMode/SkillGrowthTests.cs) · [추격 검사](../Assets/_Project/Tests/PlayMode/GrowthPursuitPlayTests.cs) · [입력 검사](../Assets/_Project/Tests/PlayMode/RewardInputTests.cs) · [전투 검사](../Assets/_Project/Tests/PlayMode/WoodsSweepPlayTests.cs) · [왕의 방 검사](../Assets/_Project/Tests/PlayMode/RoyalArenaPlayTests.cs)

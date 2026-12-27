@@ -11,10 +11,10 @@ namespace DongHwa.Hub
 {
     public sealed class TrialHall : MonoBehaviour
     {
-        [SerializeField] Camera cam;
-        [SerializeField] SpriteRenderer hero;
-        [SerializeField] SpriteRenderer room;
-        [SerializeField] Image fade;
+        [SerializeField] internal Camera cam;
+        [SerializeField] internal SpriteRenderer hero;
+        [SerializeField] internal SpriteRenderer room;
+        [SerializeField] internal Image fade;
         [Header("시련 진행 / 두 옵션을 끄면 무작위 세 동화와 최종 시련")]
         [Tooltip("어느 카드 위치를 골라도 처음 공개되는 동화를 빨간 망토로 고정")]
         [SerializeField] bool redHoodFirst=true;
@@ -39,8 +39,10 @@ namespace DongHwa.Hub
         GameplayInput input;
         StrideView stride;
         GameObject hint, next;
-        CardTable table;
-        HallAtmosphere atmosphere;
+        [Header("방과 카드 배치 · Hero는 쓰러지는 위치")]
+        [SerializeField] internal Transform tableStand;
+        [SerializeField] internal CardTable table;
+        [SerializeField] internal HallAtmosphere atmosphere;
         VisionVeil veil;
         SpeechBalloon speech;
         bool advance;
@@ -49,7 +51,8 @@ namespace DongHwa.Hub
         int navigation;
         float repeatAt;
         const float RepeatDelay=.35f, RepeatPeriod=.14f;
-        const float FloorY=-2.93f, TableY=-2.39f, Wide=5.625f;
+        Vector3 floor, cameraStart;
+        float wide;
 
         void Awake()
         {
@@ -59,8 +62,11 @@ namespace DongHwa.Hub
             input=new GameplayInput();
             stride=new StrideView(hero);
             Deck=new TrialDeck(random,redHoodFirst);
-            atmosphere=new HallAtmosphere(room);
-            table=new CardTable(fade,Deck,endDemoAfterFirst);
+            floor=hero.transform.position;
+            cameraStart=cam.transform.position;
+            wide=cam.orthographicSize;
+            atmosphere.Bind(room);
+            table.Bind(fade,Deck,endDemoAfterFirst);
             fade.color=Color.black;
             var previous=TrialJourney.Current;
             var old=previous?.Outcome;
@@ -101,16 +107,16 @@ namespace DongHwa.Hub
         }
         void Frame(float close)
         {
-            float y=-2.25f*close;
-            cam.transform.position=new Vector3(0,y,cam.transform.position.z);
-            cam.orthographicSize=Wide*(1-close*.5f);
-            table.Frame(Wide/cam.orthographicSize,y);
+            var shift = (Vector2)(floor-cameraStart) + Vector2.up*.68f;
+            cam.transform.position=cameraStart+(Vector3)(shift*close);
+            cam.orthographicSize=wide*(1-close*.5f);
+            table.Frame(wide/cam.orthographicSize,shift*close*(360f/wide));
         }
         IEnumerator Arrival()
         {
             State = Moment.Collapse;
             Frame(1);
-            hero.transform.position = new Vector2(0, FloorY);
+            hero.transform.position = floor;
             // Carry the doorway's darkness through the cut. Her knees buckle,
             // then the last light disappears as her shoulder meets the floor.
             bool landed = false;
@@ -182,7 +188,7 @@ namespace DongHwa.Hub
 
                 var before = (Vector2)hero.transform.position;
                 float walk = Mathf.SmoothStep(0, 1, (t - .65f) / .46f);
-                hero.transform.position = new Vector2(0, Mathf.Lerp(FloorY, TableY, walk));
+                hero.transform.position = Vector3.Lerp(floor,tableStand.position,walk);
                 if (t >= .09f) stride.Draw(Vector2.up, (Vector2)hero.transform.position - before, Time.deltaTime * .56f);
                 if (!stepped && walk > .4f)
                 {
@@ -232,7 +238,7 @@ namespace DongHwa.Hub
         void Seated()
         {
             Healed = true;
-            hero.transform.position = new Vector2(0, TableY);
+            hero.transform.position = tableStand.position;
             LookAtDealer();
             Frame(0);
             atmosphere.Rest();
@@ -366,7 +372,7 @@ namespace DongHwa.Hub
         void Update()
         {
             if(State==Moment.Reveal||State==Moment.Enter)return;
-            bool confirm=input["Interact"].WasPressedThisFrame();
+            bool confirm=input.InteractPressed;
             var mouse=Mouse.current;
             bool click=mouse!=null&&mouse.leftButton.wasPressedThisFrame;
             var pad=Gamepad.current;

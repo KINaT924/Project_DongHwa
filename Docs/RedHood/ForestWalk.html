@@ -6,7 +6,7 @@
 const $=id=>document.getElementById(id),ctx=$('view').getContext('2d'),art='../../Assets/_Project/Art/',dirs=['E','SE','S','SW','W','NW','N','NE'];
 ctx.imageSmoothingEnabled=false;
 function img(url){let i=new Image;i.src=art+url;return i}
-const bg=img('RedHood/Phase1Woods.png'),shadow=img('Common/Shadow_Small.png'),walk=dirs.map(d=>Array.from({length:9},(_,n)=>img('Tutorial/Gameplay/Hero/Walk/Walk_'+d+'_0'+n+'.png')));
+const bg=img('../../../Archive/BeforeSceneEditing/Assets/_Project/Art/RedHood/Phase1Woods.png'),shadow=img('Common/Shadow_Small.png'),walk=dirs.map(d=>Array.from({length:9},(_,n)=>img('Tutorial/Gameplay/Hero/Walk/Walk_'+d+'_0'+n+'.png')));
 const path=[[306,919],[312,893],[332,864],[381,832],[391,813],[383,796],[346,762],[345,743],[357,720],[392,701],[437,690],[509,680],[567,665],[593,647],[588,624],[548,585],[548,564],[561,546],[590,526],[648,506],[720,485],[820,473],[859,465],[881,451],[879,438],[858,413],[865,402],[895,387],[959,372],[1023,368],[1119,373],[1162,367],[1194,353],[1193,341],[1184,320],[1198,305],[1233,294],[1325,288],[1350,279],[1367,256]].map(([x,y])=>[x*2560/1672,y*1440/941]);
 let x,y,k,face=6,auto=false,full=false,dist=0,prev=0;const keys=new Set,clamp=(a,l,h)=>Math.max(l,Math.min(h,a));
 function jump(i){[x,y]=path[i];k=i+1;auto=false;full=false;face=6}

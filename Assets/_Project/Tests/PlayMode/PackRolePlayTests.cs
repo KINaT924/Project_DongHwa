@@ -25,6 +25,7 @@ public class PackRolePlayTests
         TrialJourney.Reset();
         yield return SceneManager.LoadSceneAsync("Run");
         yield return null;
+        yield return CottageFixture.Equip();
         player = Object.FindFirstObjectByType<Player>();
         Assert.IsTrue(Object.FindFirstObjectByType<ZoneRun>().InCottage);
         Assert.IsEmpty(Enemy.Alive);

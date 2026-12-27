@@ -211,7 +211,7 @@ namespace DongHwa.Tools.Pixel152
                     if((blood>0)!=damaged)throw new InvalidOperationException($"Sleeve {row}/{i}, {blood}");
                 }
             }
-            sheet.Save(Path.Combine(root,"Resources/HeroCollapse152.png"),System.Drawing.Imaging.ImageFormat.Png);
+            sheet.Save(Path.Combine(root,"Art/Characters/Resources/HeroCollapse152.png"),System.Drawing.Imaging.ImageFormat.Png);
         }
     }
 }

@@ -46,6 +46,7 @@ public class GreatswordPlayTests
         Time.captureDeltaTime = 1f / 60;
         yield return SceneManager.LoadSceneAsync("Run");
         yield return null;
+        yield return CottageFixture.Equip();
         player = Object.FindFirstObjectByType<Player>();
         Assert.IsTrue(player.Transformed);
         Assert.AreEqual(SkillData.Shape.Greatsword, player.Skill(0).shape);

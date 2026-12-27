@@ -85,6 +85,7 @@ public class BriarTrialTests
         TrialJourney.Begin(Deal(2,true),true,2);
         yield return SceneManager.LoadSceneAsync("Run");
         yield return null;
+        yield return CottageFixture.Equip();
         var run=Object.FindFirstObjectByType<ZoneRun>();
         var hero=Object.FindFirstObjectByType<Player>();
         foreach(int next in new[]{0,1,2,7})

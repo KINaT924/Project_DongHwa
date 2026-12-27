@@ -29,6 +29,7 @@ public class GrowthPursuitPlayTests
         TrialJourney.Begin(deck,true,seed);
         yield return SceneManager.LoadSceneAsync("Run");
         yield return null;
+        yield return CottageFixture.Equip();
         hero=Object.FindFirstObjectByType<Player>();
         run=Object.FindFirstObjectByType<ZoneRun>();
         hero.transform.position=ZoneRun.CottageExit;

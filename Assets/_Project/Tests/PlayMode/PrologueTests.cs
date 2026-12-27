@@ -286,6 +286,37 @@ public class PrologueTests
     }
 
     [UnityTest]
+    public IEnumerator AllStartingPositionsRequireASeparateEntryPress()
+    {
+        yield return SkipToCards();
+        for(int first=1; first<=TrialDeck.Cards; first++)
+        {
+            if(first>1)
+            {
+                yield return SceneManager.LoadSceneAsync("TrialHall");
+                yield return null;
+                Canvas.ForceUpdateCanvases();
+            }
+            var hall=Object.FindFirstObjectByType<TrialHall>();
+            yield return Click(Center(Card(first)));
+            yield return Expect(hall,TrialHall.Moment.Choose);
+            Assert.IsFalse(hall.Deck.Available(first-1));
+            Assert.AreEqual(StoryId.RedHood,hall.Deck.Order[0]);
+            yield return Press(Key.Enter);
+            yield return Expect(hall,TrialHall.Moment.Choose);
+            InputSystem.QueueStateEvent(pad,new GamepadState().WithButton(GamepadButton.South));
+            yield return null;
+            yield return Expect(hall,TrialHall.Moment.Ready);
+            yield return new WaitForSeconds(.35f);
+            Assert.AreEqual(TrialHall.Moment.Ready,hall.State);
+            Assert.IsNull(TrialJourney.Current);
+            Assert.AreEqual(3,new System.Collections.Generic.HashSet<StoryId>(hall.Deck.Order).Count);
+            InputSystem.QueueStateEvent(pad,new GamepadState());
+            yield return null;
+        }
+    }
+
+    [UnityTest]
     public IEnumerator PrintedHandMatchesTheJourneyEvenWhenDrawnRightToLeft()
     {
         yield return SkipToCards();
@@ -394,11 +425,13 @@ public class PrologueTests
         yield return null;
         var player=Object.FindFirstObjectByType<Player>();
         Assert.IsNotNull(player);
-        Assert.IsTrue(player.Transformed);
+        Assert.IsTrue(player.InStory && !player.Transformed);
         Assert.IsTrue(Object.FindFirstObjectByType<ZoneRun>().InCottage);
         Assert.IsTrue(player.HoodDown);
         var body=player.transform.Find("Body").GetComponent<SpriteRenderer>();
-        Assert.AreEqual("DH_RedHoodDown_Idle152",body.sprite.texture.name);
+        Assert.AreEqual("Gait00",body.sprite.texture.name);
+        yield return CottageFixture.Equip();
+        Assert.AreEqual("Gait40",body.sprite.texture.name);
         Assert.IsTrue(TrialJourney.Current.Demo);
         player.TakeHit(9999,Vector2.zero);
         yield return WaitForHall();

@@ -27,6 +27,7 @@ public class RoyalArenaPlayTests
         TrialJourney.Reset();
         yield return SceneManager.LoadSceneAsync("Run");
         yield return null;
+        yield return CottageFixture.Equip();
         var run=Object.FindFirstObjectByType<ZoneRun>();
         Assert.IsTrue(run.InCottage);
         run.enabled=false;

@@ -1,7 +1,7 @@
 # Pack leader's five facings + equipment layers for the 16 WolfMotion poses.
 # Adapted from Tools/BakePack.ps1 @ 619de113. No source assets or git required.
 # Run in PowerShell 7. The commander uses both hands to raise the horn.
-param([string]$OutputDirectory = "$PSScriptRoot/../Assets/_Project/Resources")
+param([string]$OutputDirectory = "$PSScriptRoot/../Assets/_Project/Art/Enemies/Resources")
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
 $source=@'

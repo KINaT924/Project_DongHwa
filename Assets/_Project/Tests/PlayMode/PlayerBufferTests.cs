@@ -40,6 +40,7 @@ public class PlayerBufferTests
         TrialJourney.Begin(deck,true,82);
         yield return SceneManager.LoadSceneAsync("Run");
         yield return null;
+        yield return CottageFixture.Equip();
         player = Object.FindFirstObjectByType<Player>();
         run = Object.FindFirstObjectByType<ZoneRun>();
         Assert.IsTrue(run.InCottage);
@@ -445,6 +446,36 @@ public class PlayerBufferTests
         SetButtons();
         yield return new WaitForSeconds(.61f);
         Assert.AreEqual(0, ActiveMarks());
+    }
+
+    [UnityTest]
+    public IEnumerator ReboundMouseButtonsReturnAimToTheStationaryPointer()
+    {
+        mouse=InputSystem.AddDevice<Mouse>();
+        var target=player.transform.position+Vector3.up*.6f;
+        var cursor=new MouseState {position=(Vector2)Camera.main.WorldToScreenPoint(target)+Vector2.left*120};
+        InputSystem.QueueStateEvent(mouse,cursor);
+        yield return null;
+        using var input=new GameplayInput(true,true);
+        input["Skill"].ApplyBindingOverride(0,"<Mouse>/backButton");
+        input["CampRoll"].ApplyBindingOverride(0,"<Mouse>/middleButton");
+        input["Slot1"].ApplyBindingOverride(0,"<Mouse>/forwardButton");
+        yield return null;
+        foreach(var button in new[]{MouseButton.Back,MouseButton.Middle,MouseButton.Forward})
+        {
+            InputSystem.QueueStateEvent(pad,new GamepadState {rightStick=Vector2.up});
+            yield return null;
+            var aim=input.Facing(Camera.main,target,Vector2.down);
+            Assert.Greater(aim.y,.99f);
+            InputSystem.QueueStateEvent(pad,new GamepadState());
+            yield return null;
+            Assert.AreEqual(aim,input.Facing(Camera.main,target,aim),"Releasing the stick must preserve aim.");
+            InputSystem.QueueStateEvent(mouse,cursor.WithButton(button));
+            yield return null;
+            Assert.Less(input.Facing(Camera.main,target,aim).x,-.99f,button.ToString());
+            InputSystem.QueueStateEvent(mouse,cursor.WithButton(button,false));
+            yield return null;
+        }
     }
 
     [UnityTest]

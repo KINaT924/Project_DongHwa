@@ -1,6 +1,6 @@
 # Crowned werewolf, derived from the project's former Tools/BakePack.ps1 (619de113).
 # PowerShell 7. Rebuild both files together; no history access or input images required.
-param([string]$OutputDirectory = "$PSScriptRoot/../Assets/_Project/Resources")
+param([string]$OutputDirectory = "$PSScriptRoot/../Assets/_Project/Art/Enemies/Resources")
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
 $source=@'

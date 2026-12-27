@@ -47,6 +47,7 @@ public class RelicPlayTests
         TrialJourney.Begin(deck, true, 315);
         yield return SceneManager.LoadSceneAsync("Run");
         yield return null;
+        yield return CottageFixture.Equip();
         player = Object.FindFirstObjectByType<Player>();
         Assert.IsTrue(player.Transformed);
         Assert.IsEmpty(player.Relics);

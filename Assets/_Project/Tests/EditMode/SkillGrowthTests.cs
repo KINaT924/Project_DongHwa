@@ -33,6 +33,31 @@ public class SkillGrowthTests
     }
 
     [Test]
+    public void ChainNeverAdvancesChestBagOrGradeSchedule()
+    {
+        int[] rooms={6,5,4,3,2,1,7,8,9,10};
+        for(int seed=0;seed<1000;seed++)
+        {
+            var reference=new WoodsRewards(seed);
+            var actual=new WoodsRewards(seed);
+            foreach(int room in rooms)
+            {
+                // Probe at every boundary, including after the bag is empty.
+                var expectedChain=new WoodsRewards(seed);
+                foreach(int previous in rooms)
+                {
+                    if(previous==room) break;
+                    expectedChain.DrawSkill(previous,out _);
+                }
+                Assert.AreEqual(expectedChain.DrawSkill(506,out _),actual.ChainSkill(6));
+                var expected=reference.DrawSkill(room,out var expectedGrade);
+                Assert.AreEqual(expected,actual.DrawSkill(room,out var grade));
+                Assert.AreEqual(expectedGrade,grade);
+            }
+        }
+    }
+
+    [Test]
     public void AllGradesAppearAndFirstThreeTechniquesAreDistinct()
     {
         var grades=new HashSet<LootGrade>();

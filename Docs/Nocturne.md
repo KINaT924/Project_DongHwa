@@ -1,5 +1,7 @@
 # 동화 | 표지에서 숲까지
 
+> **보존 자료**　아래 수치와 검증 결과는 이 버전의 제작 당시 기록이다. 현재 구현과 공개 목표는 [12월 27일 데모 기준](README.md)에서 확인한다. `Builds/` 아래 경로는 이번 복구본에 없는 당시의 로컬 산출물이다.
+
 [47초 영상](Demo/Nocturne/Preview.mp4) · [데모 기획](Demo_Design.md) · [결정 기록](Demo_Decisions.md) · [공개 전 검수](Demo_Release_QA.md)
 
 ![운영자가 카드를 펼친 타이틀](Demo/Nocturne/Title.jpg)
@@ -31,7 +33,7 @@
 
 ## 원화와 적용 기준
 
-새 PNG 11개는 이 작업에서 내장 이미지 생성 도구로 만들었다. [Resources](../Assets/_Project/Resources)에서 사용한다. 실시간 글자와 키 안내는 별도 UI다.
+새 PNG 11개는 이 작업에서 내장 이미지 생성 도구로 만들었다. [용도별 그림 폴더](../Assets/_Project/Art)에서 사용한다. 실시간 글자와 키 안내는 별도 UI다.
 
 | 리소스 | 용도 |
 |---|---|
@@ -42,7 +44,7 @@
 | OldGrowth | 고목 네 종류. 도입부와 숲에 함께 쓴다. 전경은 캐릭터와 적이 뒤로 지나가면 흐려진다. |
 | WildGates, Keepsakes | 문 네 종류와 아홉 가지 소품. 문 통과 위치와 소품 충돌은 기존 필드 판정을 유지한다. |
 
-[숲 렌더링](../Assets/_Project/Scripts/Zone/CampScenery.cs)의 소품 절단 영역은 현재 1254×1254 원화에 맞춘 값이다. 원화를 교체하면 영역과 지면 접점을 함께 검수한다. 텍스트는 운영체제에 설치된 한글 글꼴을 쓴다.
+[숲 렌더링](../Assets/_Project/Scripts/Zone/Scenery/CampScenery.cs)의 소품 절단 영역은 현재 1254×1254 원화에 맞춘 값이다. 원화를 교체하면 영역과 지면 접점을 함께 검수한다. 텍스트는 운영체제에 설치된 한글 글꼴을 쓴다.
 
 ## 확인한 범위
 
@@ -67,10 +69,10 @@
 
 아래 링크는 로컬 `Builds/NocturneQA` 폴더를 기준으로 한다. ZIP을 다른 PC에 옮길 때는 압축을 모두 풀고 실행한다.
 
-- [Windows 64비트 ZIP](../Builds/NocturneQA/Nocturne-Win64.zip) · [한손검 전체 플레이 영상](../Builds/NocturneQA/FullRun.mp4) · [빌드 기록](../Builds/NocturneQA/Release.log)
-- Unity 6000.3.8f1에서 [PlayMode 140건](../Builds/NocturneQA/Final140.xml), [EditMode 69건](../Builds/NocturneQA/Final69.xml)을 실행했다. 실패와 건너뛴 검사는 모두 0건이다.
+- Windows 64비트 ZIP (`Builds/NocturneQA/Nocturne-Win64.zip`) · 한손검 전체 플레이 영상 (`Builds/NocturneQA/FullRun.mp4`) · 빌드 기록 (`Builds/NocturneQA/Release.log`)
+- Unity 6000.3.8f1에서 PlayMode 140건 (`Builds/NocturneQA/Final140.xml`), EditMode 69건 (`Builds/NocturneQA/Final69.xml`)을 실행했다. 실패와 건너뛴 검사는 모두 0건이다.
 - 압축본 195개 파일의 SHA-256을 빌드 폴더와 대조했다. ZIP 자체의 SHA-256은 `DCE18EF595E1402DF8B8D9F6424B3F5765A7CCAE7D7E40EFDB214073BD4ACF07`이다.
-- 최종 실행본을 Direct3D 11, 1280×720 배치 모드로 120초 실행했다. [시작 로그](../Builds/NocturneQA/FinalWindows.log)에 오류나 예외가 없었고, 10초 간격의 [프로세스 메모리 기록](../Builds/NocturneQA/FinalWindows.log.stats)은 221~222 MB였다. 이 측정은 시작 화면에 한정된다.
+- 최종 실행본을 Direct3D 11, 1280×720 배치 모드로 120초 실행했다. 시작 로그 (`Builds/NocturneQA/FinalWindows.log`)에 오류나 예외가 없었고, 10초 간격의 프로세스 메모리 기록 (`Builds/NocturneQA/FinalWindows.log.stats`)은 221~222 MB였다. 이 측정은 시작 화면에 한정된다.
 
 ## Windows 확인 순서
 
